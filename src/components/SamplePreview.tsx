@@ -174,7 +174,7 @@ export function SamplePreview({ rows }: { rows: SampleLead[] }) {
         </button>
       </div>
       <div className="preview-unlock">
-        <p>The free sample is a 158-row preview. The full Wisconsin packs include the complete files.</p>
+        <p>The free sample is a 158-row preview. The full Upper Midwest packs include the complete files.</p>
         <div className="preview-actions">
           {unlockControl}
           {statewideCheckout ? (

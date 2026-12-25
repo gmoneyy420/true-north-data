@@ -12,7 +12,7 @@ export function BrokerFeed() {
         <p className="eyebrow">Broker & OEM Data Feed Licensing</p>
         <h2>Redistribution rights for brokers, PropTech, and aggregators.</h2>
         <p>
-          The $49 to $199 Wisconsin packs are an Internal Business Use License. Broker and OEM customers
+          The $49 to $299 Upper Midwest packs are an Internal Business Use License. Broker and OEM customers
           need a separate license when the feed will be redistributed, embedded, or resold.
         </p>
       </div>

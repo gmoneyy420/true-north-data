@@ -6,7 +6,7 @@ export const SINGLE_COUNTY_SCOPE =
 export const PACKS = [
   {
     id: "single-county",
-    name: "Single County / Metro Monthly",
+    name: "Single County / Metro Monthly (WI)",
     price: "$49",
     cadence: "/ mo",
     featured: false,
@@ -22,10 +22,10 @@ export const PACKS = [
   },
   {
     id: "statewide-monthly",
-    name: "Statewide Monthly",
+    name: "Wisconsin Statewide Monthly",
     price: "$199",
     cadence: "/ mo",
-    featured: true,
+    featured: false,
     summary:
       "Monthly CSV pack for all 72 Wisconsin counties: statewide property sales, the full statewide commercial parcel file, and the county-by-county summary.",
     refresh: "Refreshed on the 5th of each month. Cancel anytime.",
@@ -38,7 +38,7 @@ export const PACKS = [
   },
   {
     id: "commercial-snapshot",
-    name: "Statewide Commercial Parcels Snapshot",
+    name: "Wisconsin Commercial Parcels Snapshot",
     price: "$149",
     cadence: "one-time",
     featured: false,
@@ -53,6 +53,108 @@ export const PACKS = [
     ],
   },
 ] as const;
+
+
+export type PackState = "bundle" | "wisconsin" | "minnesota" | "iowa";
+
+export const UPPER_MIDWEST_BUNDLE = {
+  id: "upper-midwest-bundle",
+  state: "bundle",
+  name: "Upper Midwest 3-State Pro Bundle — WI + MN + IA (Monthly)",
+  price: "$299",
+  cadence: "/ mo",
+  featured: true,
+  badge: "Featured · Best Value",
+  summary:
+    "One monthly subscription for Wisconsin, Minnesota, and Iowa: 333,598 unmasked commercial parcels, 12,200+ Minnesota commercial permits, and an automated weekly Iowa Secretary of State new LLC filings feed.",
+  refresh: "Monthly parcel and permit refresh, plus weekly Iowa new LLC filings. Cancel anytime.",
+  deliverables: [
+    "333,598 unmasked commercial parcels across WI (72 counties), MN (35 counties), and IA (5 major counties)",
+    "12,200+ Minneapolis and St. Paul commercial permits",
+    "Automated weekly Iowa SOS new LLC filings feed",
+    "CSV and Parquet delivery, with unmasked owner and entity fields from public records",
+  ],
+} as const;
+
+export const MINNESOTA_PACKS = [
+  {
+    id: "minnesota-monthly",
+    state: "minnesota",
+    name: "Minnesota Commercial Parcels + Permits (Monthly)",
+    price: "$179",
+    cadence: "/ mo",
+    featured: false,
+    badge: "Minnesota",
+    summary:
+      "133,714 unmasked Minnesota commercial parcels across 35 counties, plus 12,200 Minneapolis and St. Paul 2025–2026 commercial permits.",
+    refresh: "Monthly refresh. Cancel anytime.",
+    deliverables: [
+      "133,714 unmasked MN commercial parcels across 35 counties",
+      "12,200 Minneapolis and St. Paul commercial permits, 2025–2026",
+      "CSV and Parquet delivery",
+      "Unmasked owner and entity fields from public records",
+    ],
+  },
+  {
+    id: "minnesota-snapshot",
+    state: "minnesota",
+    name: "Minnesota Commercial Parcels Snapshot (One-Time)",
+    price: "$149",
+    cadence: "one-time",
+    featured: false,
+    badge: "Minnesota",
+    summary:
+      "Full 133,714-row unmasked Minnesota commercial parcels snapshot across 35 counties, plus a data dictionary. No subscription.",
+    refresh: "One-time snapshot.",
+    deliverables: [
+      "Full 133,714-row unmasked MN commercial parcels snapshot",
+      "35 Minnesota counties",
+      "Data dictionary",
+      "CSV and Parquet delivery",
+    ],
+  },
+] as const;
+
+export const IOWA_PACKS = [
+  {
+    id: "iowa-monthly",
+    state: "iowa",
+    name: "Iowa Commercial Parcels + Weekly New LLCs (Monthly)",
+    price: "$99",
+    cadence: "/ mo",
+    featured: false,
+    badge: "Iowa",
+    summary:
+      "24,019 unmasked Iowa commercial parcels across 5 major counties, plus an automated weekly Iowa Secretary of State new LLC filings feed.",
+    refresh: "Monthly parcel refresh and weekly new LLC filings. Cancel anytime.",
+    deliverables: [
+      "24,019 unmasked IA commercial parcels",
+      "5 major counties: Linn, Scott, Johnson, Story, and Pottawattamie",
+      "Automated weekly Iowa Secretary of State new LLC filings feed",
+      "CSV and Parquet delivery",
+    ],
+  },
+  {
+    id: "iowa-snapshot",
+    state: "iowa",
+    name: "Iowa Commercial Parcels + 30-Day LLCs Snapshot (One-Time)",
+    price: "$99",
+    cadence: "one-time",
+    featured: false,
+    badge: "Iowa",
+    summary:
+      "24,019 unmasked Iowa commercial parcels plus 2,800 recent 30-day Iowa SOS new LLC formations and a data dictionary. No subscription.",
+    refresh: "One-time snapshot.",
+    deliverables: [
+      "24,019 unmasked IA commercial parcels",
+      "2,800 recent 30-day Iowa SOS new LLC formations",
+      "Data dictionary",
+      "CSV and Parquet delivery",
+    ],
+  },
+] as const;
+
+export const WISCONSIN_PACKS = PACKS;
 
 export const BROKER_OFFER = {
   id: "broker-oem",
@@ -88,10 +190,21 @@ export const CUSTOM_OFFER = {
   ],
 } as const;
 
-export const CATALOG_OFFERS = [...PACKS, BROKER_OFFER, CUSTOM_OFFER] as const;
+export const CATALOG_OFFERS = [
+  ...PACKS,
+  UPPER_MIDWEST_BUNDLE,
+  ...MINNESOTA_PACKS,
+  ...IOWA_PACKS,
+  BROKER_OFFER,
+  CUSTOM_OFFER,
+] as const;
 
 export type PackId = (typeof CATALOG_OFFERS)[number]["id"];
-export type PaidPackId = (typeof PACKS)[number]["id"];
+export type PaidPackId =
+  | (typeof PACKS)[number]["id"]
+  | typeof UPPER_MIDWEST_BUNDLE.id
+  | (typeof MINNESOTA_PACKS)[number]["id"]
+  | (typeof IOWA_PACKS)[number]["id"];
 
 export const DELIVERY_CADENCES = ["one-time", "recurring"] as const;
 export type DeliveryCadence = (typeof DELIVERY_CADENCES)[number];
@@ -122,6 +235,11 @@ const DEFAULT_STRIPE_LINKS: Record<PaidPackId, string> = {
   "single-county": "https://buy.stripe.com/dRm28s3pEbXlbUocdj00000",
   "statewide-monthly": "https://buy.stripe.com/8x29AU5xM3qP7E82CJ00001",
   "commercial-snapshot": "https://buy.stripe.com/5kQ9AU1hw0eD8Icb9f00002",
+  "upper-midwest-bundle": "https://buy.stripe.com/6oU14o3pEbXl7E8cdj00007",
+  "minnesota-monthly": "https://buy.stripe.com/9B67sMgcq5yX6A47X300003",
+  "minnesota-snapshot": "https://buy.stripe.com/6oU5kE3pE2mLbUob9f00004",
+  "iowa-monthly": "https://buy.stripe.com/dRmfZi4tI1iH4rWfpv00005",
+  "iowa-snapshot": "https://buy.stripe.com/fZu9AU2lA1iHcYs91700006",
 };
 
 function resolveStripeLink(override: string | undefined, fallback: string): string {
@@ -142,23 +260,28 @@ const STRIPE_LINKS: Record<PaidPackId, string> = {
     process.env.NEXT_PUBLIC_STRIPE_LINK_SNAPSHOT,
     DEFAULT_STRIPE_LINKS["commercial-snapshot"],
   ),
+  "upper-midwest-bundle": DEFAULT_STRIPE_LINKS["upper-midwest-bundle"],
+  "minnesota-monthly": DEFAULT_STRIPE_LINKS["minnesota-monthly"],
+  "minnesota-snapshot": DEFAULT_STRIPE_LINKS["minnesota-snapshot"],
+  "iowa-monthly": DEFAULT_STRIPE_LINKS["iowa-monthly"],
+  "iowa-snapshot": DEFAULT_STRIPE_LINKS["iowa-snapshot"],
 };
 
 export const THANK_YOU_PACKS = {
   "single-county": {
-    name: "Single County / Metro Monthly",
+    name: "Single County / Metro Monthly (WI)",
     price: "$49/mo",
     delivery:
       `After checkout, email the Wisconsin county or Eau Claire–Chippewa metro you need to ${CONTACT_EMAIL} with your Stripe receipt. The monthly CSV pack is emailed within 1 business day, or immediately when automated fulfillment is available.`,
   },
   statewide: {
-    name: "Statewide Monthly",
+    name: "Wisconsin Statewide Monthly",
     price: "$199/mo",
     delivery:
       "The statewide monthly CSV pack, covering all 72 Wisconsin counties, is emailed within 1 business day, or immediately when automated fulfillment is available.",
   },
   snapshot: {
-    name: "Statewide Commercial Parcels Snapshot",
+    name: "Wisconsin Commercial Parcels Snapshot",
     price: "$149 one-time",
     delivery:
       "The one-time statewide commercial parcel file and county summary are emailed within 1 business day, or immediately when automated fulfillment is available.",
@@ -184,10 +307,8 @@ export function isStripePaymentLink(value: string): boolean {
 }
 
 export function stripeCheckoutUrl(packId: string): string | null {
-  if (packId !== "single-county" && packId !== "statewide-monthly" && packId !== "commercial-snapshot") {
-    return null;
-  }
-  const value = STRIPE_LINKS[packId].trim();
+  if (!(packId in STRIPE_LINKS)) return null;
+  const value = STRIPE_LINKS[packId as PaidPackId].trim();
   return isStripePaymentLink(value) ? value : null;
 }
 
