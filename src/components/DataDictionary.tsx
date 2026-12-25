@@ -18,6 +18,20 @@ export function DataDictionary() {
           rates will be published after the enrichment run.
         </p>
       </div>
+      <div className="schema-showcase">
+      <figure className="map-figure schema-figure">
+        <img
+          src="/images/parcel-data-visual.png"
+          alt="Isometric 3D neighborhood map tile with layered parcel data, teal boundaries, and location pins"
+          width={1280}
+          height={720}
+          loading="lazy"
+        />
+        <figcaption className="coord-badge">
+          <span className="coord-dot" aria-hidden="true" />
+          parcel_uid · county_fips · layered enrichment
+        </figcaption>
+      </figure>
       <div className="glass schema-panel">
         <div className="schema-tabs" role="tablist" aria-label="Schema groups">
           {SCHEMA_GROUPS.map((group) => (
@@ -71,6 +85,7 @@ export function DataDictionary() {
             public-record feed.
           </p>
         </div>
+      </div>
       </div>
     </section>
   );

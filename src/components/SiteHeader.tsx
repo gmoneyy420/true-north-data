@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { NorthStarMark } from "./NorthStarMark";
+
 
 const links = [
   { href: "/#datasets", label: "Catalog" },
@@ -33,7 +33,7 @@ export function SiteHeader() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
         <a className="brand" href="/" onClick={() => setOpen(false)}>
-          <NorthStarMark className="brand-mark" />
+          <img className="brand-mark" src="/images/true-north-emblem.png" alt="" width={202} height={439} />
           <span className="brand-copy">
             <span className="brand-name">True North</span>
             <span className="brand-sub">Data Services</span>

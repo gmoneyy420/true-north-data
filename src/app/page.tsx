@@ -2,7 +2,6 @@ import { BrokerFeed } from "@/components/BrokerFeed";
 import { CountyExplorer } from "@/components/CountyExplorer";
 import { DataDictionary } from "@/components/DataDictionary";
 import { DataPacks } from "@/components/DataPacks";
-import { NorthStarMark } from "@/components/NorthStarMark";
 import { PurchaseProvider } from "@/components/PurchaseProvider";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
@@ -80,10 +79,27 @@ export default async function HomePage() {
     <SiteShell>
       <PurchaseProvider counties={countyNames}>
         <section className="hero">
+          <img
+            className="hero-bg"
+            src="/images/hero-background.png"
+            alt=""
+            aria-hidden="true"
+            width={1280}
+            height={720}
+            fetchPriority="high"
+          />
+          <div className="hero-scrim" aria-hidden="true" />
+          <div className="hero-inner">
           <div className="hero-copy">
             <div className="hero-brand">
-              <NorthStarMark className="hero-mark" />
-              <p className="eyebrow">Commercial datasets and custom pulls</p>
+              <img
+                className="hero-lockup"
+                src="/images/true-north-logo.png"
+                alt="True North Data Services"
+                width={763}
+                height={647}
+              />
+              <p className="eyebrow">Commercial datasets · Parcel &amp; neighborhood intelligence</p>
             </div>
             <h1>Ready-to-buy datasets, plus custom data on request.</h1>
             <p className="lede">
@@ -126,6 +142,7 @@ export default async function HomePage() {
               Review the catalog
             </a>
           </aside>
+          </div>
         </section>
 
         <section className="metrics" aria-label="Verified metrics">
@@ -208,6 +225,19 @@ export default async function HomePage() {
               value, and absentee-owner counts from the statewide file.
             </p>
           </div>
+          <figure className="map-figure coverage-figure">
+            <img
+              src="/images/neighborhood-aerial.png"
+              alt="Aerial view of a Midwest residential neighborhood with teal parcel boundaries and location pins"
+              width={1280}
+              height={720}
+              loading="lazy"
+            />
+            <figcaption className="coord-badge">
+              <span className="coord-dot" aria-hidden="true" />
+              NEIGHBORHOOD PARCEL GRID · 72 WI COUNTIES · WI STATEWIDE PARCEL MAP V12
+            </figcaption>
+          </figure>
           <CountyExplorer counties={countyData.counties} statewide={countyData.statewide} />
         </section>
 

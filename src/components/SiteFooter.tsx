@@ -1,13 +1,12 @@
 import { CONTACT_EMAIL } from "@/lib/packs";
-import { NorthStarMark } from "./NorthStarMark";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer glass">
       <div className="footer-brand">
-        <NorthStarMark className="footer-mark" />
+        <img className="footer-mark" src="/images/true-north-logo.png" alt="True North Data Services" width={763} height={647} />
         <div>
-          <p>True North Data Services</p>
+          <p className="sr-only">True North Data Services</p>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
       </div>
