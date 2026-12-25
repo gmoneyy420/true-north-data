@@ -1,0 +1,11 @@
+node_modules
+.next
+.pglite
+.netlify
+out
+dist
+*.log
+.env
+.env.*
+.DS_Store
+next-env.d.ts
