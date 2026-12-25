@@ -19,7 +19,7 @@ npm run build
 
 The static export is written to `out/`, including `CNAME` (`data.truenorthpm.xyz`) and `.nojekyll`.
 
-Pushes to `main` rebuild the site and publish `out/` to the `gh-pages` branch.
+The built `out/` directory is published on the `gh-pages` branch, which GitHub Pages serves. After editing the source on `main`, rebuild and push `out/` to `gh-pages` to update the live site.
 
 ## DNS
 
