@@ -6,6 +6,7 @@ import { PurchaseProvider } from "@/components/PurchaseProvider";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
 import { ContactForm } from "@/components/ContactForm";
+import { OrbitalGlobe } from "@/components/OrbitalGlobe";
 import { loadCountySummaries, loadSampleLeads } from "@/lib/loadData";
 import {
   CONTACT_EMAIL,
@@ -79,27 +80,18 @@ export default async function HomePage() {
     <SiteShell>
       <PurchaseProvider counties={countyNames}>
         <section className="hero">
-          <img
-            className="hero-bg"
-            src="/images/hero-background.png"
-            alt=""
-            aria-hidden="true"
-            width={1280}
-            height={720}
-            fetchPriority="high"
-          />
-          <div className="hero-scrim" aria-hidden="true" />
+          <div className="hero-grid" aria-hidden="true" />
           <div className="hero-inner">
           <div className="hero-copy">
             <div className="hero-brand">
               <img
                 className="hero-lockup"
-                src="/images/true-north-logo.png"
+                src="/images/true-north-logo-white.png"
                 alt="True North Data Services"
                 width={763}
                 height={647}
               />
-              <p className="eyebrow">Commercial datasets · Parcel &amp; neighborhood intelligence</p>
+              <p className="eyebrow">Commercial datasets // Upper Midwest parcel intelligence</p>
             </div>
             <h1>Upper Midwest commercial data for Wisconsin, Minnesota &amp; Iowa.</h1>
             <p className="lede">
@@ -124,26 +116,9 @@ export default async function HomePage() {
               </a>
             </div>
           </div>
-          <aside className="hero-panel glass">
-            <p className="panel-kicker">Two ways to buy</p>
-            <h2>Flagship packs and custom work</h2>
-            <p>
-              Start with a Wisconsin, Minnesota, Iowa, or 3-State Upper Midwest pack, or request a custom
-              pull, enrichment, or pipeline scoped to your market.
-            </p>
-            <ul>
-              <li>Upper Midwest 3-State Pro Bundle — $299 / mo</li>
-              <li>Wisconsin Statewide Monthly — $199 / mo</li>
-              <li>Minnesota Commercial Parcels + Permits — $179 / mo</li>
-              <li>Iowa Commercial Parcels + Weekly New LLCs — $99 / mo</li>
-              <li>One-time snapshots from $99</li>
-              <li>Custom Data Pull & Enrichment — Custom Quote</li>
-              <li>Broker & OEM Feed — Starting at $750 / mo</li>
-            </ul>
-            <a className="text-link" href="#datasets">
-              Review the catalog
-            </a>
-          </aside>
+          <div className="hero-visual">
+            <OrbitalGlobe />
+          </div>
           </div>
         </section>
 
@@ -225,7 +200,7 @@ export default async function HomePage() {
 
         <section className="section" id="coverage">
           <div className="section-heading">
-            <p className="eyebrow">Upper Midwest Coverage</p>
+            <p className="eyebrow">Live Coverage Telemetry // Upper Midwest</p>
             <h2>Wisconsin, Minnesota &amp; Iowa — 333,598+ unmasked commercial parcels.</h2>
             <p>
               Coverage spans Wisconsin (72 counties), Minnesota (35 counties), and Iowa (5 major
@@ -254,15 +229,15 @@ export default async function HomePage() {
           </div>
           <figure className="map-figure coverage-figure">
             <img
-              src="/images/neighborhood-aerial.png"
-              alt="Aerial view of a Midwest residential neighborhood with teal parcel boundaries and location pins"
-              width={1280}
-              height={720}
+              src="/upper-midwest-telemetry-map.png"
+              alt="Orbital parcel telemetry map of 333,598 commercial parcels across Wisconsin, Minnesota, and Iowa"
+              width={1600}
+              height={900}
               loading="lazy"
             />
             <figcaption className="coord-badge">
               <span className="coord-dot" aria-hidden="true" />
-              NEIGHBORHOOD PARCEL GRID · UPPER MIDWEST · WI · MN · IA
+              LIVE COVERAGE TELEMETRY // UPPER MIDWEST // WI · MN · IA
             </figcaption>
           </figure>
           <CountyExplorer counties={countyData.counties} statewide={countyData.statewide} />

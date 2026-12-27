@@ -21,10 +21,10 @@ export function DataDictionary() {
       <div className="schema-showcase">
       <figure className="map-figure schema-figure">
         <img
-          src="/images/parcel-data-visual.png"
-          alt="Isometric 3D neighborhood map tile with layered parcel data, teal boundaries, and location pins"
-          width={1280}
-          height={720}
+          src="/upper-midwest-telemetry-map.png"
+          alt="Orbital parcel telemetry map of Upper Midwest commercial parcel locations"
+          width={1600}
+          height={900}
           loading="lazy"
         />
         <figcaption className="coord-badge">

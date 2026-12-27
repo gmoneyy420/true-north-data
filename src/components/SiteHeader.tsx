@@ -33,11 +33,13 @@ export function SiteHeader() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
         <a className="brand" href="/" onClick={() => setOpen(false)}>
-          <img className="brand-mark" src="/images/true-north-emblem.png" alt="" width={202} height={439} />
-          <span className="brand-copy">
-            <span className="brand-name">True North</span>
-            <span className="brand-sub">Data Services</span>
-          </span>
+          <img
+            className="brand-logo"
+            src="/images/true-north-logo-horizontal.png"
+            alt="True North Data Services"
+            width={849}
+            height={216}
+          />
         </a>
         <nav className="nav-desktop" aria-label="Primary">
           {links.map((link) => (
