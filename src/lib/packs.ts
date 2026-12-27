@@ -288,11 +288,83 @@ export const THANK_YOU_PACKS = {
   },
 } as const;
 
+export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; delivery: string; kind: "lead" | "trigger" | "commercial" | "commercial-snapshot" }> = {
+  "single-county": { ...THANK_YOU_PACKS["single-county"], kind: "commercial" },
+  statewide: { ...THANK_YOU_PACKS.statewide, kind: "commercial" },
+  "statewide-monthly": { ...THANK_YOU_PACKS.statewide, kind: "commercial" },
+  snapshot: { ...THANK_YOU_PACKS.snapshot, kind: "commercial-snapshot" },
+  "commercial-snapshot": { ...THANK_YOU_PACKS.snapshot, kind: "commercial-snapshot" },
+  "upper-midwest-bundle": {
+    name: "Upper Midwest 3-State Pro Bundle — WI + MN + IA (Monthly)",
+    price: "$209/mo",
+    delivery: "The monthly commercial parcel, permit, and Iowa LLC files are emailed within 1 business day, or immediately when automated fulfillment is available.",
+    kind: "commercial",
+  },
+  "minnesota-monthly": {
+    name: "Minnesota Commercial Parcels + Permits (Monthly)",
+    price: "$129/mo",
+    delivery: "The monthly Minnesota commercial parcel and permit files are emailed within 1 business day, or immediately when automated fulfillment is available.",
+    kind: "commercial",
+  },
+  "minnesota-snapshot": {
+    name: "Minnesota Commercial Parcels Snapshot (One-Time)",
+    price: "$109 one-time",
+    delivery: "The one-time Minnesota commercial parcel file is emailed within 1 business day, or immediately when automated fulfillment is available.",
+    kind: "commercial-snapshot",
+  },
+  "iowa-monthly": {
+    name: "Iowa Commercial Parcels + Weekly New LLCs (Monthly)",
+    price: "$69/mo",
+    delivery: "The monthly Iowa commercial parcel file and weekly new LLC filings are emailed within 1 business day, or immediately when automated fulfillment is available.",
+    kind: "commercial",
+  },
+  "iowa-snapshot": {
+    name: "Iowa Commercial Parcels + 30-Day LLCs Snapshot (One-Time)",
+    price: "$69 one-time",
+    delivery: "The one-time Iowa commercial parcel file and recent LLC formations are emailed within 1 business day, or immediately when automated fulfillment is available.",
+    kind: "commercial-snapshot",
+  },
+  "starter-lead-pack": {
+    name: "Starter Lead Pack (5 Exclusive Homeowner Quote Leads)",
+    price: "$299 one-time",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades (roofing, exteriors, HVAC, solar, remodel). Your 5 exclusive, consented homeowner quote leads are delivered by email/CSV as homeowners submit quote requests in your service area.`,
+    kind: "lead",
+  },
+  "pro-lead-pack": {
+    name: "Pro Lead Pack (10 Exclusive Homeowner Quote Leads)",
+    price: "$549 one-time",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your 10 exclusive, consented homeowner quote leads are priority-routed and delivered by email/CSV as homeowners submit quote requests in your locked territory.`,
+    kind: "lead",
+  },
+  "lead-subscription": {
+    name: "Weekly Auto-Replenish Lead Subscription (5 Leads/Mo)",
+    price: "$279/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your exclusive, consented homeowner quote leads (5 per month) are delivered weekly by email/CSV as requests arrive in your service area.`,
+    kind: "lead",
+  },
+  "trigger-single-metro": {
+    name: "Residential Permits & Recent Homebuyers — Single Metro (Weekly)",
+    price: "$79/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the metro you want (Eau Claire County WI residential permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits). Your weekly CSV is emailed within 1 business day.`,
+    kind: "trigger",
+  },
+  "trigger-upper-midwest": {
+    name: "Upper Midwest Homeowner Intent Feed — WI + MN + IA (Weekly)",
+    price: "$149/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly homeowner intent feed (residential permits and recent homebuyers across the current coverage area) is emailed within 1 business day, then weekly.`,
+    kind: "trigger",
+  },
+  "trigger-30day-snapshot": {
+    name: "30-Day Residential Permits & New Movers Snapshot",
+    price: "$89 one-time",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your one-time CSV snapshot of the latest residential permits and recent homebuyers is emailed within 1 business day.`,
+    kind: "trigger",
+  },
+};
+
 export function thankYouPack(value: string | undefined) {
-  if (value === "single-county" || value === "statewide" || value === "snapshot") {
-    return THANK_YOU_PACKS[value];
-  }
-  return null;
+  if (!value) return null;
+  return ALL_THANK_YOU_PACKS[value] ?? null;
 }
 
 export function isStripePaymentLink(value: string): boolean {

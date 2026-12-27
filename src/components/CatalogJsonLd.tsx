@@ -1,3 +1,4 @@
+import { CONSUMER_PACKS } from "@/lib/consumerPacks";
 import {
   CONTACT_EMAIL,
   IOWA_PACKS,
@@ -9,8 +10,8 @@ import {
 
 const SITE = "https://truenorthdata.pro";
 
-function offerFor(pack: { id: string; name: string; price: string; cadence: string; summary: string }) {
-  const checkout = stripeCheckoutUrl(pack.id);
+function offerFor(pack: { id: string; name: string; price: string; cadence: string; summary: string; checkout?: string }) {
+  const checkout = pack.checkout ?? stripeCheckoutUrl(pack.id);
   const price = pack.price.replace(/[^0-9.]/g, "");
   return {
     "@type": "Product",
@@ -34,7 +35,7 @@ function offerFor(pack: { id: string; name: string; price: string; cadence: stri
 }
 
 export function CatalogJsonLd() {
-  const products = [UPPER_MIDWEST_BUNDLE, ...PACKS, ...MINNESOTA_PACKS, ...IOWA_PACKS].map(offerFor);
+  const products = [...CONSUMER_PACKS, UPPER_MIDWEST_BUNDLE, ...PACKS, ...MINNESOTA_PACKS, ...IOWA_PACKS].map(offerFor);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,7 +49,7 @@ export function CatalogJsonLd() {
       {
         "@type": "Dataset",
         "@id": `${SITE}/#dataset`,
-        name: "Upper Midwest Commercial Parcel, Permit, and LLC Intelligence",
+        name: "Homeowner Intent Trigger Lists — Residential Permits and Recent Homebuyers",
         description:
           "Verified, enriched commercial parcel files for Wisconsin, Minnesota, and Iowa, with Minneapolis and St. Paul commercial permits, Eau Claire County WI permits, and weekly Iowa LLC filings. Delivered as CSV and Parquet.",
         url: `${SITE}/`,
@@ -60,6 +61,9 @@ export function CatalogJsonLd() {
           { "@type": "AdministrativeArea", name: "Iowa" },
         ],
         keywords: [
+          "homeowner intent data",
+          "residential permits",
+          "new movers",
           "commercial parcel data",
           "Wisconsin commercial parcels",
           "Minnesota commercial parcels",
@@ -68,6 +72,12 @@ export function CatalogJsonLd() {
           "LLC filings",
         ],
         distribution: [
+          {
+            "@type": "DataDownload",
+            encodingFormat: "text/csv",
+            contentUrl: `${SITE}/data/SAMPLE_homeowner_intent_preview_30.csv`,
+            name: "Homeowner intent trigger list preview",
+          },
           {
             "@type": "DataDownload",
             encodingFormat: "text/csv",

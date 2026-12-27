@@ -23,15 +23,15 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Upper Midwest Commercial Parcel & Permit Data | WI, MN, IA";
+const title = "Homeowner Leads & Consumer Intent Data | True North Data Services";
 const description =
-  "Verified, enriched commercial parcel data for Wisconsin, Minnesota, and Iowa, plus Minneapolis and St. Paul commercial permits, Eau Claire County WI permits, and weekly Iowa LLC filings. CSV and Parquet delivery with instant Stripe checkout.";
+  "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly residential permit, recent homebuyer, and new-mover intent lists for Wisconsin, Minnesota, and Iowa. Commercial parcel data available as an add-on.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png",
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "True North Data Services — Upper Midwest Commercial Property Intelligence",
+  alt: "True North Data Services — Homeowner leads and intent data",
 };
 
 export const metadata: Metadata = {

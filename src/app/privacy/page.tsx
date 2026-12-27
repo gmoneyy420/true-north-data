@@ -18,21 +18,25 @@ export default function PrivacyPage() {
         </p>
         <h2>Information we collect</h2>
         <p>
-          Order and contact forms prepare an email to sales@truenorthdata.pro with the details you enter,
-          such as name, email, company, selected pack or county, and any notes about the data you need.
-          This website does not store those form submissions. Stripe processes payment details when you
-          use Stripe checkout. True North Data Services does not receive full card numbers.
+          The homeowner quote request form collects the details you enter, such as name, phone, email,
+          ZIP code or city, service needed, timeline, notes, and your consent choice, and sends them to
+          sales@truenorthdata.pro through our form delivery provider. Other contact requests prepare an
+          email to sales@truenorthdata.pro. Stripe processes payment details when you use Stripe
+          checkout. True North Data Services does not receive full card numbers.
         </p>
         <h2>How we use it</h2>
         <p>
           We use form details to fulfill orders, send invoices or download links, answer questions, and
-          provide support. We do not sell customer contact information.
+          provide support. If you are a homeowner who submits a quote request and checks the consent box,
+          your request details are shared with a matched local contractor so they can contact you about
+          your quote. We do not sell the contact information of contractors who buy from us.
         </p>
         <h2>Dataset notice</h2>
         <p>
-          The property and permit datasets we sell are verified, enriched commercial parcel, building
-          permit, and business entity intelligence, and can include owner names, mailing details, and
-          property locations.
+          The datasets we sell are enriched homeowner intent data from verified residential permit and
+          property signals, consented quote leads, and commercial parcel, permit, and business entity
+          intelligence. They can include owner or applicant names, mailing details, and property
+          locations.
         </p>
         <h2>Retention and access</h2>
         <p>

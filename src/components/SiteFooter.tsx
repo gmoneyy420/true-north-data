@@ -11,8 +11,10 @@ export function SiteFooter() {
         </div>
       </div>
       <nav className="footer-links" aria-label="Footer">
-        <a href="/#preview">Free sample</a>
-        <a href="/#datasets">Data catalog</a>
+        <a href="/#lead-packs">Lead packs</a>
+        <a href="/#trigger-lists">Trigger lists</a>
+        <a href="/get-quotes/">Homeowner quotes</a>
+        <a href="/#commercial">Commercial add-ons</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/refunds">Refunds</a>

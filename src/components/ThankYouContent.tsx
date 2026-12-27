@@ -33,7 +33,13 @@ export function ThankYouContent() {
         Keep your Stripe receipt. If you need to add a county, filter, or delivery note, write to{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
-      {pack === "snapshot" ? (
+      {selected?.kind === "lead" ? (
+        <p>
+          Quote leads are exclusive and come only from homeowners who opted in and consented to be
+          contacted. Delivery happens as requests arrive in your chosen area.
+        </p>
+      ) : null}
+      {selected?.kind === "commercial-snapshot" || pack === "snapshot" ? (
         <p>
           The snapshot includes a 7-day data-quality guarantee. See the{" "}
           <a href="/refunds">Refund & Cancellation Policy</a> for details.
@@ -45,7 +51,7 @@ export function ThankYouContent() {
         </p>
       )}
       <p>
-        <a className="btn btn-gold" href="/#datasets">
+        <a className="btn btn-gold" href="/#lead-packs">
           Return to the catalog
         </a>
       </p>
