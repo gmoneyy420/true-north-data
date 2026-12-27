@@ -1,8 +1,8 @@
 User-Agent: *
 Allow: /
-Allow: /terms
-Allow: /privacy
-Allow: /refunds
+Allow: /terms/
+Allow: /privacy/
+Allow: /refunds/
 Disallow: /admin
 Disallow: /api/
 
