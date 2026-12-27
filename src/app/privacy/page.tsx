@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         </p>
         <h2>Information we collect</h2>
         <p>
-          Order and contact forms prepare an email to info@truenorthpm.xyz with the details you enter,
+          Order and contact forms prepare an email to sales@truenorthdata.pro with the details you enter,
           such as name, email, company, selected pack or county, and any notes about the data you need.
           This website does not store those form submissions. Stripe processes payment details when you
           use Stripe checkout. True North Data Services does not receive full card numbers.

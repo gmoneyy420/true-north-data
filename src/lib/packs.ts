@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "info@truenorthpm.xyz";
+export const CONTACT_EMAIL = "sales@truenorthdata.pro";
 
 export const SINGLE_COUNTY_SCOPE =
   "Commercial parcels and recorded property sales are available for any Wisconsin county. Building permits currently cover Eau Claire County, with additional counties added on request.";

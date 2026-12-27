@@ -52,7 +52,7 @@ test("homepage renders live Stripe Buy Now links and keeps the invoice modal", a
   assert.match(html, /href="\/refunds"/);
   assert.doesNotMatch(html, /noindex/i);
   assert.doesNotMatch(html, /gumroad/i);
-  assert.match(html, /info@truenorthpm\.xyz/);
+  assert.match(html, /sales@truenorthdata\.pro/);
   assert.equal(html.includes(OLD_CONTACT_DOMAIN), false);
 });
 
@@ -71,7 +71,7 @@ test("legal, thank-you, robots, and sitemap pages are available", async () => {
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.doesNotMatch(html, /\b\d{2,5}\s+[A-Z][a-z]+\s+(Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd)\b/);
-    assert.match(html, /info@truenorthpm\.xyz/);
+    assert.match(html, /sales@truenorthdata\.pro/);
     assert.equal(html.includes(OLD_CONTACT_DOMAIN), false);
   }
 
@@ -172,7 +172,7 @@ test("source files no longer mention the old contact domain", async () => {
     assert.equal(text.includes(OLD_CONTACT_DOMAIN), false, file);
   }
   const packs = await readFile(new URL("../src/lib/packs.ts", import.meta.url), "utf8");
-  assert.match(packs, /CONTACT_EMAIL = "info@truenorthpm\.xyz"/);
+  assert.match(packs, /CONTACT_EMAIL = "sales@truenorthdata\.pro"/);
 });
 
 test("source files keep the paid summary out of public data", async () => {

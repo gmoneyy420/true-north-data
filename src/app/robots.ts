@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: ["/", "/terms", "/privacy", "/refunds"],
       disallow: ["/admin", "/api/"],
     },
-    sitemap: "https://data.truenorthpm.xyz/sitemap.xml",
+    sitemap: "https://truenorthdata.pro/sitemap.xml",
   };
 }

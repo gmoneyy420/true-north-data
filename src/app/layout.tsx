@@ -24,11 +24,11 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://data.truenorthpm.xyz"),
+  metadataBase: new URL("https://truenorthdata.pro"),
   title: "True North Data Services",
   description:
     "Verified, enriched, unmasked commercial parcel, building permit, and business entity intelligence for Wisconsin, Minnesota, and Iowa. Ready-to-import CSV and Parquet datasets with instant Stripe checkout.",
-  alternates: { canonical: "https://data.truenorthpm.xyz/" },
+  alternates: { canonical: "https://truenorthdata.pro/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "True North Data Services",
-    url: "https://data.truenorthpm.xyz/",
+    url: "https://truenorthdata.pro/",
     siteName: "True North Data Services",
-    images: [{ url: "https://data.truenorthpm.xyz/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
+    images: [{ url: "https://truenorthdata.pro/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
   },
 };
 
@@ -49,8 +49,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={[display.variable, sans.variable, mono.variable].join(" ")}>
       <head>
         <meta property="og:title" content="True North Data Services" />
-        <meta property="og:url" content="https://data.truenorthpm.xyz/" />
-        <meta property="og:image" content="https://data.truenorthpm.xyz/og.jpg" />
+        <meta property="og:url" content="https://truenorthdata.pro/" />
+        <meta property="og:image" content="https://truenorthdata.pro/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
