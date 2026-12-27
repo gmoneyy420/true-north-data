@@ -37,7 +37,11 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
   },
   "single-county": {
     summary: "One Wisconsin county or the Eau Claire–Chippewa metro, monthly.",
-    bullets: ["Commercial parcels for your county", "Recorded property sales", "CSV, ready for Excel"],
+    bullets: [
+      "Commercial parcels for your county",
+      "Recorded property sales",
+      "Eau Claire County WI building permits",
+    ],
   },
   "statewide-monthly": {
     summary: "All 72 Wisconsin counties, refreshed monthly.",

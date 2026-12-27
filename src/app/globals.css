@@ -1173,7 +1173,17 @@ main,
 }
 
 .preview-toolbar {
-  grid-template-columns: 1.3fr 0.9fr 0.9fr minmax(220px, 1.1fr);
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+
+.preview-toolbar .preview-actions {
+  grid-column: 1 / -1;
+}
+
+.preview-toolbar .preview-actions .btn {
+  width: auto;
+  padding-inline: 18px;
+  white-space: nowrap;
 }
 
 .admin-unlock {
@@ -1269,6 +1279,11 @@ main,
   .preview-actions,
   .preview-actions .btn {
     width: 100%;
+  }
+
+  .preview-toolbar .preview-actions .btn {
+    width: 100%;
+    white-space: normal;
   }
 }
 
@@ -2215,6 +2230,16 @@ button.schema-tab,
 
 .section-heading {
   margin-bottom: 24px;
+}
+
+.section-heading p {
+  max-width: 46rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.preview-panel .state-tabs {
+  margin-top: 0;
 }
 
 .price-card h3 {

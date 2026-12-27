@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/terms", "/privacy", "/refunds"],
+      allow: ["/", "/terms/", "/privacy/", "/refunds/"],
       disallow: ["/admin", "/api/"],
     },
     sitemap: "https://truenorthdata.pro/sitemap.xml",
