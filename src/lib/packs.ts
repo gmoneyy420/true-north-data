@@ -324,6 +324,12 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: "The one-time Iowa commercial parcel file and recent LLC formations are emailed within 1 business day, or immediately when automated fulfillment is available.",
     kind: "commercial-snapshot",
   },
+  "single-pay-per-lead": {
+    name: "Pay-Per-Lead (1 Exclusive Homeowner Quote Lead)",
+    price: "$49.99 one-time",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades (roofing, exteriors, HVAC, solar, remodel). Your 1 exclusive, opt-in homeowner quote lead is delivered by email/CSV as a homeowner submits a quote request in your service area. No subscription.`,
+    kind: "lead",
+  },
   "starter-lead-pack": {
     name: "Starter Lead Pack (5 Exclusive Homeowner Quote Leads)",
     price: "$199 one-time",
