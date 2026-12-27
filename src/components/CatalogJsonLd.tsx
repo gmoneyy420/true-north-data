@@ -1,4 +1,4 @@
-import { CONSUMER_PACKS } from "@/lib/consumerPacks";
+import { TRIGGER_PACKS } from "@/lib/consumerPacks";
 import {
   CONTACT_EMAIL,
   IOWA_PACKS,
@@ -35,7 +35,7 @@ function offerFor(pack: { id: string; name: string; price: string; cadence: stri
 }
 
 export function CatalogJsonLd() {
-  const products = [...CONSUMER_PACKS, UPPER_MIDWEST_BUNDLE, ...PACKS, ...MINNESOTA_PACKS, ...IOWA_PACKS].map(offerFor);
+  const products = [...TRIGGER_PACKS, UPPER_MIDWEST_BUNDLE, ...PACKS, ...MINNESOTA_PACKS, ...IOWA_PACKS].map(offerFor);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -49,9 +49,9 @@ export function CatalogJsonLd() {
       {
         "@type": "Dataset",
         "@id": `${SITE}/#dataset`,
-        name: "Homeowner Intent Trigger Lists — Residential Permits and Recent Homebuyers",
+        name: "Upper Midwest Homeowner Intent and Storm-Chaser Data Feeds",
         description:
-          "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly homeowner intent trigger lists of residential permits, recent homebuyers, and new movers in Wisconsin and Minnesota (43,655 verified records). Commercial parcel files for Wisconsin, Minnesota, and Iowa are available as a secondary add-on. Delivered as CSV.",
+          "Ready-to-deliver weekly homeowner intent and Storm-Chaser data feeds of residential permits, recent homebuyers, new movers, and NOAA-matched hail and wind-hit homeowners in Wisconsin, Minnesota, and Iowa. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Commercial parcel files are available as a secondary add-on. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },

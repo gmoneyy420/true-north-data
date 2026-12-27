@@ -3,6 +3,7 @@ import { DataPacks } from "@/components/DataPacks";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import { loadParcelSamples } from "@/lib/loadData";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
@@ -23,22 +24,24 @@ export default async function HomePage() {
             Ready to Hire.
           </h1>
           <p className="mp-hero-sub">
-            Exclusive opt-in quote leads, storm-chaser hail/wind alerts &amp; weekly permit signals across WI, MN &amp; IA.
+            Ready-to-deliver Upper Midwest Homeowner Intent &amp; Storm-Chaser Data Feeds: residential
+            permits, recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners.
+            Delivered every Monday morning, filtered to your exact county, metro, or state.
           </p>
           <div className="mp-pills">
-            <a className="mp-pill mp-pill-cyan" href="#lead-packs">
-              <i aria-hidden="true" /> Leads from <strong>$34.90</strong>
-            </a>
             <a className="mp-pill mp-pill-amber" href="#trigger-lists">
-              <i aria-hidden="true" /> Intent from <strong>$29/mo</strong>
+              <i aria-hidden="true" /> Weekly feeds from <strong>$29/mo</strong>
+            </a>
+            <a className="mp-pill mp-pill-cyan" href="#trigger-30day-snapshot">
+              <i aria-hidden="true" /> 30-Day Snapshot <strong>$49</strong>
             </a>
           </div>
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="#lead-packs">
-              View Pricing
+              View Data Plans
             </a>
-            <a className="mp-btn mp-btn-ghost" href="/get-quotes/">
-              Homeowners: Request a Quote
+            <a className="mp-btn mp-btn-ghost" href="#commercial">
+              Commercial Add-Ons
             </a>
           </div>
         </div>
@@ -113,48 +116,34 @@ export default async function HomePage() {
 
       <section className="section" id="how-it-works">
         <div className="section-heading">
-          <p className="eyebrow">How it works &amp; compliance</p>
-          <h2>Consented leads. Verified signals.</h2>
+          <p className="eyebrow">How delivery works</p>
+          <h2>Monday feeds, filtered to the area you paid for.</h2>
         </div>
         <div className="card-grid three">
           <article className="glass info-card">
-            <p className="panel-kicker">01 · Homeowner opts in</p>
-            <h3>Quote request with TCPA consent</h3>
+            <p className="panel-kicker">01 · Choose your plan</p>
+            <h3>Weekly feed or 30-day snapshot</h3>
             <p>
-              Homeowners request quotes at <a href="/get-quotes/">truenorthdata.pro/get-quotes</a>. The form
-              requires an explicit consent checkbox agreeing to be contacted by phone, text, or email by
-              True North Data Services and matched local contractors about their request.
+              Pick Single Metro Weekly at $29/mo, the Upper Midwest Weekly Feed at $69/mo, or the
+              30-Day Snapshot at $49 one-time. Checkout asks for the county, metro, or state you want.
             </p>
           </article>
           <article className="glass info-card">
-            <p className="panel-kicker">02 · Exclusive routing</p>
-            <h3>Matched to one contractor</h3>
+            <p className="panel-kicker">02 · Exact area filter</p>
+            <h3>Only the area entered at checkout</h3>
             <p>
-              Each consented request is routed to a single contractor whose trade and service area match,
-              and delivered by email/CSV with the homeowner&apos;s contact details and project scope.
+              Each CSV is filtered to the exact county, metro, or state named at checkout, so you receive
+              the area you paid for.
             </p>
           </article>
           <article className="glass info-card">
-            <p className="panel-kicker">03 · Weekly refresh</p>
-            <h3>Verified property &amp; permit signals</h3>
+            <p className="panel-kicker">03 · Monday delivery</p>
+            <h3>Emailed every Monday morning</h3>
             <p>
-              Trigger lists are refreshed weekly from verified residential permit and property signals,
-              cleaned, deduplicated, and tagged by trade category so crews can prioritize outreach.
+              Weekly feeds arrive every Monday morning with residential permits, recent homebuyers and
+              new movers, and NOAA-matched hail and wind-hit homeowners. The snapshot is a one-time CSV.
             </p>
           </article>
-        </div>
-      </section>
-
-      <section className="section homeowner-cta" id="homeowners">
-        <div className="glass contact-strip-inner">
-          <div>
-            <p className="eyebrow">For homeowners</p>
-            <h2>Need a roof or home service quote?</h2>
-            <p>Get matched with local pros — free quotes in minutes.</p>
-          </div>
-          <a className="btn btn-gold" href="/get-quotes/">
-            Get Free Quotes →
-          </a>
         </div>
       </section>
 
@@ -178,14 +167,16 @@ export default async function HomePage() {
         </details>
       </section>
 
-      <section className="section contact-strip" id="contact">
+      <section className="section contact-strip waitlist-contact" id="contact">
         <div>
-          <p className="eyebrow">Custom areas &amp; trades</p>
-          <h2>Need a specific county, trade, or custom homeowner list?</h2>
+          <p className="eyebrow">County waitlist &amp; custom areas</p>
+          <h2>Join the county waitlist or ask for a custom homeowner data feed.</h2>
+          <p>
+            Exclusive 1-to-1 homeowner quote requests are early access only. Tell us your county and trade
+            and we will follow up by email.
+          </p>
         </div>
-        <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}?subject=Homeowner%20lead%20or%20intent%20data%20request`}>
-          Email {CONTACT_EMAIL}
-        </a>
+        <WaitlistForm />
       </section>
     </SiteShell>
   );

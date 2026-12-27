@@ -30,15 +30,15 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Exclusive Homeowner Quote Requests & Project Triggers";
+const title = "Upper Midwest Homeowner Intent & Storm-Chaser Data Feeds";
 const description =
-  "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly residential permit, recent homebuyer, and new-mover intent lists for Wisconsin, Minnesota, and Iowa. Commercial parcel data available as an add-on.";
+  "Ready-to-deliver Upper Midwest homeowner intent and Storm-Chaser data feeds: residential permits, recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners for Wisconsin, Minnesota, and Iowa. Delivered every Monday morning, filtered to your county, metro, or state. Commercial parcel data available as an add-on.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-preview-v2.jpg",
   width: 1200,
   height: 630,
   type: "image/jpeg",
-  alt: "True North Data Services — Exclusive homeowner quote requests and project triggers",
+  alt: "True North Data Services — Upper Midwest homeowner intent and Storm-Chaser data feeds",
 };
 
 export const metadata: Metadata = {

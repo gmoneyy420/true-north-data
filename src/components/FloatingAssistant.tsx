@@ -8,50 +8,51 @@ type Msg = { from: "bot" | "user"; text: string };
 type Status = "idle" | "sending" | "sent" | "error";
 
 const GREETING =
-  "Hi! I'm the True North AI Assistant. Ask me anything about how True North Data Services operates — exclusive leads, pricing, Storm-Chaser hail & wind tracking, coverage across WI, MN & IA, file formats, checkout, or delivery.";
+  "Hi! I'm the True North AI Assistant. Ask me about the ready-to-deliver weekly data feeds, the 30-Day Snapshot, Storm-Chaser hail & wind tracking, Monday delivery, area filtering at checkout, coverage across WI, MN & IA, or the early-access quote-request waitlist.";
 
 const CHIPS = [
-  "How do exclusive leads work?",
   "What's included in pricing?",
-  "Which areas do you cover?",
   "How fast is delivery?",
+  "Which areas do you cover?",
   "How does Storm-Chaser work?",
+  "Are exclusive quote requests available?",
   "Ask our team directly",
 ];
 
 const ANSWERS = {
   exclusive:
-    "Every quote lead is a 100% exclusive, opt-in homeowner quote request: the homeowner filled out our quote form and agreed to be contacted. Each lead goes to one contractor only — never shared or resold. The Pro Lead Pack adds priority routing and a territory lock, so your chosen ZIPs or counties are reserved for your trade while your pack is active.",
+    "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now, so contractors are not charged $199 or $349 before quote volume is live. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
   pricing:
-    "Exclusive opt-in quote leads: Starter Lead Pack $199 for 5 leads ($39.80/lead), Pro Lead Pack $349 for 10 leads ($34.90/lead, Best Value), and Weekly Auto-Replenish $179/mo for 5 exclusive leads per month. Weekly intent trigger lists: Single Metro Weekly $29/mo, Upper Midwest Weekly Feed (WI + MN + IA) $69/mo, and the 30-Day Snapshot $49 one-time. Commercial add-on: 333,598 Upper Midwest commercial parcels across WI, MN & IA.",
+    "Three ready-to-deliver homeowner data plans: Single Metro Weekly $29/mo for permits, new movers, and Storm-Chaser triggers in 1 metro or county, refreshed every Monday; Upper Midwest Weekly Feed $69/mo (Most Popular / Best Value) for the full WI + MN + IA weekly homeowner permits, new movers, and Storm-Chaser hail/wind feed; and the 30-Day Snapshot $49 one-time for an immediate filtered CSV of your target county, metro, or state, with no recurring billing. Commercial parcel and LLC data is a secondary add-on.",
   coverage:
-    "We cover Wisconsin, Minnesota, and Iowa. Current verified signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and 64,201 residential homeowner records for Eau Claire & Chippewa Counties WI. Storm-Chaser tracking covers 4,214 hail and wind events across 256 WI, MN & IA counties, including 47,048 storm-hit homeowners within 3 miles in Eau Claire & Chippewa Counties, WI.",
+    "We cover Wisconsin, Minnesota, and Iowa. At checkout you enter the exact county, metro, or state you want, and the file is filtered to that area. Current signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and Storm-Chaser tracking of 4,214 hail and wind events across 256 WI, MN & IA counties.",
   delivery:
-    "Checkout is instant and secure through Stripe. Quote leads are routed directly to you by email/CSV as opted-in homeowners submit requests in your chosen ZIPs or counties, so timing depends on incoming requests. Intent trigger lists are delivered as ready-to-import CSV & Parquet exports; weekly feeds refresh weekly, and the 30-day snapshot is a one-time export.",
+    "Weekly feeds are delivered automatically every Monday morning. The 30-Day Snapshot is a one-time filtered CSV, not a subscription. Checkout is through Stripe, and the target county, metro, or state entered at checkout is the area the CSV is filtered to.",
   formats:
-    "Intent lists and snapshots come as clean, ready-to-import CSV & Parquet exports. Exclusive quote leads are delivered by email/CSV with the homeowner's consented name, phone, email, address or ZIP, project scope, and timeline.",
+    "Weekly feeds and the 30-Day Snapshot are delivered as clean, ready-to-import CSV files, with Parquet available for the data exports. Each file is filtered to the county, metro, or state entered at checkout.",
   storm:
-    "Storm-Chaser tracks hail and wind corridors across Wisconsin, Minnesota, and Iowa: 4,214 verified storm events across 256 counties. Homeowners within a 3-mile radius of those tracks are flagged, including 47,048 storm-hit homeowners in Eau Claire & Chippewa Counties, WI, so roofing, siding, window, and exterior contractors can reach storm-affected homeowners. Tap \"Ask our team directly\" to ask about your area.",
+    "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds and the 30-Day Snapshot, filtered to the area you choose at checkout.",
   cancel:
-    "Weekly Auto-Replenish ($179/mo) and the weekly intent feeds ($29/mo and $69/mo) are subscriptions you can cancel anytime. The Starter and Pro lead packs and the 30-Day Snapshot are one-time purchases.",
+    "Single Metro Weekly ($29/mo) and the Upper Midwest Weekly Feed ($69/mo) are subscriptions you can cancel anytime. The 30-Day Snapshot ($49) is a one-time purchase with no recurring billing.",
   homeowner:
-    "Homeowners can request free quotes at truenorthdata.pro/get-quotes. The form asks for consent to be contacted, and each request is matched to one local contractor.",
+    "Exclusive 1-to-1 homeowner quote requests are waitlist and early access. Contractors can join the county waitlist from the contact form on this page. Homeowners who want a free quote use the separate True North Local Quote Match page.",
   contact:
     "You can reach our team at sales@truenorthdata.pro. Drop your info below and we'll reply by email.",
   fallback:
-    "I'm not sure about that one yet. I can help with exclusive leads, pricing, coverage, delivery, formats, or subscriptions — or leave your details below and our team will reply by email.",
+    "I'm not sure about that one yet. I can help with the $29/mo, $69/mo, and $49 data plans, Monday delivery, area filtering, coverage, Storm-Chaser, or the quote-request waitlist — or leave your details below and our team will reply by email.",
 };
 
 function answer(raw: string): { text: string; contact?: boolean } {
   const q = raw.toLowerCase();
-  if (/team|human|person|contact|call me|talk to|email|custom|quote me/.test(q)) return { text: ANSWERS.contact, contact: true };
-  if (/price|pricing|cost|how much|\$|plan|pack|subscription cost|buy/.test(q)) return { text: ANSWERS.pricing };
+  if (/team|human|person|contact|call me|talk to|email|custom/.test(q)) return { text: ANSWERS.contact, contact: true };
+  if (/waitlist|early access|exclusiv|quote request|quote lead|lead pack|\$199|\$349|\$179/.test(q)) return { text: ANSWERS.exclusive };
+  if (/price|pricing|cost|how much|\$|plan|pack|subscription cost|buy|snapshot/.test(q)) return { text: ANSWERS.pricing };
   if (/storm|hail|wind/.test(q)) return { text: ANSWERS.storm };
-  if (/exclusiv|shar|resold|operat|how do|how does|work|territory|lock/.test(q)) return { text: ANSWERS.exclusive };
-  if (/cover|area|where|state|wisconsin|minnesota|iowa|county|counties|zip|signal|permit|records|homebuyer/.test(q))
+  if (/filter|checkout area|exact area/.test(q)) return { text: ANSWERS.delivery };
+  if (/deliver|fast|when|monday|long|speed|receive|fulfill/.test(q)) return { text: ANSWERS.delivery };
+  if (/cover|area|where|state|wisconsin|minnesota|iowa|county|counties|zip|signal|permit|records|homebuyer|mover/.test(q))
     return { text: ANSWERS.coverage };
   if (/csv|parquet|format|file|export/.test(q)) return { text: ANSWERS.formats };
-  if (/deliver|fast|when|long|speed|receive|fulfill/.test(q)) return { text: ANSWERS.delivery };
   if (/cancel|refund|renew/.test(q)) return { text: ANSWERS.cancel };
   if (/homeowner|get quotes|my roof/.test(q)) return { text: ANSWERS.homeowner };
   return { text: ANSWERS.fallback, contact: true };
@@ -154,7 +155,7 @@ export function FloatingAssistant() {
               <p className="tna-title">
                 True North AI Assistant <span className="tna-online">· Online</span>
               </p>
-              <p className="tna-sub">Leads, pricing, coverage &amp; delivery</p>
+              <p className="tna-sub">Data feeds, pricing, coverage &amp; delivery</p>
             </div>
             <button
               type="button"

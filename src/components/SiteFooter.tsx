@@ -11,10 +11,11 @@ export function SiteFooter() {
         </div>
       </div>
       <nav className="footer-links" aria-label="Footer">
-        <a href="/#lead-packs">Lead packs</a>
-        <a href="/#trigger-lists">Trigger lists</a>
-        <a href="/get-quotes/">Homeowner quotes</a>
+        <a href="/#lead-packs">Data feeds</a>
+        <a href="/#trigger-lists">Weekly plans</a>
         <a href="/#commercial">Commercial add-ons</a>
+        <a href="/#contact">County waitlist</a>
+        <a className="footer-quiet" href="/get-quotes/">Homeowner quotes</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/refunds">Refunds</a>

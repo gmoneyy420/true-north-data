@@ -4,10 +4,9 @@ import { useEffect, useState } from "react";
 
 
 const links = [
-  { href: "/#lead-packs", label: "Lead Packs" },
-  { href: "/#trigger-lists", label: "Trigger Lists" },
+  { href: "/#lead-packs", label: "Data Feeds" },
+  { href: "/#trigger-lists", label: "Weekly Plans" },
   { href: "/#commercial", label: "Commercial" },
-  { href: "/get-quotes/", label: "Homeowner Quotes" },
 ];
 
 export function SiteHeader() {
@@ -45,7 +44,7 @@ export function SiteHeader() {
             </a>
           ))}
           <a className="btn btn-gold btn-compact" href="/#lead-packs">
-            Get Leads
+            View Plans
           </a>
         </nav>
         <button
@@ -67,7 +66,7 @@ export function SiteHeader() {
           </a>
         ))}
         <a className="btn btn-gold" href="/#lead-packs" onClick={() => setOpen(false)}>
-          Get Leads
+          View Plans
         </a>
       </div>
     </header>

@@ -1,196 +1,94 @@
-"use client";
-
-import { FormEvent, useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/packs";
-
 const SERVICES = [
-  "Roofing & Exteriors",
-  "Siding / Windows",
-  "HVAC",
-  "Solar",
-  "Flooring & Remodel",
-  "Landscaping & Snow",
+  "Roofing & Storm Repair",
+  "Siding & Gutters",
+  "Windows & Doors",
+  "Interior Remodeling & Flooring",
+  "HVAC & Heating/Cooling",
+  "Landscaping & Lawn Care",
+  "Snow Removal / Property Maintenance",
+  "Other Home Project",
 ];
 
-const TIMELINES = ["As soon as possible", "Within 1 month", "1–3 months", "Just researching"];
+const TIMELINES = ["ASAP", "Within 30 days", "1–3 months", "Just planning"];
 
-const CONSENT_TEXT =
-  "I agree to be contacted by phone, text, or email by True North Data Services and matched local contractors regarding my quote request.";
-
-type Status = "idle" | "sending" | "sent" | "fallback";
+const CONSENT =
+  "I agree to be contacted by one matched local contractor by phone, text, or email about my project. No spam or mass sharing.";
 
 export function QuoteRequestForm() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
-  const [mailto, setMailto] = useState("");
-
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const get = (k: string) => String(data.get(k) ?? "").trim();
-
-    const payload = {
-      name: get("name"),
-      phone: get("phone"),
-      email: get("email"),
-      location: get("location"),
-      service: get("service"),
-      timeline: get("timeline"),
-      notes: get("notes"),
-      consent: data.get("consent") === "yes",
-    };
-
-    if (payload.name.length < 2) return setError("Please enter your full name.");
-    if (payload.phone.replace(/\D/g, "").length < 10) return setError("Please enter a valid phone number.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return setError("Please enter a valid email address.");
-    if (!payload.location) return setError("Please enter your ZIP code or city.");
-    if (!payload.service) return setError("Please choose the service you need.");
-    if (!payload.consent) return setError("Please check the consent box so we can contact you about your quote.");
-    if (get("_honey")) return; // spam trap
-
-    setError("");
-    setStatus("sending");
-
-    const body = {
-      _subject: `New homeowner quote request: ${payload.service} — ${payload.location}`,
-      _template: "table",
-      _captcha: "false",
-      "Full name": payload.name,
-      Phone: payload.phone,
-      Email: payload.email,
-      "ZIP / City": payload.location,
-      "Service needed": payload.service,
-      "Project timeline": payload.timeline,
-      Notes: payload.notes,
-      "TCPA consent": `Yes — ${CONSENT_TEXT}`,
-      "Consent timestamp": new Date().toISOString(),
-      "Page URL": window.location.href,
-    };
-
-    const mailBody = [
-      `Full name: ${payload.name}`,
-      `Phone: ${payload.phone}`,
-      `Email: ${payload.email}`,
-      `ZIP / City: ${payload.location}`,
-      `Service needed: ${payload.service}`,
-      `Project timeline: ${payload.timeline}`,
-      `Notes: ${payload.notes}`,
-      "",
-      `Consent: ${CONSENT_TEXT}`,
-    ].join("\n");
-    setMailto(
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Quote request: ${payload.service} — ${payload.location}`)}&body=${encodeURIComponent(mailBody)}`,
-    );
-
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      });
-      const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
-      if (res.ok && (json.success === true || json.success === "true")) {
-        setStatus("sent");
-        form.reset();
-        return;
-      }
-      setStatus("fallback");
-    } catch {
-      setStatus("fallback");
-    }
-  }
-
-  if (status === "sent") {
-    return (
-      <div className="glass quote-confirm" role="status">
-        <p className="eyebrow">Request received</p>
-        <h2>Thanks — your quote request is in.</h2>
-        <p>
-          We&apos;ll match you with a local pro for your project. Watch for a call, text, or email from
-          True North Data Services or a matched local contractor.
-        </p>
-        <a className="btn btn-glass" href="/">
-          Back to home
-        </a>
-      </div>
-    );
-  }
-
   return (
-    <form className="contact-form quote-form glass" onSubmit={onSubmit} noValidate>
-      <div className="form-grid">
+    <form
+      className="hq-form"
+      action="https://formsubmit.co/sales@truenorthdata.pro"
+      method="POST"
+    >
+      <input type="hidden" name="_subject" value="New Homeowner Quote Request — True North Local Quote Match" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://truenorthdata.pro/thank-you/?pack=homeowner-quote" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input className="hq-honey" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+      <fieldset className="hq-services">
+        <legend>Service needed</legend>
+        <div className="hq-pills">
+          {SERVICES.map((service, index) => (
+            <label className="hq-pill" key={service}>
+              <input type="radio" name="service" value={service} required={index === 0} />
+              <span>{service}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="hq-grid">
         <label>
-          Full name
-          <input name="name" autoComplete="name" required />
+          Homeowner Name
+          <input name="name" autoComplete="name" required maxLength={120} />
         </label>
         <label>
           Phone
-          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required />
+          <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={40} />
         </label>
         <label>
           Email
-          <input name="email" type="email" autoComplete="email" inputMode="email" required />
+          <input name="email" type="email" autoComplete="email" inputMode="email" required maxLength={160} />
         </label>
         <label>
-          ZIP code or city
-          <input name="location" autoComplete="postal-code" required />
-        </label>
-        <label>
-          Service needed
-          <select name="service" defaultValue="" required>
-            <option value="" disabled>
-              Choose a service
-            </option>
-            {SERVICES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Project timeline
-          <select name="timeline" defaultValue={TIMELINES[0]}>
-            {TIMELINES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+          City &amp; ZIP Code
+          <input name="location" autoComplete="postal-code" required maxLength={120} placeholder="Eau Claire, WI 54701" />
         </label>
       </div>
+
       <label>
-        Brief notes about your project
-        <textarea name="notes" rows={4} placeholder="Example: roof is about 20 years old, some missing shingles after a storm." />
+        Project Details
+        <textarea
+          name="details"
+          rows={4}
+          maxLength={2000}
+          placeholder="Tell us a little about the project, such as storm damage, a repair, or a remodel."
+        />
       </label>
-      <label className="consent-row">
-        <input name="consent" type="checkbox" value="yes" required />
-        <span>{CONSENT_TEXT} Consent is not a condition of purchase. Message and data rates may apply.</span>
-      </label>
-      <input className="honey" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      {error ? (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {status === "fallback" ? (
-        <div className="form-fallback" role="alert">
-          <p>
-            We couldn&apos;t send your request automatically. Please email it to{" "}
-            <a href={mailto || `mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll match you with a local pro.
-          </p>
-          <a className="btn btn-glass" href={mailto || `mailto:${CONTACT_EMAIL}`}>
-            Email my quote request
-          </a>
+
+      <fieldset className="hq-services">
+        <legend>Preferred Timeline</legend>
+        <div className="hq-pills">
+          {TIMELINES.map((timeline, index) => (
+            <label className="hq-pill" key={timeline}>
+              <input type="radio" name="timeline" value={timeline} required={index === 0} defaultChecked={index === 1} />
+              <span>{timeline}</span>
+            </label>
+          ))}
         </div>
-      ) : null}
-      <button className="btn btn-gold" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Get My Free Quotes"}
+      </fieldset>
+
+      <label className="hq-consent">
+        <input name="consent" type="checkbox" value="yes" required />
+        <span>{CONSENT}</span>
+      </label>
+
+      <button className="hq-submit" type="submit">
+        Get My Free Quote
       </button>
-      <p className="storefront-note">
-        Free for homeowners. See our <a href="/privacy">Privacy Policy</a>.
-      </p>
+      <p className="hq-note">100% free for homeowners. Zero obligation. One local pro, never a list of callers.</p>
     </form>
   );
 }
