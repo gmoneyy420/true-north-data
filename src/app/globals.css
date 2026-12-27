@@ -4161,3 +4161,83 @@ body, html { background: #000000; }
   .hq-grid { grid-template-columns: 1fr; }
   .hq-form, .hq-thanks { padding: 16px; }
 }
+
+
+/* ===== GB-61: clean hero background + clearly visible Wisconsin map (matches link preview) ===== */
+/* Lower sections: drop the repeated topographic map so the page reads clean and black. */
+.mp-signals-map,
+.mp-pricing-map { display: none; }
+.mp-signals,
+.mp-pricing { background: #000000; }
+
+/* Hero map: same artwork as the link preview, kept crisp on the right. */
+.mp-hero { background: #000000; }
+.mp-hero-map {
+  opacity: 1;
+  background-image: url("/images/media-map-bg.png");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+}
+/* Preview-style fade: solid black behind the copy on the left, map fully visible on the right. */
+.mp-hero-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      #000000 0%,
+      #000000 40%,
+      rgba(0, 0, 0, 0.88) 54%,
+      rgba(0, 0, 0, 0.55) 66%,
+      rgba(0, 0, 0, 0.12) 80%,
+      rgba(0, 0, 0, 0) 92%),
+    linear-gradient(180deg,
+      rgba(0, 0, 0, 0) 70%,
+      rgba(0, 0, 0, 0.55) 100%);
+}
+.mp-hero h1,
+.mp-hero-sub {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.9);
+}
+
+
+
+@media (min-width: 981px) {
+  /* Desktop: settle the Wisconsin map into the open lower-right of the hero, clear of the headline. */
+  .mp-hero-map {
+    background-size: auto 78%;
+    background-position: right bottom;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  }
+}
+
+@media (max-width: 980px) {
+  /* Mobile: show the Wisconsin map as a clean banner at the top of the hero, then fade to black behind the copy. */
+  .mp-hero { justify-content: flex-start; }
+  .mp-hero-map {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: clamp(250px, 72vw, 420px);
+    opacity: 1;
+    background-position: 100% 0%;
+    background-size: 200% auto;
+  }
+  .mp-hero-map::after {
+    background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 58%,
+      rgba(0, 0, 0, 0.75) 84%,
+      #000000 100%);
+  }
+  .mp-hero-inner { padding-top: 14px; padding-bottom: 110px; }
+}
+
+@media (max-width: 760px) {
+  /* Phone: slightly shorter map banner so the hero copy clears the floating assistant button. */
+  .mp-hero-map { height: clamp(220px, 60vw, 270px); }
+}
