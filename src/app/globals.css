@@ -3847,7 +3847,8 @@ body, html { background: #000000; }
   .mp-hero { min-height: 0; }
   .mp-hero-map, .mp-signals-map { background-position: 78% top; background-size: auto 100%; opacity: 0.7; }
   .mp-hero-inner { padding: 64px 0 120px; }
-  .mp-hero h1 { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+  /* Keep "HOMEOWNERS" inside the 18px side gutters on phones (Michroma is very wide). */
+  .mp-hero h1 { font-size: clamp(1.3rem, 7.4vw, 3rem); letter-spacing: 0; }
   .mp-hero-actions .mp-btn { flex: 1 1 auto; }
   .mp-hero-foot, .mp-signals-foot { flex-wrap: wrap; gap: 8px 14px; font-size: 0.72rem; padding-right: 0; }
   .mp-hero-foot a, .mp-signals-foot a { margin-left: 0; }
