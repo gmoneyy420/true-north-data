@@ -2450,3 +2450,326 @@ button.schema-tab,
     padding: 18px;
   }
 }
+
+/* ===== Futuristic type + metallic silver accents (Dec 27, 2026) ===== */
+:root {
+  --silver-bright: #d9e0e8;
+  --silver: #c0c8d4;
+  --silver-mid: #9aa4b2;
+  --silver-deep: #6f7886;
+  --silver-sheen: linear-gradient(
+    100deg,
+    #9aa4b2 0%,
+    #d9e0e8 22%,
+    #ffffff 38%,
+    #c0c8d4 52%,
+    #8e98a6 70%,
+    #d9e0e8 86%,
+    #aab3c0 100%
+  );
+  --silver-brushed: linear-gradient(
+    90deg,
+    rgba(154, 164, 178, 0) 0%,
+    rgba(192, 200, 212, 0.55) 18%,
+    rgba(217, 224, 232, 0.95) 50%,
+    rgba(192, 200, 212, 0.55) 82%,
+    rgba(154, 164, 178, 0) 100%
+  );
+  --silver-edge: linear-gradient(135deg, #d9e0e8 0%, #6f7886 30%, #c0c8d4 52%, #8b95a3 74%, #e3e9f0 100%);
+  --muted: #aeb6c2;
+  --hairline: #232a34;
+  --line: rgba(192, 200, 212, 0.2);
+  --line-strong: rgba(217, 224, 232, 0.6);
+}
+
+html,
+body {
+  font-family: var(--font-sans), "Space Grotesk", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(192, 200, 212, 0.08), transparent 55%),
+    linear-gradient(rgba(192, 200, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 200, 212, 0.03) 1px, transparent 1px);
+}
+
+/* Display: Orbitron, readable weights, open tracking (no tight kerning) */
+h1,
+h2,
+h3,
+.brand-name,
+.commercial-title,
+.quote-hero h1 {
+  font-family: var(--font-display), "Orbitron", "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2 {
+  letter-spacing: 0.025em;
+}
+
+h1 {
+  line-height: 1.14;
+}
+
+h2 {
+  line-height: 1.2;
+}
+
+h3 {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.hero h1 {
+  font-size: clamp(1.95rem, 4vw, 3.35rem);
+  line-height: 1.16;
+  font-weight: 800;
+  background: var(--silver-sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.08)) drop-shadow(0 10px 28px rgba(192, 200, 212, 0.18));
+}
+
+.section h2,
+.contact-strip h2,
+.homeowner-cta h2,
+.quote-hero h1 {
+  background: linear-gradient(100deg, #ffffff 0%, #d9e0e8 40%, #aeb7c4 70%, #e3e9f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.lede,
+.section-heading p,
+.info-card p,
+.price-card p {
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* Big numbers and prices: Orbitron with silver sheen */
+.stat-value,
+.price span {
+  font-family: var(--font-display), "Orbitron", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--silver-sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.price small {
+  color: var(--silver);
+}
+
+/* Brushed-silver dividers */
+.site-header {
+  border-bottom: 1px solid transparent;
+  border-image: var(--silver-brushed) 1;
+}
+
+.section {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, rgba(154, 164, 178, 0) 0%, rgba(192, 200, 212, 0.45) 50%, rgba(154, 164, 178, 0) 100%) 1;
+}
+
+.hero {
+  border-bottom: 1px solid transparent;
+  border-image: var(--silver-brushed) 1;
+}
+
+.site-footer {
+  border-top: 1px solid transparent;
+  border-image: var(--silver-brushed) 1;
+}
+
+/* Eyebrows and telemetry labels in bright silver */
+.eyebrow,
+.panel-kicker,
+.stat-label,
+.globe-hud,
+.stat-detail {
+  color: var(--silver);
+}
+
+.nav-desktop a,
+.nav-mobile a {
+  color: var(--silver-bright);
+}
+
+/* Cards: silver hairline edges and top highlight */
+.glass,
+.contact-panel,
+.metrics,
+.contact-strip {
+  border-color: rgba(192, 200, 212, 0.26);
+}
+
+.glass {
+  box-shadow: inset 0 1px 0 rgba(217, 224, 232, 0.22);
+}
+
+.glass:hover {
+  border-color: rgba(217, 224, 232, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(217, 224, 232, 0.4),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 32px rgba(192, 200, 212, 0.1);
+}
+
+.price-card.is-featured,
+.bundle-feature .price-card {
+  border-color: rgba(217, 224, 232, 0.7);
+  background:
+    linear-gradient(180deg, rgba(217, 224, 232, 0.08), rgba(192, 200, 212, 0) 42%),
+    #040405;
+  box-shadow:
+    inset 0 1px 0 rgba(233, 238, 244, 0.55),
+    0 0 40px rgba(192, 200, 212, 0.1);
+}
+
+.price-card.is-featured .featured-badge {
+  background: linear-gradient(180deg, rgba(217, 224, 232, 0.22), rgba(154, 164, 178, 0.1));
+  border-color: rgba(217, 224, 232, 0.7);
+  color: #eef2f6;
+}
+
+.metrics {
+  background: #030304;
+  box-shadow: inset 0 1px 0 rgba(217, 224, 232, 0.28);
+}
+
+.metrics .stat-card {
+  border-color: rgba(192, 200, 212, 0.18);
+}
+
+.globe-stage {
+  border-color: rgba(192, 200, 212, 0.3);
+  box-shadow: inset 0 1px 0 rgba(217, 224, 232, 0.2);
+}
+
+.globe-corner {
+  border-color: var(--silver-bright);
+}
+
+/* Buttons: brushed metallic silver */
+.btn-gold,
+.nav-desktop .btn-gold {
+  color: #05070a;
+  background: linear-gradient(180deg, #f2f5f8 0%, #d9e0e8 38%, #c0c8d4 68%, #9aa4b2 100%);
+  border-color: #d9e0e8;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(111, 120, 134, 0.55),
+    0 0 0 1px rgba(192, 200, 212, 0.35),
+    0 8px 26px rgba(192, 200, 212, 0.16);
+}
+
+.btn-gold:hover,
+.nav-desktop .btn-gold:hover {
+  color: #05070a;
+  background: linear-gradient(180deg, #ffffff 0%, #e3e9f0 38%, #cdd5df 68%, #a8b1be 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(111, 120, 134, 0.55),
+    0 0 0 1px rgba(217, 224, 232, 0.6),
+    0 10px 32px rgba(192, 200, 212, 0.28);
+}
+
+.btn-glass {
+  color: var(--silver-bright);
+  border-color: rgba(192, 200, 212, 0.5);
+  background: linear-gradient(180deg, rgba(217, 224, 232, 0.07), rgba(154, 164, 178, 0.02));
+}
+
+.btn-glass:hover {
+  color: #ffffff;
+  border-color: var(--silver-bright);
+  background: rgba(217, 224, 232, 0.1);
+}
+
+.price-card li::before,
+.hero-panel li::before,
+.custom-offer li::before {
+  background: linear-gradient(135deg, #e3e9f0, #9aa4b2);
+  box-shadow: 0 0 6px rgba(217, 224, 232, 0.45);
+}
+
+/* Storm-tracked homeowner callout */
+.storm-callout {
+  position: relative;
+  max-width: 36rem;
+  margin-top: 22px;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid rgba(192, 200, 212, 0.42);
+  border-left: 3px solid var(--silver-bright);
+  background:
+    linear-gradient(135deg, rgba(217, 224, 232, 0.1), rgba(154, 164, 178, 0.02) 60%),
+    #030405;
+  box-shadow: inset 0 1px 0 rgba(233, 238, 244, 0.28);
+}
+
+.storm-callout-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-display), "Orbitron", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--silver-sheen);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.storm-callout-copy {
+  margin: 0;
+  color: #d3d9e1;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.storm-feed-note {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--silver);
+  background: linear-gradient(90deg, rgba(217, 224, 232, 0.08), rgba(154, 164, 178, 0));
+  color: #c9d0da;
+}
+
+.storm-feed-note strong {
+  color: var(--silver-bright);
+}
+
+@media (max-width: 720px) {
+  h1,
+  h2 {
+    letter-spacing: 0.015em;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 7.6vw, 2.3rem);
+    line-height: 1.2;
+  }
+
+  .storm-callout {
+    padding: 14px 14px 14px 16px;
+  }
+
+  .storm-callout-kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+  }
+}

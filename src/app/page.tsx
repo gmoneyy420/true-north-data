@@ -26,13 +26,22 @@ export default async function HomePage() {
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">True North Data Services // Homeowner Leads &amp; Intent Data</p>
-            <h1>High-intent homeowner leads &amp; consumer property signals.</h1>
+            <p className="eyebrow hero-eyebrow">True North Data Services // Exclusive Homeowner Quote Requests</p>
+            <h1>Exclusive Homeowner Quote Requests</h1>
             <p className="lede">
               Homeowners actively requesting roof, exterior, HVAC, solar, and remodel quotes — plus weekly
               residential permit, new-mover, and storm-zone intent lists for contractors in Wisconsin,
               Minnesota, and Iowa.
             </p>
+            <aside className="storm-callout" aria-label="Storm-tracked homeowners">
+              <p className="storm-callout-kicker">Storm-tracked · Ready-to-buy homeowners</p>
+              <p className="storm-callout-copy">
+                We track hail and wind storm corridors across Wisconsin and Minnesota so roofing, siding,
+                window, HVAC, and exterior contractors can connect with storm-affected homeowners who are
+                ready to book estimates. Storm-tracked homeowner lists are added as they are built — ask us
+                about your area.
+              </p>
+            </aside>
             <div className="hero-actions">
               <a className="btn btn-gold" href="#lead-packs">
                 Contractors: View Lead Packs &amp; Trigger Lists
@@ -85,6 +94,12 @@ export default async function HomePage() {
             Enriched homeowner intent data built from verified residential permit &amp; property signals:
             residential permits (roofing, HVAC, solar, remodel), recent homebuyers and new movers, and
             storm-zone homeowner lists where storm data is available for your area.
+          </p>
+          <p className="storm-feed-note">
+            <strong>Storm-tracked, ready-to-buy homeowners:</strong> hail and wind storm corridors across
+            Wisconsin and Minnesota, matched to homeowners in the storm path who are ready to book roofing,
+            siding, window, HVAC, and exterior estimates. Storm-tracked lists are added to these feeds as
+            they are built.
           </p>
           <p>
             <strong>Current verified coverage:</strong> 42,196 Minneapolis, MN residential permits (issued
