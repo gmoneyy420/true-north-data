@@ -3253,7 +3253,7 @@ a {
   }
 }
 
-/* Four lead-pack cards: two-by-two on desktop so the $49.99 entry sits with the packs */
+/* Four lead-pack cards: two-by-two on desktop so the $39.99 entry sits with the packs */
 .pricing-grid:has(> :nth-child(4):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

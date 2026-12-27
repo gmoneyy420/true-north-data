@@ -15,9 +15,9 @@ export const LEAD_PACKS: ConsumerPack[] = [
   {
     id: "single-pay-per-lead",
     name: "Pay-Per-Lead (1 Exclusive Homeowner Quote Lead)",
-    price: "$49.99",
+    price: "$39.99",
     cadence: "one-time",
-    badge: "1 exclusive lead · $49.99",
+    badge: "1 exclusive lead · $39.99",
     featured: false,
     summary:
       "One exclusive, opt-in homeowner quote lead in your service area across Wisconsin, Minnesota, or Iowa — never shared, no subscription.",
@@ -26,8 +26,8 @@ export const LEAD_PACKS: ConsumerPack[] = [
       "Consented name, phone, email, address/ZIP, and project scope",
       "One-time purchase — no subscription",
     ],
-    buyLabel: "Buy 1 Lead — $49.99",
-    checkout: "https://buy.stripe.com/cNidRae4i8L94rW5OV0000w",
+    buyLabel: "Buy 1 Lead — $39.99",
+    checkout: "https://buy.stripe.com/5kQ28s5xMaTh0bGelr0000x",
   },
   {
     id: "starter-lead-pack",
