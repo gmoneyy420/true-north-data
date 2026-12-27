@@ -6,4 +6,4 @@ Allow: /refunds
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://data.truenorthpm.xyz/sitemap.xml
+Sitemap: https://truenorthdata.pro/sitemap.xml
