@@ -34,10 +34,10 @@ const title = "Exclusive Homeowner Quote Requests & Project Triggers";
 const description =
   "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly residential permit, recent homebuyer, and new-mover intent lists for Wisconsin, Minnesota, and Iowa. Commercial parcel data available as an add-on.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-image.png?v=20261227d",
+  url: "https://truenorthdata.pro/og-preview-v2.jpg",
   width: 1200,
   height: 630,
-  type: "image/png",
+  type: "image/jpeg",
   alt: "True North Data Services — Exclusive homeowner quote requests and project triggers",
 };
 
