@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Orbitron, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Michroma, Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const display = Orbitron({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const wide = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-wide",
   display: "swap",
 });
 
@@ -27,7 +34,7 @@ const title = "True North Data Services — Exclusive Homeowner Quote Requests &
 const description =
   "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly residential permit, recent homebuyer, and new-mover intent lists for Wisconsin, Minnesota, and Iowa. Commercial parcel data available as an add-on.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-image.png?v=20261227b",
+  url: "https://truenorthdata.pro/og-image.png?v=20261227c",
   width: 1200,
   height: 630,
   type: "image/png",
@@ -65,7 +72,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={[display.variable, sans.variable, mono.variable].join(" ")}>
+    <html lang="en" className={[display.variable, wide.variable, sans.variable, mono.variable].join(" ")}>
       <head>
         <meta name="theme-color" content="#000000" />
       </head>

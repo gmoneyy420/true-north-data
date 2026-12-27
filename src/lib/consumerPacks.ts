@@ -137,4 +137,5 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
   },
 ];
 
-export const CONSUMER_PACKS = [...LEAD_PACKS, ...TRIGGER_PACKS];
+// The $39.99 single Pay-Per-Lead offer is not sold on the media-pack storefront.
+export const CONSUMER_PACKS = [...LEAD_PACKS.filter((pack) => pack.id !== "single-pay-per-lead"), ...TRIGGER_PACKS];

@@ -1,20 +1,11 @@
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
-import { ConsumerPackCards } from "@/components/ConsumerPackCards";
 import { DataPacks } from "@/components/DataPacks";
 import { HomeownerSamplePreview } from "@/components/HomeownerSamplePreview";
-import { OrbitalGlobe } from "@/components/OrbitalGlobe";
+import { MediaPricing } from "@/components/MediaPricing";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
-import { LEAD_PACKS, TRIGGER_PACKS } from "@/lib/consumerPacks";
 import { loadParcelSamples } from "@/lib/loadData";
 import { CONTACT_EMAIL } from "@/lib/packs";
-
-const metrics = [
-  { value: "43,126", label: "Residential Permits", detail: "Minneapolis MN · Eau Claire County WI" },
-  { value: "529", label: "Recent Homebuyer Sales", detail: "Eau Claire & Chippewa Counties WI" },
-  { value: "64,201", label: "Residential Homeowner Records", detail: "Eau Claire & Chippewa Counties WI" },
-  { value: "Opt-in", label: "Consented Quote Leads", detail: "Exclusive · delivered as requests arrive" },
-];
 
 export default async function HomePage() {
   const samples = await loadParcelSamples();
@@ -22,101 +13,96 @@ export default async function HomePage() {
   return (
     <SiteShell>
       <CatalogJsonLd />
-      <section className="hero">
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-depth" aria-hidden="true">
-          <span className="hero-horizon" />
-          <span className="hero-radar" />
-        </div>
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">True North Data Services // Exclusive Homeowner Quote Requests</p>
-            <h1>Exclusive Homeowner Quote Requests</h1>
-            <p className="lede">
-              Homeowners actively requesting roof, exterior, HVAC, solar, and remodel quotes — plus weekly
-              residential permit, new-mover, and storm-zone intent lists for contractors in Wisconsin,
-              Minnesota, and Iowa.
-            </p>
-            <aside className="storm-callout" aria-label="Storm-tracked homeowners">
-              <p className="storm-callout-kicker">Storm-tracked · Ready-to-buy homeowners</p>
-              <p className="storm-callout-copy">
-                We track hail and wind storm corridors across Wisconsin and Minnesota so roofing, siding,
-                window, HVAC, and exterior contractors can connect with storm-affected homeowners who are
-                ready to book estimates. Storm-tracked homeowner lists are added as they are built — ask us
-                about your area.
-              </p>
-            </aside>
-            <div className="hero-actions">
-              <a className="btn btn-gold" href="#lead-packs">
-                Contractors: View Lead Packs &amp; Trigger Lists
-              </a>
-              <a className="btn btn-glass" href="/get-quotes/">
-                Homeowners: Need a Roof or Home Service Quote? →
-              </a>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <OrbitalGlobe />
-          </div>
-        </div>
-      </section>
-
-      <section className="metrics" aria-label="Verified coverage">
-        {metrics.map((metric) => (
-          <article className="glass stat-card" key={metric.label}>
-            <p className="stat-value">{metric.value}</p>
-            <p className="stat-label">{metric.label}</p>
-            <p className="stat-detail">{metric.detail}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="section" id="lead-packs">
-        <div className="section-heading">
-          <p className="eyebrow">Flagship · Exclusive opt-in leads</p>
-          <h2>Exclusive Opt-In Homeowner Quote Lead Packs.</h2>
-          <p>
-            Every quote lead comes from a homeowner who filled out our quote request form and agreed to be
-            contacted. Each lead is exclusive to one contractor and includes the consented name, phone,
-            email, address or ZIP, project scope, and timeline. Leads are delivered by email/CSV as
-            requests arrive in the ZIP codes or counties you choose. Enter your target area and trades at
-            Stripe checkout, or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> after purchase.
+      <section className="mp-hero">
+        <div className="mp-hero-map" aria-hidden="true" />
+        <div className="mp-hero-inner">
+          <h1>
+            Reach
+            <br />
+            Homeowners
+            <br />
+            Ready to Hire.
+          </h1>
+          <p className="mp-hero-sub">
+            Exclusive opt-in quote leads &amp; weekly permit signals across WI, MN &amp; IA.
           </p>
+          <div className="mp-pills">
+            <a className="mp-pill mp-pill-cyan" href="#lead-packs">
+              <i aria-hidden="true" /> Leads from <strong>$34.90</strong>
+            </a>
+            <a className="mp-pill mp-pill-amber" href="#trigger-lists">
+              <i aria-hidden="true" /> Intent from <strong>$29/mo</strong>
+            </a>
+          </div>
+          <div className="mp-hero-actions">
+            <a className="mp-btn mp-btn-primary" href="#lead-packs">
+              View Pricing
+            </a>
+            <a className="mp-btn mp-btn-ghost" href="#preview">
+              Sample Preview
+            </a>
+            <a className="mp-btn mp-btn-ghost" href="/get-quotes/">
+              Homeowners: Request a Quote
+            </a>
+          </div>
         </div>
-        <ConsumerPackCards packs={LEAD_PACKS} layout="lead" />
-        <p className="storefront-note">
-          Fulfillment note: quote leads are delivered as opted-in homeowners submit requests in your
-          service area, so delivery timing depends on incoming requests. Secure checkout powered by Stripe.
+        <p className="mp-hero-foot">
+          <span>TrueNorthData.pro</span>
+          <span className="mp-sep" aria-hidden="true" />
+          <span>WI · MN · IA</span>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       </section>
 
-      <section className="section" id="trigger-lists">
-        <div className="section-heading">
-          <p className="eyebrow">Flagship · Weekly intent lists</p>
-          <h2>Weekly Homeowner Intent Trigger Lists.</h2>
-          <p>
-            Enriched homeowner intent data built from verified residential permit &amp; property signals:
-            residential permits (roofing, HVAC, solar, remodel), recent homebuyers and new movers, and
-            storm-zone homeowner lists where storm data is available for your area.
+      <section className="mp-signals" id="signals" aria-label="Upper Midwest homeowner signals">
+        <div className="mp-signals-map" aria-hidden="true" />
+        <div className="mp-signals-inner">
+          <h2>
+            Upper Midwest
+            <br />
+            Homeowner Signals.
+          </h2>
+          <p className="mp-signals-sub">
+            Verified residential permit activity, recent homebuyer sales, and homeowner intelligence ready
+            for outreach.
           </p>
-          <p className="storm-feed-note">
-            <strong>Storm-tracked, ready-to-buy homeowners:</strong> hail and wind storm corridors across
-            Wisconsin and Minnesota, matched to homeowners in the storm path who are ready to book roofing,
-            siding, window, HVAC, and exterior estimates. Storm-tracked lists are added to these feeds as
-            they are built.
-          </p>
-          <p>
-            <strong>Current verified coverage:</strong> 42,196 Minneapolis, MN residential permits (issued
-            Jan 2025 – Dec 24, 2026); 930 Eau Claire County, WI residential permits (Jan 2025 – Nov 2026);
-            529 recent homebuyer sales in Eau Claire and Chippewa Counties, WI (Oct – Nov 2026 filings);
-            and 64,201 residential homeowner records for Eau Claire and Chippewa Counties, WI. Combined,
-            the trigger list holds 43,655 verified records (43,126 residential permits + 529 recent
-            homebuyer sales). Iowa
-            residential coverage and storm-zone lists are added as they are built — ask us about your area.
+          <div className="mp-signal-bars">
+            <article className="mp-signal mp-signal-cyan">
+              <div>
+                <p className="mp-signal-label">Residential Permits</p>
+                <p className="mp-signal-detail">42,196 Minneapolis MN · 930 Eau Claire County WI</p>
+              </div>
+              <p className="mp-signal-value">43,126</p>
+            </article>
+            <article className="mp-signal mp-signal-amber">
+              <div>
+                <p className="mp-signal-label">Recent Homebuyer Sales</p>
+                <p className="mp-signal-detail">Eau Claire &amp; Chippewa Counties, WI</p>
+              </div>
+              <p className="mp-signal-value">529</p>
+            </article>
+            <article className="mp-signal mp-signal-cyan">
+              <div>
+                <p className="mp-signal-label">Residential Homeowner Records</p>
+                <p className="mp-signal-detail">Clean CSV &amp; Parquet exports · Instant Stripe checkout</p>
+              </div>
+              <p className="mp-signal-value">64,201</p>
+            </article>
+          </div>
+          <p className="mp-footprint">
+            <span>Live Regional Footprint</span>
+            Wisconsin · Minnesota · Iowa
           </p>
         </div>
-        <ConsumerPackCards packs={TRIGGER_PACKS} />
+        <p className="mp-signals-foot">
+          <span>
+            Secondary add-on: <strong>333,598</strong> WI/MN/IA commercial parcels
+          </span>
+          <a href="#commercial">TrueNorthData.pro</a>
+        </p>
       </section>
+
+      <MediaPricing />
 
       <section className="section" id="preview">
         <div className="section-heading">

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
-import { FloatingInfoBox } from "./FloatingInfoBox";
+import { FloatingAssistant } from "./FloatingAssistant";
 import { SiteHeader } from "./SiteHeader";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <FloatingInfoBox />
+        <FloatingAssistant />
       </div>
     </>
   );
