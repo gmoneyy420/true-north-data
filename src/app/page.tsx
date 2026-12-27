@@ -24,6 +24,10 @@ export default async function HomePage() {
       <CatalogJsonLd />
       <section className="hero">
         <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-depth" aria-hidden="true">
+          <span className="hero-horizon" />
+          <span className="hero-radar" />
+        </div>
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow">True North Data Services // Exclusive Homeowner Quote Requests</p>
