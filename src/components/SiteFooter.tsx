@@ -11,6 +11,7 @@ export function SiteFooter() {
         </div>
       </div>
       <nav className="footer-links" aria-label="Footer">
+        <a href="/#preview">Free sample</a>
         <a href="/#datasets">Data catalog</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>

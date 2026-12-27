@@ -23,9 +23,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "True North Data Services";
+const title = "Upper Midwest Commercial Parcel & Permit Data | WI, MN, IA";
 const description =
-  "Verified, enriched, unmasked commercial parcel, building permit, and business entity intelligence for Wisconsin, Minnesota, and Iowa. Ready-to-import CSV and Parquet datasets with instant Stripe checkout.";
+  "Verified, enriched commercial parcel data for Wisconsin, Minnesota, and Iowa, plus Minneapolis and St. Paul commercial permits, Eau Claire County WI permits, and weekly Iowa LLC filings. CSV and Parquet delivery with instant Stripe checkout.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png",
   width: 1200,
@@ -49,9 +49,10 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://truenorthdata.pro",
+    url: "https://truenorthdata.pro/",
     siteName: "True North Data Services",
     type: "website",
+    locale: "en_US",
     images: [previewImage],
   },
   twitter: {

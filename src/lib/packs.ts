@@ -66,7 +66,7 @@ export const UPPER_MIDWEST_BUNDLE = {
   featured: true,
   badge: "Featured · Best Value",
   summary:
-    "One monthly subscription for Wisconsin, Minnesota, and Iowa: 333,598 unmasked commercial parcels, 12,200+ Minnesota commercial permits, and an automated weekly Iowa Secretary of State new LLC filings feed.",
+    "One monthly subscription for Wisconsin, Minnesota, and Iowa: 333,598 unmasked commercial parcels, 12,200+ Minneapolis and St. Paul commercial permits, and an automated weekly Iowa Secretary of State new LLC filings feed.",
   refresh: "Monthly parcel and permit refresh, plus weekly Iowa new LLC filings. Cancel anytime.",
   deliverables: [
     "333,598 unmasked commercial parcels across WI (72 counties), MN (35 counties), and IA (5 major counties)",

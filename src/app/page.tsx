@@ -1,7 +1,10 @@
+import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { DataPacks } from "@/components/DataPacks";
-import { SiteShell } from "@/components/SiteShell";
 import { OrbitalGlobe } from "@/components/OrbitalGlobe";
-import { CONTACT_EMAIL } from "@/lib/packs";
+import { SamplePreview } from "@/components/SamplePreview";
+import { SiteShell } from "@/components/SiteShell";
+import { loadParcelSamples } from "@/lib/loadData";
+import { CONTACT_EMAIL, stripeCheckoutUrl } from "@/lib/packs";
 
 const metrics = [
   { value: "333,598", label: "Commercial Parcels", detail: "WI · MN · IA" },
@@ -10,9 +13,13 @@ const metrics = [
   { value: "2,800+", label: "IA New LLCs", detail: "Recent 30-day formations" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const samples = await loadParcelSamples();
+  const bundleCheckout = stripeCheckoutUrl("upper-midwest-bundle");
+
   return (
     <SiteShell>
+      <CatalogJsonLd />
       <section className="hero">
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-inner">
@@ -20,15 +27,22 @@ export default function HomePage() {
             <p className="eyebrow hero-eyebrow">True North Data Services // WI · MN · IA</p>
             <h1>Upper Midwest commercial data.</h1>
             <p className="lede">
-              333,598 unmasked commercial parcels, building permits, and weekly LLC filings across WI,
-              MN &amp; IA. Instant Stripe checkout.
+              333,598 unmasked commercial parcels across Wisconsin, Minnesota, and Iowa. Minneapolis
+              and St. Paul commercial permits, Eau Claire County WI permits, and weekly Iowa LLC
+              filings. Instant Stripe checkout.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-gold" href="#datasets">
-                Explore Datasets
-              </a>
-              <a className="btn btn-glass" href="#contact">
-                Custom Request
+              {bundleCheckout ? (
+                <a className="btn btn-gold" href={bundleCheckout} target="_blank" rel="noopener noreferrer">
+                  Subscribe — 3-State Pro $299/mo
+                </a>
+              ) : (
+                <a className="btn btn-gold" href="#datasets">
+                  Subscribe — 3-State Pro $299/mo
+                </a>
+              )}
+              <a className="btn btn-glass" href="#preview">
+                See free sample
               </a>
             </div>
           </div>
@@ -48,10 +62,28 @@ export default function HomePage() {
         ))}
       </section>
 
+      <section className="section" id="preview">
+        <div className="section-heading">
+          <p className="eyebrow">Free sample</p>
+          <h2>Preview commercial parcels by state.</h2>
+          <p>
+            Unmasked owner, site, class, and assessed-value fields from the Wisconsin, Minnesota, and
+            Iowa commercial parcel files. Switch tabs to inspect each state, then unlock the matching
+            monthly pack.
+          </p>
+        </div>
+        <SamplePreview samples={samples} />
+      </section>
+
       <section className="section" id="datasets">
         <div className="section-heading">
           <p className="eyebrow">Datasets</p>
           <h2>Choose your pack.</h2>
+          <p>
+            Minnesota packs include 12,200 Minneapolis and St. Paul commercial permits. Wisconsin
+            building permits currently cover Eau Claire County, with additional counties added on
+            request.
+          </p>
         </div>
         <DataPacks />
       </section>
