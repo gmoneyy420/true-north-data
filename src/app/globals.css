@@ -3849,6 +3849,9 @@ body, html { background: #000000; }
   .mp-hero-inner { padding: 64px 0 120px; }
   /* Keep "HOMEOWNERS" inside the 18px side gutters on phones (Michroma is very wide). */
   .mp-hero h1 { font-size: clamp(1.3rem, 7.4vw, 3rem); letter-spacing: 0; }
+  /* Keep the longer Storm-Chaser signals headline inside the phone gutters. */
+  .mp-signals h2 { font-size: clamp(1.15rem, 6.1vw, 2.2rem); letter-spacing: 0; }
+  .mp-signal-value { font-size: clamp(1.7rem, 8vw, 2.4rem); }
   .mp-hero-actions .mp-btn { flex: 1 1 auto; }
   .mp-hero-foot, .mp-signals-foot { flex-wrap: wrap; gap: 8px 14px; font-size: 0.72rem; padding-right: 0; }
   .mp-hero-foot a, .mp-signals-foot a { margin-left: 0; }

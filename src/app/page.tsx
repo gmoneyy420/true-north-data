@@ -24,7 +24,7 @@ export default async function HomePage() {
             Ready to Hire.
           </h1>
           <p className="mp-hero-sub">
-            Exclusive opt-in quote leads &amp; weekly permit signals across WI, MN &amp; IA.
+            Exclusive opt-in quote leads, storm-chaser hail/wind alerts &amp; weekly permit signals across WI, MN &amp; IA.
           </p>
           <div className="mp-pills">
             <a className="mp-pill mp-pill-cyan" href="#lead-packs">
@@ -54,17 +54,19 @@ export default async function HomePage() {
         </p>
       </section>
 
-      <section className="mp-signals" id="signals" aria-label="Upper Midwest homeowner signals">
+      <section className="mp-signals" id="signals" aria-label="Upper Midwest storm-chaser and homeowner signals">
         <div className="mp-signals-map" aria-hidden="true" />
         <div className="mp-signals-inner">
           <h2>
             Upper Midwest
             <br />
+            Storm-Chaser &amp;
+            <br />
             Homeowner Signals.
           </h2>
           <p className="mp-signals-sub">
-            Verified residential permit activity, recent homebuyer sales, and homeowner intelligence ready
-            for outreach.
+            Storm-tracked hail &amp; wind corridors, verified residential permit activity, recent homebuyer
+            sales, and homeowner intelligence ready for outreach.
           </p>
           <div className="mp-signal-bars">
             <article className="mp-signal mp-signal-cyan">
@@ -80,6 +82,15 @@ export default async function HomePage() {
                 <p className="mp-signal-detail">Eau Claire &amp; Chippewa Counties, WI</p>
               </div>
               <p className="mp-signal-value">529</p>
+            </article>
+            <article className="mp-signal mp-signal-amber">
+              <div>
+                <p className="mp-signal-label">Storm-Chaser Hail &amp; Wind Tracking</p>
+                <p className="mp-signal-detail">
+                  4,214 WI, MN &amp; IA storm events · 256 counties · 3-mi radius, Eau Claire &amp; Chippewa homeowners
+                </p>
+              </div>
+              <p className="mp-signal-value">47,048</p>
             </article>
             <article className="mp-signal mp-signal-cyan">
               <div>

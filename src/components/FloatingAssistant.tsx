@@ -8,13 +8,14 @@ type Msg = { from: "bot" | "user"; text: string };
 type Status = "idle" | "sending" | "sent" | "error";
 
 const GREETING =
-  "Hi! I'm the True North AI Assistant. Ask me anything about how True North Data Services operates — exclusive leads, pricing, coverage across WI, MN & IA, file formats, checkout, or delivery.";
+  "Hi! I'm the True North AI Assistant. Ask me anything about how True North Data Services operates — exclusive leads, pricing, Storm-Chaser hail & wind tracking, coverage across WI, MN & IA, file formats, checkout, or delivery.";
 
 const CHIPS = [
   "How do exclusive leads work?",
   "What's included in pricing?",
   "Which areas do you cover?",
   "How fast is delivery?",
+  "How does Storm-Chaser work?",
   "Ask our team directly",
 ];
 
@@ -24,13 +25,13 @@ const ANSWERS = {
   pricing:
     "Exclusive opt-in quote leads: Starter Lead Pack $199 for 5 leads ($39.80/lead), Pro Lead Pack $349 for 10 leads ($34.90/lead, Best Value), and Weekly Auto-Replenish $179/mo for 5 exclusive leads per month. Weekly intent trigger lists: Single Metro Weekly $29/mo, Upper Midwest Weekly Feed (WI + MN + IA) $69/mo, and the 30-Day Snapshot $49 one-time. Commercial add-on: 333,598 Upper Midwest commercial parcels across WI, MN & IA.",
   coverage:
-    "We cover Wisconsin, Minnesota, and Iowa. Current verified signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and 64,201 residential homeowner records for Eau Claire & Chippewa Counties WI. Storm-tracked homeowner lists for hail and wind corridors in Wisconsin and Minnesota are added as they are built — ask us about your area.",
+    "We cover Wisconsin, Minnesota, and Iowa. Current verified signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and 64,201 residential homeowner records for Eau Claire & Chippewa Counties WI. Storm-Chaser tracking covers 4,214 hail and wind events across 256 WI, MN & IA counties, including 47,048 storm-hit homeowners within 3 miles in Eau Claire & Chippewa Counties, WI.",
   delivery:
     "Checkout is instant and secure through Stripe. Quote leads are routed directly to you by email/CSV as opted-in homeowners submit requests in your chosen ZIPs or counties, so timing depends on incoming requests. Intent trigger lists are delivered as ready-to-import CSV & Parquet exports; weekly feeds refresh weekly, and the 30-day snapshot is a one-time export.",
   formats:
     "Intent lists and snapshots come as clean, ready-to-import CSV & Parquet exports. Exclusive quote leads are delivered by email/CSV with the homeowner's consented name, phone, email, address or ZIP, project scope, and timeline.",
   storm:
-    "We track hail and wind storm corridors across Wisconsin and Minnesota so roofing, siding, window, HVAC, and exterior contractors can reach storm-affected homeowners. Storm-tracked lists are added to the intent feeds as they are built — tap \"Ask our team directly\" to ask about your area.",
+    "Storm-Chaser tracks hail and wind corridors across Wisconsin, Minnesota, and Iowa: 4,214 verified storm events across 256 counties. Homeowners within a 3-mile radius of those tracks are flagged, including 47,048 storm-hit homeowners in Eau Claire & Chippewa Counties, WI, so roofing, siding, window, and exterior contractors can reach storm-affected homeowners. Tap \"Ask our team directly\" to ask about your area.",
   cancel:
     "Weekly Auto-Replenish ($179/mo) and the weekly intent feeds ($29/mo and $69/mo) are subscriptions you can cancel anytime. The Starter and Pro lead packs and the 30-Day Snapshot are one-time purchases.",
   homeowner:
@@ -45,8 +46,8 @@ function answer(raw: string): { text: string; contact?: boolean } {
   const q = raw.toLowerCase();
   if (/team|human|person|contact|call me|talk to|email|custom|quote me/.test(q)) return { text: ANSWERS.contact, contact: true };
   if (/price|pricing|cost|how much|\$|plan|pack|subscription cost|buy/.test(q)) return { text: ANSWERS.pricing };
-  if (/exclusiv|shar|resold|operat|how do|how does|work|territory|lock/.test(q)) return { text: ANSWERS.exclusive };
   if (/storm|hail|wind/.test(q)) return { text: ANSWERS.storm };
+  if (/exclusiv|shar|resold|operat|how do|how does|work|territory|lock/.test(q)) return { text: ANSWERS.exclusive };
   if (/cover|area|where|state|wisconsin|minnesota|iowa|county|counties|zip|signal|permit|records|homebuyer/.test(q))
     return { text: ANSWERS.coverage };
   if (/csv|parquet|format|file|export/.test(q)) return { text: ANSWERS.formats };
