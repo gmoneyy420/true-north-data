@@ -75,12 +75,6 @@ export function CatalogJsonLd() {
           {
             "@type": "DataDownload",
             encodingFormat: "text/csv",
-            contentUrl: `${SITE}/data/SAMPLE_homeowner_intent_preview_30.csv`,
-            name: "Homeowner intent trigger list preview",
-          },
-          {
-            "@type": "DataDownload",
-            encodingFormat: "text/csv",
             contentUrl: `${SITE}/data/wi_commercial_parcels_sample_50.csv`,
             name: "Wisconsin commercial parcel sample",
           },

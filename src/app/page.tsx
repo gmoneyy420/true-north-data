@@ -1,6 +1,5 @@
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { DataPacks } from "@/components/DataPacks";
-import { HomeownerSamplePreview } from "@/components/HomeownerSamplePreview";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
@@ -37,9 +36,6 @@ export default async function HomePage() {
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="#lead-packs">
               View Pricing
-            </a>
-            <a className="mp-btn mp-btn-ghost" href="#preview">
-              Sample Preview
             </a>
             <a className="mp-btn mp-btn-ghost" href="/get-quotes/">
               Homeowners: Request a Quote
@@ -114,18 +110,6 @@ export default async function HomePage() {
       </section>
 
       <MediaPricing />
-
-      <section className="section" id="preview">
-        <div className="section-heading">
-          <p className="eyebrow">Free sample</p>
-          <h2>Preview the homeowner intent trigger list.</h2>
-          <p>
-            Real rows from the current trigger-list file: Minneapolis and Eau Claire County residential
-            permits plus Eau Claire and Chippewa County recent homebuyer sales.
-          </p>
-        </div>
-        <HomeownerSamplePreview />
-      </section>
 
       <section className="section" id="how-it-works">
         <div className="section-heading">
