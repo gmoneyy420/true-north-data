@@ -30,15 +30,15 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Upper Midwest Homeowner Intent & Storm-Chaser Data Feeds";
+const title = "Upper Midwest Homeowner Trigger Data for Contractors";
 const description =
-  "Ready-to-deliver Upper Midwest homeowner intent and Storm-Chaser data feeds: residential permits, recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners for Wisconsin, Minnesota, and Iowa. Delivered every Monday morning, filtered to your county, metro, or state. Commercial parcel data available as an add-on.";
+  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $29/mo.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-preview-v2.jpg",
+  url: "https://truenorthdata.pro/og-image.png?v=20261227c",
   width: 1200,
   height: 630,
-  type: "image/jpeg",
-  alt: "True North Data Services — Upper Midwest homeowner intent and Storm-Chaser data feeds",
+  type: "image/png",
+  alt: "True North Data Services — Upper Midwest Homeowner Trigger Data for Contractors",
 };
 
 export const metadata: Metadata = {

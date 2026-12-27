@@ -17,16 +17,10 @@ export default async function HomePage() {
         <div className="mp-hero-map" aria-hidden="true" />
         <div className="mp-hero-inner">
           <h1>
-            Reach
-            <br />
-            Homeowners
-            <br />
-            Ready to Hire.
+            Upper Midwest Homeowner Trigger Data for Contractors
           </h1>
           <p className="mp-hero-sub">
-            Ready-to-deliver Upper Midwest Homeowner Intent &amp; Storm-Chaser Data Feeds: residential
-            permits, recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners.
-            Delivered every Monday morning, filtered to your exact county, metro, or state.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $29/mo.
           </p>
           <div className="mp-pills">
             <a className="mp-pill mp-pill-amber" href="#trigger-lists">
