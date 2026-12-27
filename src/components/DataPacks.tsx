@@ -132,7 +132,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Wisconsin"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $104" : `Subscribe — ${pack.price}/mo`}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $109" : `Subscribe — ${pack.price}/mo`}
             />
           ))}
         </div>
@@ -145,7 +145,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Minnesota"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $104" : "Subscribe — $125/mo"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $109" : "Subscribe — $129/mo"}
             />
           ))}
         </div>

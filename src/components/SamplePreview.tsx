@@ -29,7 +29,7 @@ const STATE_TABS: {
     packId: "minnesota-monthly",
     packName: "Minnesota Commercial Parcels + Permits",
     unlockName: "Minnesota Pack",
-    price: "$125/mo",
+    price: "$129/mo",
   },
   {
     id: "iowa",

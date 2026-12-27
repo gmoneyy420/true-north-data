@@ -7,7 +7,7 @@ export const PACKS = [
   {
     id: "single-county",
     name: "Single County / Metro Monthly (WI)",
-    price: "$34",
+    price: "$39",
     cadence: "/ mo",
     featured: false,
     summary:
@@ -39,7 +39,7 @@ export const PACKS = [
   {
     id: "commercial-snapshot",
     name: "Wisconsin Commercial Parcels Snapshot",
-    price: "$104",
+    price: "$109",
     cadence: "one-time",
     featured: false,
     summary:
@@ -81,7 +81,7 @@ export const MINNESOTA_PACKS = [
     id: "minnesota-monthly",
     state: "minnesota",
     name: "Minnesota Commercial Parcels + Permits (Monthly)",
-    price: "$125",
+    price: "$129",
     cadence: "/ mo",
     featured: false,
     badge: "Minnesota",
@@ -99,7 +99,7 @@ export const MINNESOTA_PACKS = [
     id: "minnesota-snapshot",
     state: "minnesota",
     name: "Minnesota Commercial Parcels Snapshot (One-Time)",
-    price: "$104",
+    price: "$109",
     cadence: "one-time",
     featured: false,
     badge: "Minnesota",
@@ -232,12 +232,12 @@ export const BROKER_LICENSE_LABELS: Record<BrokerLicenseType, string> = {
 };
 
 const DEFAULT_STRIPE_LINKS: Record<PaidPackId, string> = {
-  "single-county": "https://buy.stripe.com/fZu9AUaS6gdB3nSgtz0000a",
+  "single-county": "https://buy.stripe.com/3cI00k5xM6D18Ica5b0000j",
   "statewide-monthly": "https://buy.stripe.com/3cIcN6bWa6D16A42CJ00009",
-  "commercial-snapshot": "https://buy.stripe.com/cNibJ25xM8L9e2w3GN0000b",
+  "commercial-snapshot": "https://buy.stripe.com/9B600k8JY2mLe2w2CJ0000h",
   "upper-midwest-bundle": "https://buy.stripe.com/5kQ4gA7FU2mL9Mg2CJ00008",
-  "minnesota-monthly": "https://buy.stripe.com/3cI5kEbWa8L9f6Agtz0000c",
-  "minnesota-snapshot": "https://buy.stripe.com/8x2eVe7FU2mL9Mggtz0000d",
+  "minnesota-monthly": "https://buy.stripe.com/28E14oaS6aThe2w0uB0000g",
+  "minnesota-snapshot": "https://buy.stripe.com/fZu7sM4tIbXle2w4KR0000i",
   "iowa-monthly": "https://buy.stripe.com/3cIdRa9O2aTh2jO5OV0000e",
   "iowa-snapshot": "https://buy.stripe.com/dRmfZibWa5yXf6Acdj0000f",
 };
@@ -270,7 +270,7 @@ const STRIPE_LINKS: Record<PaidPackId, string> = {
 export const THANK_YOU_PACKS = {
   "single-county": {
     name: "Single County / Metro Monthly (WI)",
-    price: "$34/mo",
+    price: "$39/mo",
     delivery:
       `After checkout, email the Wisconsin county or Eau Claire–Chippewa metro you need to ${CONTACT_EMAIL} with your Stripe receipt. The monthly CSV pack is emailed within 1 business day, or immediately when automated fulfillment is available.`,
   },
@@ -282,7 +282,7 @@ export const THANK_YOU_PACKS = {
   },
   snapshot: {
     name: "Wisconsin Commercial Parcels Snapshot",
-    price: "$104 one-time",
+    price: "$109 one-time",
     delivery:
       "The one-time statewide commercial parcel file and county summary are emailed within 1 business day, or immediately when automated fulfillment is available.",
   },

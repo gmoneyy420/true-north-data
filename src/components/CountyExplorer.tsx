@@ -126,7 +126,7 @@ export function CountyExplorer({
             <div className="county-cta">
               {countyCheckout ? (
                 <a className="btn btn-gold" href={countyCheckout} target="_blank" rel="noopener noreferrer">
-                  Get this county&apos;s full pack — $34/mo
+                  Get this county&apos;s full pack — $39/mo
                 </a>
               ) : (
                 <button
@@ -134,7 +134,7 @@ export function CountyExplorer({
                   type="button"
                   onClick={() => openOrder({ packId: "single-county", county: active.county })}
                 >
-                  Get this county&apos;s full pack — $34/mo
+                  Get this county&apos;s full pack — $39/mo
                 </button>
               )}
               {statewideCheckout ? (
