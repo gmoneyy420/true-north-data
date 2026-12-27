@@ -27,9 +27,9 @@ test("homepage renders live Stripe Buy Now links and keeps the invoice modal", a
   assert.match(html, /Buy Now/);
   assert.match(html, /Request Invoice \/ Custom Quote/);
   assert.match(html, /Instant Stripe Checkout or Invoice/);
-  assert.match(html, /https:\/\/buy\.stripe\.com\/dRm28s3pEbXlbUocdj00000/);
-  assert.match(html, /https:\/\/buy\.stripe\.com\/8x29AU5xM3qP7E82CJ00001/);
-  assert.match(html, /https:\/\/buy\.stripe\.com\/5kQ9AU1hw0eD8Icb9f00002/);
+  assert.match(html, /https:\/\/buy\.stripe\.com\/fZu9AUaS6gdB3nSgtz0000a/);
+  assert.match(html, /https:\/\/buy\.stripe\.com\/3cIcN6bWa6D16A42CJ00009/);
+  assert.match(html, /https:\/\/buy\.stripe\.com\/cNibJ25xM8L9e2w3GN0000b/);
   assert.match(html, /Request Broker \/ OEM License/);
   assert.match(html, /Unlock Full Dataset/);
   assert.match(html, /Get Full Pack/);

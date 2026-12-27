@@ -105,7 +105,7 @@ export function DataPacks() {
   return (
     <>
       <div className="bundle-feature">
-        <PackCard pack={UPPER_MIDWEST_BUNDLE} badge="Featured · Best Value" buyLabel="Subscribe — $299/mo" />
+        <PackCard pack={UPPER_MIDWEST_BUNDLE} badge="Featured · Best Value" buyLabel="Subscribe — $209/mo" />
       </div>
 
       <div className="state-tabs" role="tablist" aria-label="Data packs by state">
@@ -132,7 +132,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Wisconsin"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $149" : `Subscribe — ${pack.price}/mo`}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $104" : `Subscribe — ${pack.price}/mo`}
             />
           ))}
         </div>
@@ -145,7 +145,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Minnesota"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $149" : "Subscribe — $179/mo"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $104" : "Subscribe — $125/mo"}
             />
           ))}
         </div>
@@ -158,7 +158,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Iowa"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $99" : "Subscribe — $99/mo"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $69" : "Subscribe — $69/mo"}
             />
           ))}
         </div>

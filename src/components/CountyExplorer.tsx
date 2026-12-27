@@ -126,7 +126,7 @@ export function CountyExplorer({
             <div className="county-cta">
               {countyCheckout ? (
                 <a className="btn btn-gold" href={countyCheckout} target="_blank" rel="noopener noreferrer">
-                  Get this county&apos;s full pack — $49/mo
+                  Get this county&apos;s full pack — $34/mo
                 </a>
               ) : (
                 <button
@@ -134,7 +134,7 @@ export function CountyExplorer({
                   type="button"
                   onClick={() => openOrder({ packId: "single-county", county: active.county })}
                 >
-                  Get this county&apos;s full pack — $49/mo
+                  Get this county&apos;s full pack — $34/mo
                 </button>
               )}
               {statewideCheckout ? (
@@ -144,7 +144,7 @@ export function CountyExplorer({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Unlock Statewide — $199/mo
+                  Unlock Statewide — $139/mo
                 </a>
               ) : (
                 <button
@@ -152,7 +152,7 @@ export function CountyExplorer({
                   type="button"
                   onClick={() => openOrder({ packId: "statewide-monthly" })}
                 >
-                  Unlock Statewide — $199/mo
+                  Unlock Statewide — $139/mo
                 </button>
               )}
               {countyCheckout || statewideCheckout ? (

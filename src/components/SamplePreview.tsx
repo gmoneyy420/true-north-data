@@ -21,7 +21,7 @@ const STATE_TABS: {
     packId: "statewide-monthly",
     packName: "Wisconsin Statewide",
     unlockName: "Wisconsin Statewide",
-    price: "$199/mo",
+    price: "$139/mo",
   },
   {
     id: "minnesota",
@@ -29,7 +29,7 @@ const STATE_TABS: {
     packId: "minnesota-monthly",
     packName: "Minnesota Commercial Parcels + Permits",
     unlockName: "Minnesota Pack",
-    price: "$179/mo",
+    price: "$125/mo",
   },
   {
     id: "iowa",
@@ -37,7 +37,7 @@ const STATE_TABS: {
     packId: "iowa-monthly",
     packName: "Iowa Commercial Parcels + Weekly New LLCs",
     unlockName: "Iowa Pack",
-    price: "$99/mo",
+    price: "$69/mo",
   },
 ];
 

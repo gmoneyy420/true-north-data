@@ -34,11 +34,11 @@ export default async function HomePage() {
             <div className="hero-actions">
               {bundleCheckout ? (
                 <a className="btn btn-gold" href={bundleCheckout} target="_blank" rel="noopener noreferrer">
-                  Subscribe — 3-State Pro $299/mo
+                  Subscribe — 3-State Pro $209/mo
                 </a>
               ) : (
                 <a className="btn btn-gold" href="#datasets">
-                  Subscribe — 3-State Pro $299/mo
+                  Subscribe — 3-State Pro $209/mo
                 </a>
               )}
               <a className="btn btn-glass" href="#preview">
