@@ -10,8 +10,8 @@ import { loadParcelSamples } from "@/lib/loadData";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
 const metrics = [
-  { value: "43,573", label: "Residential Permits", detail: "Minneapolis MN · Eau Claire County WI" },
-  { value: "534", label: "Recent Homebuyer Sales", detail: "Eau Claire & Chippewa Counties WI" },
+  { value: "43,126", label: "Residential Permits", detail: "Minneapolis MN · Eau Claire County WI" },
+  { value: "529", label: "Recent Homebuyer Sales", detail: "Eau Claire & Chippewa Counties WI" },
   { value: "64,201", label: "Residential Homeowner Records", detail: "Eau Claire & Chippewa Counties WI" },
   { value: "Opt-in", label: "Consented Quote Leads", detail: "Exclusive · delivered as requests arrive" },
 ];
@@ -87,10 +87,12 @@ export default async function HomePage() {
             storm-zone homeowner lists where storm data is available for your area.
           </p>
           <p>
-            <strong>Current verified coverage:</strong> 42,643 Minneapolis, MN residential permits (issued
+            <strong>Current verified coverage:</strong> 42,196 Minneapolis, MN residential permits (issued
             Jan 2025 – Dec 24, 2026); 930 Eau Claire County, WI residential permits (Jan 2025 – Nov 2026);
-            534 recent homebuyer sales in Eau Claire and Chippewa Counties, WI (Oct – Nov 2026 filings);
-            and 64,201 residential homeowner records for Eau Claire and Chippewa Counties, WI. Iowa
+            529 recent homebuyer sales in Eau Claire and Chippewa Counties, WI (Oct – Nov 2026 filings);
+            and 64,201 residential homeowner records for Eau Claire and Chippewa Counties, WI. Combined,
+            the trigger list holds 43,655 verified records (43,126 residential permits + 529 recent
+            homebuyer sales). Iowa
             residential coverage and storm-zone lists are added as they are built — ask us about your area.
           </p>
         </div>

@@ -51,7 +51,7 @@ export function CatalogJsonLd() {
         "@id": `${SITE}/#dataset`,
         name: "Homeowner Intent Trigger Lists — Residential Permits and Recent Homebuyers",
         description:
-          "Verified, enriched commercial parcel files for Wisconsin, Minnesota, and Iowa, with Minneapolis and St. Paul commercial permits, Eau Claire County WI permits, and weekly Iowa LLC filings. Delivered as CSV and Parquet.",
+          "Exclusive opt-in homeowner quote leads for roofing, exteriors, HVAC, solar, and remodel contractors, plus weekly homeowner intent trigger lists of residential permits, recent homebuyers, and new movers in Wisconsin and Minnesota (43,655 verified records). Commercial parcel files for Wisconsin, Minnesota, and Iowa are available as a secondary add-on. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },
