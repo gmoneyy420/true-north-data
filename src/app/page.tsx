@@ -83,7 +83,7 @@ export default async function HomePage() {
             Stripe checkout, or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> after purchase.
           </p>
         </div>
-        <ConsumerPackCards packs={LEAD_PACKS} />
+        <ConsumerPackCards packs={LEAD_PACKS} layout="lead" />
         <p className="storefront-note">
           Fulfillment note: quote leads are delivered as opted-in homeowners submit requests in your
           service area, so delivery timing depends on incoming requests. Secure checkout powered by Stripe.
