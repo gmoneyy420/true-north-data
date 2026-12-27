@@ -36,9 +36,9 @@ export default function TermsPage() {
           Broker / Enterprise OEM License Agreement. Those rights are not included with the internal-use
           packs.
         </p>
-        <h2>Public-record informational disclaimer</h2>
+        <h2>Informational disclaimer</h2>
         <p>
-          The datasets are compiled from public government records and are provided for informational
+          The datasets are provided for informational
           purposes only. They are not a consumer report, credit report, or legal opinion. Source fields
           may be blank, delayed, or incomplete, and True North Data Services does not guarantee that any
           record is current or error-free.
@@ -52,7 +52,7 @@ export default function TermsPage() {
         <h2>Acceptable use</h2>
         <p>
           You agree to use the data in compliance with applicable law and not to use it for unlawful
-          discrimination, harassment, or any purpose that misrepresents the public-record source.
+          discrimination, harassment, or any purpose that misrepresents the data.
         </p>
       </LegalArticle>
     </SiteShell>

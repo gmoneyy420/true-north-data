@@ -72,7 +72,7 @@ export const UPPER_MIDWEST_BUNDLE = {
     "333,598 unmasked commercial parcels across WI (72 counties), MN (35 counties), and IA (5 major counties)",
     "12,200+ Minneapolis and St. Paul commercial permits",
     "Automated weekly Iowa SOS new LLC filings feed",
-    "CSV and Parquet delivery, with unmasked owner and entity fields from public records",
+    "CSV and Parquet delivery, with unmasked owner and entity fields",
   ],
 } as const;
 
@@ -92,7 +92,7 @@ export const MINNESOTA_PACKS = [
       "133,714 unmasked MN commercial parcels across 35 counties",
       "12,200 Minneapolis and St. Paul commercial permits, 2025–2026",
       "CSV and Parquet delivery",
-      "Unmasked owner and entity fields from public records",
+      "Unmasked owner and entity fields",
     ],
   },
   {
@@ -180,10 +180,10 @@ export const CUSTOM_OFFER = {
   cadence: "one-time or recurring",
   featured: false,
   summary:
-    "Bespoke public-record pulls, B2B lead list enrichment, multi-source deduplication, custom schemas, and one-time or recurring delivery for any B2B niche or region.",
+    "Bespoke verified data pulls, B2B lead list enrichment, multi-source deduplication, custom schemas, and one-time or recurring delivery for any B2B niche or region.",
   refresh: "Scoped to your sources, geography, and cadence.",
   deliverables: [
-    "Bespoke public-record pulls for a target industry or geography",
+    "Bespoke verified data pulls for a target industry or geography",
     "B2B lead list enrichment against the fields you actually use",
     "Multi-source deduplication and custom schemas",
     "One-time delivery or a recurring refresh pipeline",

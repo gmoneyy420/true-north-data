@@ -377,7 +377,7 @@ export function OrbitalGlobe() {
         const N = 64;
         const pts: (Vec3 | null)[] = [];
         let ang = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
-        const lift = 0.04 + ang * 0.22;
+        const lift = 0.08 + ang * 0.34;
         for (let k = 0; k <= N; k++) {
           const u = k / N;
           const v = slerp(a, b, u);
@@ -403,16 +403,16 @@ export function OrbitalGlobe() {
             pen = true;
           } else ctx.lineTo(sx, sy);
         }
-        ctx.strokeStyle = "rgba(190, 210, 240, 0.34)";
-        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = "rgba(205, 222, 248, 0.55)";
+        ctx.lineWidth = mobile ? 1 : 1.2;
         ctx.stroke();
 
         // moving trail head
         const offset = (idx * 0.37) % 1;
         const prog = reduceMotion ? 0.5 + ((idx * 0.13) % 0.45) : ((t / period + offset) % 1);
-        const tail = 0.28;
+        const tail = 0.42;
         const head = prog * (1 + tail);
-        ctx.lineWidth = mobile ? 1.4 : 1.8;
+        ctx.lineWidth = mobile ? 2 : 2.6;
         ctx.lineCap = "round";
         for (let k = 1; k <= N; k++) {
           const u0 = (k - 1) / N;
@@ -422,9 +422,9 @@ export function OrbitalGlobe() {
           const p1 = pts[k];
           if (!p0 || !p1) continue;
           const fade = 1 - (head - u1) / tail;
-          ctx.strokeStyle = `rgba(235, 244, 255, ${(0.3 + 0.7 * fade).toFixed(3)})`;
-          ctx.shadowColor = "rgba(190, 220, 255, 0.8)";
-          ctx.shadowBlur = 6;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(0.45 + 0.55 * fade).toFixed(3)})`;
+          ctx.shadowColor = "rgba(200, 225, 255, 1)";
+          ctx.shadowBlur = mobile ? 10 : 14;
           ctx.beginPath();
           ctx.moveTo(cx + p0[0] * R, cy - p0[1] * R);
           ctx.lineTo(cx + p1[0] * R, cy - p1[1] * R);

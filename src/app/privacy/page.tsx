@@ -28,11 +28,11 @@ export default function PrivacyPage() {
           We use form details to fulfill orders, send invoices or download links, answer questions, and
           provide support. We do not sell customer contact information.
         </p>
-        <h2>Public-record data notice</h2>
+        <h2>Dataset notice</h2>
         <p>
-          The property and permit files we sell are compiled from public government records. Those records
-          can include names, mailing details, and property locations that already appear in public
-          sources. The free sample preview shows a limited set of those public-record rows.
+          The property and permit datasets we sell are verified, enriched commercial parcel, building
+          permit, and business entity intelligence, and can include owner names, mailing details, and
+          property locations.
         </p>
         <h2>Retention and access</h2>
         <p>

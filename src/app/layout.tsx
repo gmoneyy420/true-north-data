@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://data.truenorthpm.xyz"),
   title: "True North Data Services",
   description:
-    "True North Data Services sells ready-to-buy Upper Midwest commercial datasets for Wisconsin, Minnesota, and Iowa, and builds custom data pulls, list enrichment, and automated pipelines on request.",
+    "Verified, enriched, unmasked commercial parcel, building permit, and business entity intelligence for Wisconsin, Minnesota, and Iowa. Ready-to-import CSV and Parquet datasets with instant Stripe checkout.",
   alternates: { canonical: "https://data.truenorthpm.xyz/" },
   icons: {
     icon: [

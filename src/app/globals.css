@@ -2198,3 +2198,75 @@ button.schema-tab,
 .license-label {
   white-space: nowrap;
 }
+
+/* ===== Clean v2: minimal storefront ===== */
+.hero-eyebrow {
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+}
+
+.hero .lede {
+  max-width: 34rem;
+  font-size: 1.05rem;
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.price-card h3 {
+  min-height: 0;
+}
+
+.price-card ul {
+  margin-top: 12px;
+}
+
+.coverage-clean .map-figure {
+  margin-bottom: 0;
+}
+
+.contact-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 36px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  border: 1px solid var(--hairline);
+  background: #030304;
+}
+
+.contact-strip h2 {
+  margin-top: 8px;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+}
+
+.metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 720px) {
+  .contact-strip {
+    padding: 24px 18px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+
+  .contact-strip .btn {
+    width: 100%;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics .stat-card:nth-child(odd) {
+    border-right: 1px solid var(--hairline);
+  }
+}

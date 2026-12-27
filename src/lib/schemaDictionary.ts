@@ -55,7 +55,7 @@ export const SCHEMA_GROUPS: SchemaGroup[] = [
         name: "site_address",
         type: "string",
         source: "Wisconsin Statewide Parcel Map and permit portals",
-        description: "Public-record site address for the parcel or permit. Some source rows are blank.",
+        description: "Verified site address for the parcel or permit. Some source rows are blank.",
       },
       {
         name: "property_class",
@@ -85,14 +85,14 @@ export const SCHEMA_GROUPS: SchemaGroup[] = [
       {
         name: "owner_name_normalized",
         type: "string",
-        source: "Normalized from public-record owner_name",
+        source: "Normalized from verified owner_name",
         description:
           "Broker-feed owner name after normalization. The current parcel file publishes owner_name and owner_name_2.",
       },
       {
         name: "owner_entity_type",
         type: "string",
-        source: "Classified from the public-record owner name",
+        source: "Classified from the verified owner name",
         description: "LLC, Corp, Trust, or Individual. Fill rates will be published after the enrichment run.",
       },
       {
@@ -111,7 +111,7 @@ export const SCHEMA_GROUPS: SchemaGroup[] = [
         name: "out_of_state_owner",
         type: "boolean",
         source: "Owner mailing address on the parcel file",
-        description: "True when the public-record mailing address is outside Wisconsin.",
+        description: "True when the verified mailing address is outside Wisconsin.",
       },
       {
         name: "multi_county_owner",

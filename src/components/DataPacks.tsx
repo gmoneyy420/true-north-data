@@ -2,16 +2,12 @@
 
 import { useState } from "react";
 import {
-  CONTACT_EMAIL,
-  CUSTOM_OFFER,
   IOWA_PACKS,
   MINNESOTA_PACKS,
   UPPER_MIDWEST_BUNDLE,
   WISCONSIN_PACKS,
   stripeCheckoutUrl,
 } from "@/lib/packs";
-import type { PackId } from "@/lib/packs";
-import { usePurchase } from "./PurchaseProvider";
 
 type CatalogPack = {
   id: string;
@@ -19,14 +15,10 @@ type CatalogPack = {
   price: string;
   cadence: string;
   featured: boolean;
-  summary: string;
-  refresh: string;
-  deliverables: readonly string[];
-  badge?: string;
 };
 
 const STATE_TABS = [
-  { id: "all", label: "All states" },
+  { id: "all", label: "All" },
   { id: "wisconsin", label: "Wisconsin" },
   { id: "minnesota", label: "Minnesota" },
   { id: "iowa", label: "Iowa" },
@@ -34,81 +26,82 @@ const STATE_TABS = [
 
 type StateTab = (typeof STATE_TABS)[number]["id"];
 
-function PackCard({
-  pack,
-  badge,
-  buyLabel,
-}: {
-  pack: CatalogPack;
-  badge: string;
-  buyLabel: string;
-}) {
-  const { openOrder } = usePurchase();
+const COPY: Record<string, { summary: string; bullets: string[] }> = {
+  "upper-midwest-bundle": {
+    summary: "Wisconsin, Minnesota, and Iowa in one monthly subscription.",
+    bullets: [
+      "333,598 unmasked commercial parcels across 3 states",
+      "12,200+ Minneapolis & St. Paul commercial permits",
+      "Weekly Iowa new LLC filings feed",
+    ],
+  },
+  "single-county": {
+    summary: "One Wisconsin county or the Eau Claire–Chippewa metro, monthly.",
+    bullets: ["Commercial parcels for your county", "Recorded property sales", "CSV, ready for Excel"],
+  },
+  "statewide-monthly": {
+    summary: "All 72 Wisconsin counties, refreshed monthly.",
+    bullets: ["175,865 commercial parcels", "Statewide property sales", "County summary rollup"],
+  },
+  "commercial-snapshot": {
+    summary: "Full Wisconsin commercial parcel file. One-time.",
+    bullets: ["175,865 parcels, 72 counties", "County summary CSV", "Cleaned and deduplicated"],
+  },
+  "minnesota-monthly": {
+    summary: "Minnesota parcels plus Twin Cities permits, monthly.",
+    bullets: ["133,714 unmasked MN parcels", "12,200 Minneapolis & St. Paul permits", "CSV and Parquet"],
+  },
+  "minnesota-snapshot": {
+    summary: "Full Minnesota commercial parcel file. One-time.",
+    bullets: ["133,714 unmasked MN parcels", "35 counties", "CSV and Parquet"],
+  },
+  "iowa-monthly": {
+    summary: "Iowa parcels plus weekly new LLC filings, monthly.",
+    bullets: ["24,019 unmasked IA parcels", "Weekly new LLC filings", "CSV and Parquet"],
+  },
+  "iowa-snapshot": {
+    summary: "Iowa parcels plus recent LLC formations. One-time.",
+    bullets: ["24,019 unmasked IA parcels", "2,800 recent new LLC formations", "CSV and Parquet"],
+  },
+};
+
+function PackCard({ pack, badge, buyLabel }: { pack: CatalogPack; badge: string; buyLabel: string }) {
   const checkoutUrl = stripeCheckoutUrl(pack.id);
+  const copy = COPY[pack.id];
 
   return (
     <article className={`glass price-card${pack.featured ? " is-featured" : ""}`}>
       <p className={`featured-badge${pack.featured ? "" : " is-state"}`}>{badge}</p>
-      <p className="license-label">Internal Business Use License</p>
       <h3>{pack.name}</h3>
       <p className="price">
         <span>{pack.price}</span>
         <small>{pack.cadence}</small>
       </p>
-      <p>{pack.summary}</p>
-      <p className="pack-refresh">{pack.refresh}</p>
+      <p>{copy.summary}</p>
       <ul>
-        {pack.deliverables.map((item) => (
+        {copy.bullets.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
       <div className="pack-actions">
         {checkoutUrl ? (
-          <>
-            <a className="btn btn-gold" href={checkoutUrl} target="_blank" rel="noopener noreferrer">
-              {buyLabel}
-            </a>
-            <button
-              className="btn btn-glass"
-              type="button"
-              onClick={() => openOrder({ packId: pack.id as PackId })}
-            >
-              Request Invoice / Custom Quote
-            </button>
-          </>
-        ) : (
-          <button
-            className={`btn ${pack.featured ? "btn-gold" : "btn-glass"}`}
-            type="button"
-            onClick={() => openOrder({ packId: pack.id as PackId })}
-          >
-            Request Access / Invoice
-          </button>
-        )}
+          <a className="btn btn-gold" href={checkoutUrl} target="_blank" rel="noopener noreferrer">
+            {buyLabel}
+          </a>
+        ) : null}
       </div>
     </article>
   );
 }
 
 export function DataPacks() {
-  const { openOrder } = usePurchase();
   const [tab, setTab] = useState<StateTab>("all");
-
   const show = (state: Exclude<StateTab, "all">) => tab === "all" || tab === state;
 
   return (
     <>
-      <p className="trust-bar glass">
-        Secure checkout powered by Stripe • Cancel subscriptions anytime • Internal business use license •
-        Direct support via <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
-
       <div className="bundle-feature">
-        <PackCard
-          pack={UPPER_MIDWEST_BUNDLE}
-          badge="Featured · Best Value"
-          buyLabel="Subscribe — $299/mo"
-        />
+        <PackCard pack={UPPER_MIDWEST_BUNDLE} badge="Featured · Best Value" buyLabel="Subscribe — $299/mo" />
       </div>
 
       <div className="state-tabs" role="tablist" aria-label="Data packs by state">
@@ -129,82 +122,43 @@ export function DataPacks() {
       </div>
 
       <div className="state-group" id="packs-wisconsin" hidden={!show("wisconsin")}>
-        <div className="state-group-heading">
-          <p className="eyebrow">Wisconsin</p>
-          <h3>Wisconsin packs</h3>
-          <p>Single county, statewide monthly, and a one-time commercial parcels snapshot.</p>
-        </div>
         <div className="pricing-grid">
           {WISCONSIN_PACKS.map((pack) => (
             <PackCard
               key={pack.id}
               pack={pack}
               badge="Wisconsin"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot" : "Subscribe"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $149" : `Subscribe — ${pack.price}/mo`}
             />
           ))}
         </div>
       </div>
 
       <div className="state-group" id="packs-minnesota" hidden={!show("minnesota")}>
-        <div className="state-group-heading">
-          <p className="eyebrow">Minnesota</p>
-          <h3>Minnesota packs</h3>
-          <p>133,714 unmasked commercial parcels across 35 counties, plus Minneapolis and St. Paul commercial permits.</p>
-        </div>
         <div className="pricing-grid pricing-grid-two">
           {MINNESOTA_PACKS.map((pack) => (
             <PackCard
               key={pack.id}
               pack={pack}
               badge="Minnesota"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot" : "Subscribe"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $149" : "Subscribe — $179/mo"}
             />
           ))}
         </div>
       </div>
 
       <div className="state-group" id="packs-iowa" hidden={!show("iowa")}>
-        <div className="state-group-heading">
-          <p className="eyebrow">Iowa</p>
-          <h3>Iowa packs</h3>
-          <p>24,019 unmasked commercial parcels across 5 major counties, plus Iowa Secretary of State new LLC filings.</p>
-        </div>
         <div className="pricing-grid pricing-grid-two">
           {IOWA_PACKS.map((pack) => (
             <PackCard
               key={pack.id}
               pack={pack}
               badge="Iowa"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot" : "Subscribe"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $99" : "Subscribe — $99/mo"}
             />
           ))}
         </div>
       </div>
-
-      <article className="glass custom-offer" id="custom">
-        <div>
-          <p className="featured-badge">On request</p>
-          <h3>{CUSTOM_OFFER.name}</h3>
-          <p className="price">
-            <span>{CUSTOM_OFFER.price}</span>
-            <small>{CUSTOM_OFFER.cadence}</small>
-          </p>
-          <p>{CUSTOM_OFFER.summary}</p>
-        </div>
-        <ul>
-          {CUSTOM_OFFER.deliverables.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <button
-          className="btn btn-gold"
-          type="button"
-          onClick={() => openOrder({ packId: CUSTOM_OFFER.id })}
-        >
-          Request Custom Quote
-        </button>
-      </article>
     </>
   );
 }

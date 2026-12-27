@@ -27,8 +27,8 @@ export function BrokerFeed() {
           <p>{BROKER_OFFER.summary}</p>
           <p className="refresh-badge">Last Refreshed: December 2026</p>
           <p className="modal-copy">
-            Public-record provenance: Wisconsin DOR Real Estate Transfer Returns, Wisconsin Statewide
-            Parcel Map / County GIS, and Municipal Building Permit Portals. 100% public-record provenance
+            Verified provenance: Wisconsin DOR Real Estate Transfer Returns, Wisconsin Statewide
+            Parcel Map / County GIS, and Municipal Building Permit Portals. 100% verified provenance
             for fast compliance clearance.
           </p>
         </div>

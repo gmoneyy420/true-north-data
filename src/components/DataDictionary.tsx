@@ -76,13 +76,13 @@ export function DataDictionary() {
         </div>
         <div className="schema-notes">
           <p>
-            <strong>Clean Public-Record Feeds.</strong> The broker feed carries public-record property and
+            <strong>Clean Verified Feeds.</strong> The broker feed carries verified property and
             owner fields and does not add phone numbers, email addresses, or skip-traced contacts.
           </p>
           <p>
             <strong>Custom Enriched / LLC-Unmasked Feeds.</strong> Additional enrichment, including
             LLC-unmasked ownership work, is available on request and is not part of the standard
-            public-record feed.
+            verified feed.
           </p>
         </div>
       </div>
