@@ -22,11 +22,11 @@ export default async function HomePage() {
             Contractor Trigger Lists, Stacked and Ready to Work
           </h1>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $29/mo.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $39/mo.
           </p>
           <div className="mp-pills">
             <a className="mp-pill mp-pill-amber" href="#trigger-lists">
-              <i aria-hidden="true" /> Weekly feeds from <strong>$29/mo</strong>
+              <i aria-hidden="true" /> Weekly feeds from <strong>$39/mo</strong>
             </a>
             <a className="mp-pill mp-pill-cyan" href="#trigger-30day-snapshot">
               <i aria-hidden="true" /> 30-Day Snapshot <strong>$49</strong>
@@ -124,7 +124,7 @@ export default async function HomePage() {
             <p className="panel-kicker">01 · Choose your plan</p>
             <h3>Weekly feed or 30-day snapshot</h3>
             <p>
-              Pick Single Metro Weekly at $29/mo, the Upper Midwest Weekly Feed at $69/mo, or the
+              Pick Single Metro Weekly at $39/mo, the Upper Midwest Weekly Feed at $89/mo, or the
               30-Day Snapshot at $49 one-time. Every plan now carries the new Upper Midwest triggers —
               Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial

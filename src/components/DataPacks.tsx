@@ -89,6 +89,14 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
   },
 };
 
+const COMPARE_AT: Record<string, string> = {
+  "single-county": "$62",
+  "statewide-monthly": "$199",
+  "upper-midwest-bundle": "$312",
+  "minnesota-monthly": "$189",
+  "iowa-monthly": "$99",
+};
+
 function PackCard({ pack, badge, buyLabel }: { pack: CatalogPack; badge: string; buyLabel: string }) {
   const checkoutUrl = stripeCheckoutUrl(pack.id);
   const copy = COPY[pack.id];
@@ -98,9 +106,16 @@ function PackCard({ pack, badge, buyLabel }: { pack: CatalogPack; badge: string;
       <p className={`featured-badge${pack.featured ? "" : " is-state"}`}>{badge}</p>
       <h3>{pack.name}</h3>
       <p className="price">
+        {COMPARE_AT[pack.id] ? (
+          <s className="price-was" aria-label={`Regular price ${COMPARE_AT[pack.id]} per month`}>
+            {COMPARE_AT[pack.id]}
+            {pack.cadence.replace(/\s+/g, "")}
+          </s>
+        ) : null}
         <span>{pack.price}</span>
         <small>{pack.cadence}</small>
       </p>
+      {COMPARE_AT[pack.id] ? <p className="sale-pill">On Sale — 20% Off</p> : null}
       <p>{copy.summary}</p>
       <ul>
         {copy.bullets.map((item) => (
@@ -125,7 +140,7 @@ export function DataPacks() {
   return (
     <>
       <div className="bundle-feature">
-        <PackCard pack={UPPER_MIDWEST_BUNDLE} badge="Featured · Best Value" buyLabel="Subscribe — $209/mo" />
+        <PackCard pack={UPPER_MIDWEST_BUNDLE} badge="Featured · Best Value" buyLabel="Subscribe — $249/mo" />
       </div>
 
       <div className="state-tabs" role="tablist" aria-label="Data packs by state">
@@ -165,7 +180,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Minnesota"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $109" : "Subscribe — $129/mo"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $109" : "Subscribe — $149/mo"}
             />
           ))}
         </div>
@@ -178,7 +193,7 @@ export function DataPacks() {
               key={pack.id}
               pack={pack}
               badge="Iowa"
-              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $69" : "Subscribe — $69/mo"}
+              buyLabel={pack.cadence === "one-time" ? "Buy Snapshot — $69" : "Subscribe — $79/mo"}
             />
           ))}
         </div>

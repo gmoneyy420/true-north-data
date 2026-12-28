@@ -2,6 +2,7 @@ type MediaCard = {
   id: string;
   name: string;
   price: string;
+  compareAt?: string;
   unit?: string;
   line: string;
   copy: string;
@@ -17,27 +18,29 @@ const FEEDS: MediaCard[] = [
   {
     id: "trigger-single-metro",
     name: "Single Metro Weekly",
-    price: "$29",
+    price: "$39",
+    compareAt: "$49",
     unit: "/mo",
     line: "1 Metro or County",
     copy: "Permits, new movers & Storm-Chaser triggers for 1 metro or county, refreshed every Monday.",
     triggers:
       "Now includes the new triggers for your metro or county: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits — including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
-    cta: "Subscribe — $29/mo",
-    checkout: "https://buy.stripe.com/8x24gAf8m4uTe2wgtz0000t",
+    cta: "Subscribe — $39/mo",
+    checkout: "https://buy.stripe.com/3cI28s8JYaTh8Ic5OV0000y",
     tone: "amber",
   },
   {
     id: "trigger-upper-midwest",
     name: "Upper Midwest Weekly Feed",
-    price: "$69",
+    price: "$89",
+    compareAt: "$112",
     unit: "/mo",
     line: "Full WI + MN + IA Feed",
     copy: "Full WI + MN + IA weekly homeowner permits, new movers & Storm-Chaser hail/wind feed.",
     triggers:
       "Now includes every new Upper Midwest trigger: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, plus the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
-    cta: "Subscribe — $69/mo",
-    checkout: "https://buy.stripe.com/14A3cw5xM5yX4rW6SZ0000u",
+    cta: "Subscribe — $89/mo",
+    checkout: "https://buy.stripe.com/dRmbJ27FU9Pd6A4a5b0000A",
     tone: "amber",
     featured: true,
     badge: "Most Popular / Best Value",
@@ -68,9 +71,16 @@ function Card({ card }: { card: MediaCard }) {
         {card.badge ? <span className="mp-badge mp-badge-amber">{card.badge}</span> : null}
       </div>
       <p className="mp-price">
+        {card.compareAt ? (
+          <s className="price-was" aria-label={`Regular price ${card.compareAt}${card.unit ?? ""}`}>
+            {card.compareAt}
+            {card.unit}
+          </s>
+        ) : null}
         <span>{card.price}</span>
         {card.unit ? <small className="mp-unit">{card.unit}</small> : null}
       </p>
+      {card.compareAt ? <p className="sale-pill">On Sale — 20% Off</p> : null}
       <p className="mp-line">{card.line}</p>
       <p className="mp-copy">{card.copy}</p>
       <p className="mp-triggers">{card.triggers}</p>

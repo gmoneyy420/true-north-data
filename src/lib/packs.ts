@@ -7,7 +7,7 @@ export const PACKS = [
   {
     id: "single-county",
     name: "Single County / Metro Monthly (WI)",
-    price: "$39",
+    price: "$49",
     cadence: "/ mo",
     featured: false,
     summary:
@@ -23,7 +23,7 @@ export const PACKS = [
   {
     id: "statewide-monthly",
     name: "Wisconsin Statewide Monthly",
-    price: "$139",
+    price: "$159",
     cadence: "/ mo",
     featured: false,
     summary:
@@ -61,7 +61,7 @@ export const UPPER_MIDWEST_BUNDLE = {
   id: "upper-midwest-bundle",
   state: "bundle",
   name: "Upper Midwest 3-State Pro Bundle — WI + MN + IA (Monthly)",
-  price: "$209",
+  price: "$249",
   cadence: "/ mo",
   featured: true,
   badge: "Featured · Best Value",
@@ -81,7 +81,7 @@ export const MINNESOTA_PACKS = [
     id: "minnesota-monthly",
     state: "minnesota",
     name: "Minnesota Commercial Parcels + Permits (Monthly)",
-    price: "$129",
+    price: "$149",
     cadence: "/ mo",
     featured: false,
     badge: "Minnesota",
@@ -120,7 +120,7 @@ export const IOWA_PACKS = [
     id: "iowa-monthly",
     state: "iowa",
     name: "Iowa Commercial Parcels + Weekly New LLCs (Monthly)",
-    price: "$69",
+    price: "$79",
     cadence: "/ mo",
     featured: false,
     badge: "Iowa",
@@ -232,13 +232,13 @@ export const BROKER_LICENSE_LABELS: Record<BrokerLicenseType, string> = {
 };
 
 const DEFAULT_STRIPE_LINKS: Record<PaidPackId, string> = {
-  "single-county": "https://buy.stripe.com/3cI00k5xM6D18Ica5b0000j",
-  "statewide-monthly": "https://buy.stripe.com/3cIcN6bWa6D16A42CJ00009",
+  "single-county": "https://buy.stripe.com/6oU5kE5xM7H54rWelr0000z",
+  "statewide-monthly": "https://buy.stripe.com/4gM00k7FU9PdbUo9170000D",
   "commercial-snapshot": "https://buy.stripe.com/9B600k8JY2mLe2w2CJ0000h",
-  "upper-midwest-bundle": "https://buy.stripe.com/5kQ4gA7FU2mL9Mg2CJ00008",
-  "minnesota-monthly": "https://buy.stripe.com/28E14oaS6aThe2w0uB0000g",
+  "upper-midwest-bundle": "https://buy.stripe.com/cNi4gA9O2aTh3nS0uB0000E",
+  "minnesota-monthly": "https://buy.stripe.com/9B6aEY3pE7H56A4elr0000C",
   "minnesota-snapshot": "https://buy.stripe.com/fZu7sM4tIbXle2w4KR0000i",
-  "iowa-monthly": "https://buy.stripe.com/3cIdRa9O2aTh2jO5OV0000e",
+  "iowa-monthly": "https://buy.stripe.com/6oU4gA3pEf9xgaEgtz0000B",
   "iowa-snapshot": "https://buy.stripe.com/dRmfZibWa5yXf6Acdj0000f",
 };
 
@@ -270,13 +270,13 @@ const STRIPE_LINKS: Record<PaidPackId, string> = {
 export const THANK_YOU_PACKS = {
   "single-county": {
     name: "Single County / Metro Monthly (WI)",
-    price: "$39/mo",
+    price: "$49/mo",
     delivery:
       `After checkout, email the Wisconsin county or Eau Claire–Chippewa metro you need to ${CONTACT_EMAIL} with your Stripe receipt. The monthly CSV pack is emailed within 1 business day, or immediately when automated fulfillment is available.`,
   },
   statewide: {
     name: "Wisconsin Statewide Monthly",
-    price: "$139/mo",
+    price: "$159/mo",
     delivery:
       "The statewide monthly CSV pack, covering all 72 Wisconsin counties, is emailed within 1 business day, or immediately when automated fulfillment is available.",
   },
@@ -296,13 +296,13 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   "commercial-snapshot": { ...THANK_YOU_PACKS.snapshot, kind: "commercial-snapshot" },
   "upper-midwest-bundle": {
     name: "Upper Midwest 3-State Pro Bundle — WI + MN + IA (Monthly)",
-    price: "$209/mo",
+    price: "$249/mo",
     delivery: "The monthly commercial parcel, permit, and Iowa LLC files are emailed within 1 business day, or immediately when automated fulfillment is available.",
     kind: "commercial",
   },
   "minnesota-monthly": {
     name: "Minnesota Commercial Parcels + Permits (Monthly)",
-    price: "$129/mo",
+    price: "$149/mo",
     delivery: "The monthly Minnesota commercial parcel and permit files are emailed within 1 business day, or immediately when automated fulfillment is available.",
     kind: "commercial",
   },
@@ -314,7 +314,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   },
   "iowa-monthly": {
     name: "Iowa Commercial Parcels + Weekly New LLCs (Monthly)",
-    price: "$69/mo",
+    price: "$79/mo",
     delivery: "The monthly Iowa commercial parcel file and weekly new LLC filings are emailed within 1 business day, or immediately when automated fulfillment is available.",
     kind: "commercial",
   },
@@ -350,13 +350,13 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   },
   "trigger-single-metro": {
     name: "Residential Permits & Recent Homebuyers — Single Metro (Weekly)",
-    price: "$29/mo",
+    price: "$39/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the metro you want (Eau Claire County WI residential permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits). Your weekly CSV is emailed within 1 business day.`,
     kind: "trigger",
   },
   "trigger-upper-midwest": {
     name: "Upper Midwest Homeowner Intent Feed — WI + MN + IA (Weekly)",
-    price: "$69/mo",
+    price: "$89/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly homeowner intent feed (residential permits and recent homebuyers across the current coverage area) is emailed within 1 business day, then weekly.`,
     kind: "trigger",
   },

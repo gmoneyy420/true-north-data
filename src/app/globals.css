@@ -4340,3 +4340,38 @@ body, html { background: #000000; }
 @media (max-width: 640px) {
   .tn-mcp-steps, .tn-trigger-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Subscription sale pricing: crossed-out regular price + emerald "On Sale — 20% Off" pill */
+.price-was {
+  align-self: center;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #f87171;
+  white-space: nowrap;
+}
+.mp-price .price-was {
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: #cbd5e1;
+}
+.price-card .price .price-was { margin-right: 2px; }
+.sale-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 8px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.75);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

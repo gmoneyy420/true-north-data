@@ -19,7 +19,7 @@ export default function TermsPage() {
         </p>
         <h2>Internal Business Use License</h2>
         <p>
-          The $39 Single County / Metro pack, the $139 Statewide Monthly pack, and the $109 Statewide
+          The $49 Single County / Metro pack, the $159 Statewide Monthly pack, and the $109 Statewide
           Commercial Parcels Snapshot are licensed for the buyer&apos;s internal business use. You may use
           those records to research markets, qualify opportunities, and support your own outreach and
           analysis.
