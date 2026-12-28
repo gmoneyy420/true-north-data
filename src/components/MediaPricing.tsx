@@ -7,6 +7,7 @@ type MediaCard = {
   copy: string;
   cta: string;
   checkout: string;
+  triggers: string;
   tone: "cyan" | "amber";
   featured?: boolean;
   badge?: string;
@@ -20,6 +21,8 @@ const FEEDS: MediaCard[] = [
     unit: "/mo",
     line: "1 Metro or County",
     copy: "Permits, new movers & Storm-Chaser triggers for 1 metro or county, refreshed every Monday.",
+    triggers:
+      "Now includes the new triggers for your metro or county: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits — including the Milwaukee WI and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
     cta: "Subscribe — $29/mo",
     checkout: "https://buy.stripe.com/8x24gAf8m4uTe2wgtz0000t",
     tone: "amber",
@@ -31,6 +34,8 @@ const FEEDS: MediaCard[] = [
     unit: "/mo",
     line: "Full WI + MN + IA Feed",
     copy: "Full WI + MN + IA weekly homeowner permits, new movers & Storm-Chaser hail/wind feed.",
+    triggers:
+      "Now includes every new Upper Midwest trigger: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, plus the Milwaukee WI and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
     cta: "Subscribe — $69/mo",
     checkout: "https://buy.stripe.com/14A3cw5xM5yX4rW6SZ0000u",
     tone: "amber",
@@ -44,6 +49,8 @@ const FEEDS: MediaCard[] = [
     unit: "one-time",
     line: "Filtered CSV, No Subscription",
     copy: "Immediate filtered CSV snapshot for your target county, metro, or state — no recurring billing.",
+    triggers:
+      "Snapshot now covers the new triggers too: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
     cta: "Buy Snapshot — $49",
     checkout: "https://buy.stripe.com/5kQbJ2gcqd1pcYs6SZ0000v",
     tone: "amber",
@@ -66,6 +73,7 @@ function Card({ card }: { card: MediaCard }) {
       </p>
       <p className="mp-line">{card.line}</p>
       <p className="mp-copy">{card.copy}</p>
+      <p className="mp-triggers">{card.triggers}</p>
       <a className="mp-card-cta" href={card.checkout} target="_blank" rel="noopener noreferrer">
         {card.cta}
       </a>
@@ -95,8 +103,12 @@ export function MediaPricing() {
 
       <p className="mp-pricing-intro">
         Ready-to-deliver Upper Midwest Homeowner Intent &amp; Storm-Chaser Data Feeds: residential permits,
-        recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners. Delivered every
-        Monday morning, filtered to the exact county, metro, or state you enter at checkout.
+        recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners, now stacked with
+        the new trigger datasets — Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp;
+        Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers,
+        and Commercial New-Business &amp; Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA
+        expansions. Delivered every Monday morning, filtered to the exact county, metro, or state you enter
+        at checkout. Every plan includes AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">

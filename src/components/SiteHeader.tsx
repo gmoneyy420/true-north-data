@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "/#lead-packs", label: "Data Feeds" },
+  { href: "/#mcp-connector", label: "AI Connector" },
+  { href: "/#trigger-datasets", label: "Triggers" },
   { href: "/#trigger-lists", label: "Weekly Plans" },
   { href: "/#commercial", label: "Commercial" },
 ];

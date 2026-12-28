@@ -4241,3 +4241,102 @@ body, html { background: #000000; }
   /* Phone: slightly shorter map banner so the hero copy clears the floating assistant button. */
   .mp-hero-map { height: clamp(220px, 60vw, 270px); }
 }
+
+
+/* ===== GB-63: Live AI Connector (MCP) + new Upper Midwest trigger datasets ===== */
+.tn-lead { margin: 14px 0 0; max-width: 46rem; font-size: 1.05rem; line-height: 1.5; color: #cbd5e1; }
+
+.tn-mcp { padding-top: 56px; scroll-margin-top: 100px; }
+.tn-mcp-panel {
+  position: relative;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(56, 189, 248, 0.14), rgba(0, 0, 0, 0) 55%),
+    linear-gradient(160deg, rgba(7, 13, 24, 0.96), #000000);
+  box-shadow: 0 0 44px rgba(56, 189, 248, 0.12), inset 0 0 30px rgba(56, 189, 248, 0.04);
+}
+.tn-mcp-head h2 {
+  margin: 10px 0 0;
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  color: #ffffff;
+}
+.tn-mcp-clients { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.tn-mcp-clients li {
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.08);
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #bae6fd;
+}
+.tn-mcp-steps {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+  margin: 28px 0 0; padding: 0; list-style: none;
+}
+.tn-mcp-step {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(0, 0, 0, 0.55);
+}
+.tn-mcp-step h3 { margin: 6px 0 8px; font-size: 1.1rem; color: #ffffff; }
+.tn-mcp-step p:last-child { margin: 0; font-size: 0.95rem; line-height: 1.45; color: #cbd5e1; }
+
+.tn-mcp-endpoint {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  margin-top: 24px; padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px dashed rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.06);
+  scroll-margin-top: 110px;
+}
+.tn-mcp-endpoint-label {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f59e0b;
+}
+.tn-mcp-status { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #f1f5f9; font-size: 0.98rem; }
+.tn-mcp-status i { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 10px #f59e0b; flex: none; }
+.tn-mcp-status a { color: #7dd3fc; }
+.tn-mcp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.tn-triggers { scroll-margin-top: 100px; }
+.tn-trigger-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tn-trigger-card { display: flex; flex-direction: column; padding: 22px; background: rgba(5, 8, 14, 0.9); }
+.tn-trigger-region {
+  margin: 0;
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #38bdf8;
+}
+.tn-trigger-card h3 { margin: 8px 0 0; font-size: 1.15rem; line-height: 1.3; color: #ffffff; }
+.tn-trigger-rows { margin: 12px 0 0; display: flex; align-items: baseline; gap: 8px; }
+.tn-trigger-rows strong {
+  font-family: var(--font-wide), "Michroma", sans-serif; font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: #f59e0b;
+}
+.tn-trigger-rows span { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #94a3b8; }
+.tn-trigger-detail { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.45; color: #cbd5e1; }
+.tn-expanding {
+  margin: 20px 0 0; padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(5, 8, 14, 0.8);
+  color: #cbd5e1; line-height: 1.5;
+}
+.tn-expanding strong { color: #f59e0b; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; margin-right: 6px; }
+.tn-trigger-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+
+.mp-triggers {
+  margin: 12px 0 0; padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.9rem; line-height: 1.45; color: #e2e8f0;
+}
+
+@media (max-width: 980px) {
+  .tn-mcp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tn-trigger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .tn-mcp-steps, .tn-trigger-grid { grid-template-columns: minmax(0, 1fr); }
+}

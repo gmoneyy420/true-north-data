@@ -1,8 +1,10 @@
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { DataPacks } from "@/components/DataPacks";
+import { McpConnector } from "@/components/McpConnector";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
+import { TriggerCatalog } from "@/components/TriggerCatalog";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { loadParcelSamples } from "@/lib/loadData";
 import { CONTACT_EMAIL } from "@/lib/packs";
@@ -106,6 +108,10 @@ export default async function HomePage() {
         </p>
       </section>
 
+      <McpConnector />
+
+      <TriggerCatalog />
+
       <MediaPricing />
 
       <section className="section" id="how-it-works">
@@ -119,7 +125,11 @@ export default async function HomePage() {
             <h3>Weekly feed or 30-day snapshot</h3>
             <p>
               Pick Single Metro Weekly at $29/mo, the Upper Midwest Weekly Feed at $69/mo, or the
-              30-Day Snapshot at $49 one-time. Checkout asks for the county, metro, or state you want.
+              30-Day Snapshot at $49 one-time. Every plan now carries the new Upper Midwest triggers —
+              Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
+              20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
+              New-Business &amp; Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA
+              expansions — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
             </p>
           </article>
           <article className="glass info-card">
@@ -135,7 +145,10 @@ export default async function HomePage() {
             <h3>Emailed every Monday morning</h3>
             <p>
               Weekly feeds arrive every Monday morning with residential permits, recent homebuyers and
-              new movers, and NOAA-matched hail and wind-hit homeowners. The snapshot is a one-time CSV.
+              new movers, NOAA-matched hail and wind-hit homeowners, and the new stacked triggers: aging
+              roofs, aging HVAC and water heaters, code violations, long-tenure owners, tax-delinquent
+              properties, foreclosure and estate transfers, and commercial new-business and occupancy
+              permits. The snapshot is a one-time CSV.
             </p>
           </article>
         </div>

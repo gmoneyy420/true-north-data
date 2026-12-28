@@ -12,6 +12,8 @@ export function SiteFooter() {
       </div>
       <nav className="footer-links" aria-label="Footer">
         <a href="/#lead-packs">Data feeds</a>
+        <a href="/#mcp-connector">AI Connector (MCP)</a>
+        <a href="/#trigger-datasets">Trigger datasets</a>
         <a href="/#trigger-lists">Weekly plans</a>
         <a href="/#commercial">Commercial add-ons</a>
         <a href="/#contact">County waitlist</a>

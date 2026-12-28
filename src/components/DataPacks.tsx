@@ -33,6 +33,10 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
       "333,598 unmasked commercial parcels across 3 states",
       "12,200+ Minneapolis & St. Paul commercial permits",
       "Weekly Iowa new LLC filings feed",
+      "New: Midwest Commercial New-Business & Occupancy Permits (7,603 rows)",
+      "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI & Cedar Rapids IA expansions",
+      "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
+      "Includes AI MCP Connector access",
     ],
   },
   "single-county": {
@@ -41,11 +45,19 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
       "Commercial parcels for your county",
       "Recorded property sales",
       "Eau Claire County WI building permits",
+      "New triggers for your county or metro, including Milwaukee WI",
+      "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI & Cedar Rapids IA expansions",
+      "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
+      "Includes AI MCP Connector access",
     ],
   },
   "statewide-monthly": {
     summary: "All 72 Wisconsin counties, refreshed monthly.",
-    bullets: ["175,865 commercial parcels", "Statewide property sales", "County summary rollup"],
+    bullets: ["175,865 commercial parcels", "Statewide property sales", "County summary rollup",
+      "New: Milwaukee WI Multi-Trigger Homeowner Dataset (134,591 rows) and WI tax-delinquent properties",
+      "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI & Cedar Rapids IA expansions",
+      "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
+      "Includes AI MCP Connector access"],
   },
   "commercial-snapshot": {
     summary: "Full Wisconsin commercial parcel file. One-time.",
@@ -53,7 +65,11 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
   },
   "minnesota-monthly": {
     summary: "Minnesota parcels plus Twin Cities permits, monthly.",
-    bullets: ["133,714 unmasked MN parcels", "12,200 Minneapolis & St. Paul permits", "CSV and Parquet"],
+    bullets: ["133,714 unmasked MN parcels", "12,200 Minneapolis & St. Paul permits",
+      "New: Minneapolis Aging-Roof, Aging HVAC & Water Heater, Code Violations, and Long-Tenure triggers",
+      "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI & Cedar Rapids IA expansions",
+      "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
+      "Includes AI MCP Connector access", "CSV and Parquet"],
   },
   "minnesota-snapshot": {
     summary: "Full Minnesota commercial parcel file. One-time.",
@@ -61,7 +77,11 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
   },
   "iowa-monthly": {
     summary: "Iowa parcels plus weekly new LLC filings, monthly.",
-    bullets: ["24,019 unmasked IA parcels", "Weekly new LLC filings", "CSV and Parquet"],
+    bullets: ["24,019 unmasked IA parcels", "Weekly new LLC filings",
+      "New: Cedar Rapids IA Residential Building Permits (10,377 rows) and IA tax-delinquent properties",
+      "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI & Cedar Rapids IA expansions",
+      "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
+      "Includes AI MCP Connector access", "CSV and Parquet"],
   },
   "iowa-snapshot": {
     summary: "Iowa parcels plus recent LLC formations. One-time.",
