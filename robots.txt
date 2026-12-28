@@ -1,8 +1,14 @@
 User-Agent: *
 Allow: /
-Allow: /terms/
-Allow: /privacy/
-Allow: /refunds/
+Disallow: /admin
+Disallow: /api/
+
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: DuckDuckBot
+User-Agent: Slurp
+User-Agent: Applebot
+Allow: /
 Disallow: /admin
 Disallow: /api/
 
