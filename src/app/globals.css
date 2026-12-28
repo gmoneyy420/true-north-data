@@ -4297,7 +4297,22 @@ body, html { background: #000000; }
   font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f59e0b;
 }
 .tn-mcp-status { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #f1f5f9; font-size: 0.98rem; }
-.tn-mcp-status i { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 10px #f59e0b; flex: none; }
+.tn-mcp-status i { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; flex: none; }
+.tn-mcp-endpoint[data-mcp-status="live"] { border-style: solid; border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.06); }
+.tn-mcp-endpoint[data-mcp-status="live"] .tn-mcp-endpoint-label { color: #4ade80; }
+.tn-mcp-url {
+  font-family: var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.95rem; color: #f8fafc; word-break: break-all; user-select: all; -webkit-user-select: all;
+  padding: 8px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.3);
+  flex: 1 1 260px; min-width: 0;
+}
+.tn-mcp-copy {
+  appearance: none; cursor: pointer; touch-action: manipulation;
+  min-height: 44px; padding: 10px 16px; border-radius: 10px;
+  border: 1px solid rgba(125, 211, 252, 0.6); background: rgba(14, 165, 233, 0.15);
+  color: #e0f2fe; font: inherit; font-size: 0.95rem; font-weight: 600;
+}
+.tn-mcp-copy:active { background: rgba(14, 165, 233, 0.3); }
 .tn-mcp-status a { color: #7dd3fc; }
 .tn-mcp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 

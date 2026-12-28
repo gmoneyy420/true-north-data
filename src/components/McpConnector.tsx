@@ -1,4 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import { CONTACT_EMAIL } from "@/lib/packs";
+import { copyText } from "@/lib/inquiryMailto";
+
+const MCP_ENDPOINT = "https://tnds-connector.apps.grok.bot/mcp";
+const MCP_PORTAL = "https://tnds-connector.apps.grok.bot";
 
 const STEPS = [
   {
@@ -24,6 +31,14 @@ const STEPS = [
 ] as const;
 
 export function McpConnector() {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  async function handleCopy() {
+    const ok = await copyText(MCP_ENDPOINT);
+    setCopyState(ok ? "copied" : "failed");
+    window.setTimeout(() => setCopyState("idle"), 2500);
+  }
+
   return (
     <section className="section tn-mcp" id="mcp-connector" aria-labelledby="tn-mcp-title">
       <div className="tn-mcp-panel">
@@ -53,18 +68,23 @@ export function McpConnector() {
           ))}
         </ol>
 
-        <div className="tn-mcp-endpoint" id="tnds-mcp-endpoint" data-mcp-status="publishing">
+        <div className="tn-mcp-endpoint" id="tnds-mcp-endpoint" data-mcp-status="live">
           <span className="tn-mcp-endpoint-label">MCP endpoint</span>
           <span className="tn-mcp-status">
-            <i aria-hidden="true" /> Publishing live now — email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}?subject=AI%20Connector%20API%20key`}>{CONTACT_EMAIL}</a> for
-            instant API key
+            <i aria-hidden="true" /> Live
           </span>
+          <code className="tn-mcp-url">{MCP_ENDPOINT}</code>
+          <button type="button" className="tn-mcp-copy" onClick={handleCopy} aria-live="polite">
+            {copyState === "copied" ? "Copied!" : copyState === "failed" ? "Press and hold the URL to copy" : "Copy endpoint"}
+          </button>
         </div>
 
         <div className="tn-mcp-actions">
+          <a className="mp-btn mp-btn-primary" href={MCP_PORTAL} target="_blank" rel="noopener noreferrer">
+            Open Connector Portal
+          </a>
           <a
-            className="mp-btn mp-btn-primary"
+            className="mp-btn mp-btn-ghost"
             href={`mailto:${CONTACT_EMAIL}?subject=AI%20Connector%20API%20key`}
           >
             Request an API key
