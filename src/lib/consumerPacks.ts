@@ -102,15 +102,15 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
   },
   {
     id: "nationwide-multi-region",
-    name: "Multi-Region Weekly",
+    name: "5 Regions Weekly",
     price: "$119.20",
     cadence: "/ mo",
-    badge: "Multi-region · monthly",
+    badge: "5 Regions · monthly",
     featured: true,
     summary:
-      "Monthly subscription to the weekly contractor trigger data across multiple regions, on sale at 20% off the regular $149/mo. Includes AI MCP Connector access.",
+      "Monthly subscription to the weekly contractor trigger data across 5 regions, on sale at 20% off the regular $149/mo. Includes AI MCP Connector access.",
     bullets: [
-      "Multiple regions, refreshed every Monday",
+      "5 regions, refreshed every Monday",
       "Stacked NOAA severe storms, winter weather, FEMA risk scores, and Census housing-age data",
       "Cancel anytime",
     ],

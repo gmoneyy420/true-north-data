@@ -367,7 +367,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     kind: "trigger",
   },
   "nationwide-multi-region": {
-    name: "Multi-Region Weekly",
+    name: "5 Regions Weekly",
     price: "$119.20/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",

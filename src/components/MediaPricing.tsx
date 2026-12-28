@@ -30,13 +30,13 @@ const FEEDS: MediaCard[] = [
     tone: "amber",
   },
   {
-    id: "trigger-multi-region",
-    name: "Multi-Region Weekly",
+    id: "trigger-5-regions",
+    name: "5 Regions Weekly",
     price: "$119.20",
     compareAt: "$149",
     unit: "/mo",
-    line: "Multiple Regions · Monthly subscription",
-    copy: "Weekly contractor triggers across multiple regions, refreshed every Monday. Billed monthly.",
+    line: "5 Regions · Monthly subscription",
+    copy: "Weekly contractor triggers across 5 regions, refreshed every Monday. Billed monthly.",
     triggers:
       "Includes every stacked trigger: Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
     cta: "Subscribe — $119.20/mo",

@@ -99,7 +99,7 @@ export default async function HomePage() {
             <p className="panel-kicker">01 · Choose your plan</p>
             <h3>Choose a monthly plan</h3>
             <p>
-              Pick Single Metro Weekly at $31.20/mo, Multi-Region Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
+              Pick Single Metro Weekly at $31.20/mo, 5 Regions Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
               Aging-Roof, GPS &amp; Aerial Roof Imaging for Bad, Damaged, Worn &amp; Aging Roofs, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
               New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.

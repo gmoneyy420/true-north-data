@@ -23,7 +23,7 @@ const ANSWERS = {
   exclusive:
     "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now, so contractors are not charged $199 or $349 before quote volume is live. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
   pricing:
-    "Three nationwide monthly subscriptions, all 20% off: Single Metro Weekly $31.20/mo (regular $39/mo) for 1 metro or county, Multi-Region Weekly $119.20/mo (regular $149/mo) for multiple regions, and National 50-State Weekly $239.20/mo (regular $299/mo) for all 50 states and DC. Each is refreshed every Monday. Commercial parcel and LLC data is a secondary add-on.",
+    "Three nationwide monthly subscriptions, all 20% off: Single Metro Weekly $31.20/mo (regular $39/mo) for 1 metro or county, 5 Regions Weekly $119.20/mo (regular $149/mo) for 5 regions, and National 50-State Weekly $239.20/mo (regular $299/mo) for all 50 states and DC. Each is refreshed every Monday. Commercial parcel and LLC data is a secondary add-on.",
   coverage:
     "We cover all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, alongside metro parcel datasets. At checkout you enter the exact county, metro, region, or state you want, and the file is filtered to that area. Current signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and Storm-Chaser tracking of 4,214 hail and wind events across 256 WI, MN & IA counties. Weekly feeds also carry stacked triggers including aging roofs, GPS & aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, aging HVAC and water heaters, code violations, and long-tenure owners.",
   delivery:
@@ -33,7 +33,7 @@ const ANSWERS = {
   storm:
     "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds and the 30-Day Snapshot, filtered to the area you choose at checkout.",
   cancel:
-    "Single Metro Weekly ($31.20/mo), Multi-Region Weekly ($119.20/mo), and National 50-State Weekly ($239.20/mo) are monthly subscriptions you can cancel anytime.",
+    "Single Metro Weekly ($31.20/mo), 5 Regions Weekly ($119.20/mo), and National 50-State Weekly ($239.20/mo) are monthly subscriptions you can cancel anytime.",
   homeowner:
     "Exclusive 1-to-1 homeowner quote requests are waitlist and early access. Contractors can join the county waitlist from the contact form on this page. Homeowners who want a free quote use the separate True North Local Quote Match page.",
   contact:
