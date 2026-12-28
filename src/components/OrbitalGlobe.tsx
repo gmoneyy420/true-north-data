@@ -542,7 +542,7 @@ export function OrbitalGlobe() {
       <span className="globe-corner bl" aria-hidden="true" />
       <span className="globe-corner br" aria-hidden="true" />
       <div className="globe-hud globe-hud-top" aria-hidden="true">
-        <span>ORBITAL COVERAGE // WI · MN · IA</span>
+        <span>ORBITAL COVERAGE // ALL 50 STATES + DC</span>
         <span className="globe-live"><i /> LIVE</span>
       </div>
       <canvas

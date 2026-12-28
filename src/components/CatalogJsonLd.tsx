@@ -49,16 +49,15 @@ export function CatalogJsonLd() {
       {
         "@type": "Dataset",
         "@id": `${SITE}/#dataset`,
-        name: "Upper Midwest Homeowner Intent and Storm-Chaser Data Feeds",
+        name: "Nationwide Contractor Trigger Data Feeds",
         description:
-          "Ready-to-deliver weekly homeowner intent and Storm-Chaser data feeds of residential permits, recent homebuyers, new movers, and NOAA-matched hail and wind-hit homeowners in Wisconsin, Minnesota, and Iowa. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Commercial parcel files are available as a secondary add-on. Delivered as CSV.",
+          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Commercial parcel files are available as a secondary add-on. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },
         spatialCoverage: [
-          { "@type": "AdministrativeArea", name: "Wisconsin" },
-          { "@type": "AdministrativeArea", name: "Minnesota" },
-          { "@type": "AdministrativeArea", name: "Iowa" },
+          { "@type": "AdministrativeArea", name: "United States" },
+          { "@type": "AdministrativeArea", name: "District of Columbia" },
         ],
         keywords: [
           "homeowner intent data",

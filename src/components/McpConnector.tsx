@@ -89,8 +89,8 @@ export function McpConnector() {
           >
             Request an API key
           </a>
-          <a className="mp-btn mp-btn-ghost" href="#trigger-upper-midwest">
-            Subscribe — $89/mo
+          <a className="mp-btn mp-btn-ghost" href="#trigger-multi-region">
+            Subscribe — $119.20/mo
           </a>
         </div>
       </div>

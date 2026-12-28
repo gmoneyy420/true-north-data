@@ -32,7 +32,7 @@ const mono = JetBrains_Mono({
 
 const title = "Contractor Trigger Lists, Stacked and Ready to Work";
 const description =
-  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $39/mo.";
+  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png?v=20261227e",
   width: 1200,

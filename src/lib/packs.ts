@@ -360,6 +360,24 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly homeowner intent feed (residential permits and recent homebuyers across the current coverage area) is emailed within 1 business day, then weekly.`,
     kind: "trigger",
   },
+  "nationwide-single-metro": {
+    name: "Single Metro Weekly",
+    price: "$31.20/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the metro or county you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "nationwide-multi-region": {
+    name: "Multi-Region Weekly",
+    price: "$119.20/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "nationwide-national-50-state": {
+    name: "National 50-State Weekly",
+    price: "$239.20/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
   "trigger-30day-snapshot": {
     name: "30-Day Residential Permits & New Movers Snapshot",
     price: "$49 one-time",

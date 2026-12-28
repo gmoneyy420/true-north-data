@@ -22,14 +22,14 @@ export default async function HomePage() {
             Contractor Trigger Lists, Stacked and Ready to Work
           </h1>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $39/mo.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.
           </p>
           <div className="mp-pills">
             <a className="mp-pill mp-pill-amber" href="#trigger-lists">
-              <i aria-hidden="true" /> Weekly feeds from <strong>$39/mo</strong>
+              <i aria-hidden="true" /> Monthly plans from <strong>$31.20/mo</strong>
             </a>
-            <a className="mp-pill mp-pill-cyan" href="#trigger-30day-snapshot">
-              <i aria-hidden="true" /> 30-Day Snapshot <strong>$49</strong>
+            <a className="mp-pill mp-pill-cyan" href="#trigger-national-50-state">
+              <i aria-hidden="true" /> National 50-State <strong>$239.20/mo</strong>
             </a>
           </div>
           <div className="mp-hero-actions">
@@ -44,7 +44,7 @@ export default async function HomePage() {
         <p className="mp-hero-foot">
           <span>TrueNorthData.pro</span>
           <span className="mp-sep" aria-hidden="true" />
-          <span>WI · MN · IA</span>
+          <span>All 50 States + DC</span>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       </section>
@@ -96,8 +96,8 @@ export default async function HomePage() {
             </article>
           </div>
           <p className="mp-footprint">
-            <span>Live Regional Footprint</span>
-            Wisconsin · Minnesota · Iowa
+            <span>Nationwide Coverage</span>
+            All 50 States + DC · 33,642 US ZIP codes · 3,125 counties
           </p>
         </div>
         <p className="mp-signals-foot">
@@ -124,8 +124,7 @@ export default async function HomePage() {
             <p className="panel-kicker">01 · Choose your plan</p>
             <h3>Weekly feed or 30-day snapshot</h3>
             <p>
-              Pick Single Metro Weekly at $39/mo, the Upper Midwest Weekly Feed at $89/mo, or the
-              30-Day Snapshot at $49 one-time. Every plan now carries the new Upper Midwest triggers —
+              Pick Single Metro Weekly at $31.20/mo, Multi-Region Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
               Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
               New-Business &amp; Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA

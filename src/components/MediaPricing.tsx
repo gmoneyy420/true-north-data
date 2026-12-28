@@ -18,44 +18,45 @@ const FEEDS: MediaCard[] = [
   {
     id: "trigger-single-metro",
     name: "Single Metro Weekly",
-    price: "$39",
-    compareAt: "$49",
+    price: "$31.20",
+    compareAt: "$39",
     unit: "/mo",
-    line: "1 Metro or County",
-    copy: "Permits, new movers & Storm-Chaser triggers for 1 metro or county, refreshed every Monday.",
+    line: "1 Metro or County · Monthly subscription",
+    copy: "Weekly contractor triggers for 1 metro or county anywhere in the US, refreshed every Monday. Billed monthly.",
     triggers:
-      "Now includes the new triggers for your metro or county: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits — including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
-    cta: "Subscribe — $39/mo",
-    checkout: "https://buy.stripe.com/3cI28s8JYaTh8Ic5OV0000y",
+      "Includes Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
+    cta: "Subscribe — $31.20/mo",
+    checkout: "https://buy.stripe.com/4gMcN64tI2mL6A44KR0000G",
     tone: "amber",
   },
   {
-    id: "trigger-upper-midwest",
-    name: "Upper Midwest Weekly Feed",
-    price: "$89",
-    compareAt: "$112",
+    id: "trigger-multi-region",
+    name: "Multi-Region Weekly",
+    price: "$119.20",
+    compareAt: "$149",
     unit: "/mo",
-    line: "Full WI + MN + IA Feed",
-    copy: "Full WI + MN + IA weekly homeowner permits, new movers & Storm-Chaser hail/wind feed.",
+    line: "Multiple Regions · Monthly subscription",
+    copy: "Weekly contractor triggers across multiple regions, refreshed every Monday. Billed monthly.",
     triggers:
-      "Now includes every new Upper Midwest trigger: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, plus the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
-    cta: "Subscribe — $89/mo",
-    checkout: "https://buy.stripe.com/dRmbJ27FU9Pd6A4a5b0000A",
+      "Includes every stacked trigger: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
+    cta: "Subscribe — $119.20/mo",
+    checkout: "https://buy.stripe.com/3cI6oI5xM7H5bUoelr0000H",
     tone: "amber",
     featured: true,
     badge: "Most Popular / Best Value",
   },
   {
-    id: "trigger-30day-snapshot",
-    name: "30-Day Snapshot",
-    price: "$49",
-    unit: "one-time",
-    line: "Filtered CSV, No Subscription",
-    copy: "Immediate filtered CSV snapshot for your target county, metro, or state — no recurring billing.",
+    id: "trigger-national-50-state",
+    name: "National 50-State Weekly",
+    price: "$239.20",
+    compareAt: "$299",
+    unit: "/mo",
+    line: "All 50 States + DC · Monthly subscription",
+    copy: "Weekly contractor triggers across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
     triggers:
-      "Snapshot now covers the new triggers too: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, and Commercial Lot Sizing. Includes AI MCP Connector access.",
-    cta: "Buy Snapshot — $49",
-    checkout: "https://buy.stripe.com/5kQbJ2gcqd1pcYs6SZ0000v",
+      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
+    cta: "Subscribe — $239.20/mo",
+    checkout: "https://buy.stripe.com/7sYcN65xMf9xe2w1yF0000I",
     tone: "amber",
   },
 ];
@@ -80,7 +81,7 @@ function Card({ card }: { card: MediaCard }) {
         <span>{card.price}</span>
         {card.unit ? <small className="mp-unit">{card.unit}</small> : null}
       </p>
-      {card.compareAt ? <p className="sale-pill">On Sale — 20% Off</p> : null}
+      {card.compareAt ? <p className="sale-pill">ON SALE — 20% OFF</p> : null}
       <p className="mp-line">{card.line}</p>
       <p className="mp-copy">{card.copy}</p>
       <p className="mp-triggers">{card.triggers}</p>
@@ -100,11 +101,11 @@ export function MediaPricing() {
           <img src="/images/true-north-logo-horizontal.png" alt="True North Data Services" width={849} height={216} />
         </a>
         <div className="mp-pricing-title">
-          <h2 id="mp-pricing-title">Weekly Data Feeds &amp; Snapshots</h2>
+          <h2 id="mp-pricing-title">Nationwide Weekly Data Subscriptions</h2>
           <p>
             <span>44.81° N, 91.50° W</span>
             <span aria-hidden="true">·</span>
-            <span>WI · MN · IA</span>
+            <span>All 50 States + DC</span>
             <span aria-hidden="true">·</span>
             <span>Monday Delivery</span>
           </p>
@@ -112,17 +113,15 @@ export function MediaPricing() {
       </header>
 
       <p className="mp-pricing-intro">
-        Ready-to-deliver Upper Midwest Homeowner Intent &amp; Storm-Chaser Data Feeds: residential permits,
-        recent homebuyers and new movers, and NOAA-matched hail and wind-hit homeowners, now stacked with
-        the new trigger datasets — Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp;
-        Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers,
-        and Commercial New-Business &amp; Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA
-        expansions. Delivered every Monday morning, filtered to the exact county, metro, or state you enter
-        at checkout. Every plan includes AI MCP Connector access.
+        Nationwide contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125
+        counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census
+        housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to
+        the exact county, metro, region, or state you enter at checkout. Every plan is a monthly
+        subscription and includes AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">
-        <i aria-hidden="true" /> Ready-to-Deliver Homeowner Data Plans
+        <i aria-hidden="true" /> Nationwide Monthly Data Plans
       </p>
       <div className="mp-grid">
         {FEEDS.map((card) => (
@@ -146,8 +145,8 @@ export function MediaPricing() {
 
       <a className="mp-commercial-bar" href="#commercial">
         <span>
-          <strong>Commercial Add-On:</strong> <b>333,598</b> Upper Midwest commercial parcels (WI, MN, IA)
-          available alongside the weekly homeowner data feeds.
+          <strong>Commercial Add-On:</strong> <b>333,598</b> metro commercial parcels (WI, MN, IA)
+          available alongside the nationwide weekly data feeds.
         </span>
         <span className="mp-commercial-link">TrueNorthData.pro</span>
       </a>
