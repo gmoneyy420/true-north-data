@@ -16,7 +16,7 @@ export default async function HomePage() {
             Contractor Trigger Lists, Stacked and Ready to Work
           </h1>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.
           </p>
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="#lead-packs">
@@ -44,7 +44,7 @@ export default async function HomePage() {
           </h2>
           <p className="mp-signals-sub">
             Storm-tracked hail &amp; wind corridors, verified residential permit activity, recent homebuyer
-            sales, and homeowner intelligence ready for outreach.
+            sales, GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs, and homeowner intelligence ready for outreach.
           </p>
           <div className="mp-signal-bars">
             <article className="mp-signal mp-signal-cyan">
@@ -100,7 +100,7 @@ export default async function HomePage() {
             <h3>Choose a monthly plan</h3>
             <p>
               Pick Single Metro Weekly at $31.20/mo, Multi-Region Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
-              Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
+              Aging-Roof, GPS &amp; Aerial Roof Imaging for Bad, Damaged, Worn &amp; Aging Roofs, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
               New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
             </p>
@@ -119,7 +119,8 @@ export default async function HomePage() {
             <p>
               Weekly feeds arrive every Monday morning with residential permits, recent homebuyers and
               new movers, NOAA-matched hail and wind-hit homeowners, and the new stacked triggers: aging
-              roofs, aging HVAC and water heaters, code violations, long-tenure owners, tax-delinquent
+              roofs, GPS &amp; aerial roof imaging for bad, damaged, worn, or aging roofs pinned to exact GPS
+              property coordinates, aging HVAC and water heaters, code violations, long-tenure owners, tax-delinquent
               properties, foreclosure and estate transfers, and commercial new-business and occupancy
               permits.
             </p>

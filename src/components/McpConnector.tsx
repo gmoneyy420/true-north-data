@@ -16,15 +16,10 @@ const STEPS = [
   {
     kicker: "02 · Ask",
     title: "Ask in plain English",
-    copy: "For example: “Give me 50 Minneapolis homes with aging roofs, hail hits, and open code violations.”",
+    copy: "For example: “Give me 50 Minneapolis homes with aging roofs, damaged roofs flagged by GPS aerial imaging, hail hits, and open code violations.”",
   },
   {
-    kicker: "03 · Preview",
-    title: "Free 5-row preview",
-    copy: "Every search returns a free 5-row preview right away, so you can check the fields before you buy.",
-  },
-  {
-    kicker: "04 · Unlock",
+    kicker: "03 · Unlock",
     title: "Full searches & CSV exports",
     copy: "A paid API key or Stripe subscription unlocks full searches and instant CSV exports.",
   },
@@ -47,7 +42,7 @@ export function McpConnector() {
           <h2 id="tn-mcp-title">Ask your AI assistant for nationwide contractor triggers.</h2>
           <p className="tn-lead">
             True North Data Services offers an AI Connector (MCP) for Grok Bot, Claude, Cursor, and ChatGPT.
-            Connect it once, then ask in plain English for aging roofs, aging HVAC, code violations,
+            Connect it once, then ask in plain English for aging roofs, GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs, aging HVAC, code violations,
             long-tenure owners, tax-delinquent properties, and the rest of the nationwide trigger catalog.
           </p>
           <ul className="tn-mcp-clients" aria-label="Supported AI assistants">

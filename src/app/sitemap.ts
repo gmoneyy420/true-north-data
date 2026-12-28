@@ -11,10 +11,6 @@ const PATHS = [
   "/terms/",
   "/privacy/",
   "/refunds/",
-  "/samples/homeowner_triggers_austin_dallas_tx_sample_5.csv",
-  "/samples/homeowner_triggers_chicago_cook_il_sample_5.csv",
-  "/samples/homeowner_triggers_columbus_cuyahoga_oh_sample_5.csv",
-  "/samples/homeowner_triggers_denver_co_sample_5.csv",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

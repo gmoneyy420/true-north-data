@@ -5,7 +5,6 @@ const TRIGGERS = [
     rows: "987,120",
     detail:
       "987,120 residential homeowner parcels across Travis and Dallas counties, stacked with aging-roof, aging HVAC, aging water heater, long-tenure, recent-buyer, code-violation, and storm and winter ZIP triggers.",
-    sample: "/samples/homeowner_triggers_austin_dallas_tx_sample_5.csv",
   },
   {
     name: "Columbus / Franklin & Cleveland / Cuyahoga, OH Homeowner Triggers",
@@ -13,7 +12,6 @@ const TRIGGERS = [
     rows: "783,380",
     detail:
       "783,380 residential homeowner parcels across Franklin and Cuyahoga counties, with 747,625 stacking 5 or more triggers.",
-    sample: "/samples/homeowner_triggers_columbus_cuyahoga_oh_sample_5.csv",
   },
   {
     name: "Chicago / Cook County, IL Homeowner Triggers",
@@ -21,7 +19,6 @@ const TRIGGERS = [
     rows: "432,809",
     detail:
       "432,809 City of Chicago residential parcels with owner and mailing address, stacked with aging-roof, aging HVAC, aging water heater, long-tenure, active code-violation, and storm ZIP triggers.",
-    sample: "/samples/homeowner_triggers_chicago_cook_il_sample_5.csv",
   },
   {
     name: "Denver, CO Homeowner Triggers",
@@ -29,7 +26,6 @@ const TRIGGERS = [
     rows: "210,708",
     detail:
       "210,708 Denver residential homeowner parcels stacked with aging-roof, aging HVAC, aging water heater, long-tenure, recent-buyer, code-violation, and storm and winter ZIP triggers.",
-    sample: "/samples/homeowner_triggers_denver_co_sample_5.csv",
   },
   {
     name: "Milwaukee WI Multi-Trigger Homeowner Dataset",
@@ -73,13 +69,6 @@ export function TriggerCatalog() {
               <strong>{item.rows}</strong> <span>rows</span>
             </p>
             <p className="tn-trigger-detail">{item.detail}</p>
-            {"sample" in item ? (
-              <p className="tn-trigger-detail">
-                <a href={item.sample} download>
-                  Download 5-row sample CSV
-                </a>
-              </p>
-            ) : null}
           </article>
         ))}
       </div>

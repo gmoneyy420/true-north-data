@@ -160,9 +160,6 @@ export function SamplePreview({ samples }: { samples: Record<SampleState, Sample
             </select>
           </label>
           <div className="preview-actions">
-            <a className="btn btn-glass" href={SAMPLE_DOWNLOADS[state]} download>
-              Download {active.label} sample CSV
-            </a>
             {unlockControl}
           </div>
         </div>

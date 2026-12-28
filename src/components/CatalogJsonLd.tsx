@@ -58,7 +58,7 @@ export function CatalogJsonLd() {
         "@id": `${SITE}/#dataset`,
         name: "Nationwide Contractor Trigger Data Feeds",
         description:
-          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Delivered as CSV.",
+          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus GPS and aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, alongside metro parcel datasets. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },
@@ -71,32 +71,8 @@ export function CatalogJsonLd() {
           "residential permits",
           "new movers",
           "building permits",
-        ],
-        distribution: [
-          {
-            "@type": "DataDownload",
-            encodingFormat: "text/csv",
-            contentUrl: `\${SITE}/samples/homeowner_triggers_austin_dallas_tx_sample_5.csv`,
-            name: "Austin and Dallas homeowner trigger sample",
-          },
-          {
-            "@type": "DataDownload",
-            encodingFormat: "text/csv",
-            contentUrl: `\${SITE}/samples/homeowner_triggers_chicago_cook_il_sample_5.csv`,
-            name: "Chicago / Cook County homeowner trigger sample",
-          },
-          {
-            "@type": "DataDownload",
-            encodingFormat: "text/csv",
-            contentUrl: `\${SITE}/samples/homeowner_triggers_columbus_cuyahoga_oh_sample_5.csv`,
-            name: "Columbus and Cleveland homeowner trigger sample",
-          },
-          {
-            "@type": "DataDownload",
-            encodingFormat: "text/csv",
-            contentUrl: `\${SITE}/samples/homeowner_triggers_denver_co_sample_5.csv`,
-            name: "Denver homeowner trigger sample",
-          },
+          "GPS aerial roof imaging",
+          "damaged roof detection",
         ],
       },
       ...products,

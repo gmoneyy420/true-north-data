@@ -32,7 +32,7 @@ const mono = JetBrains_Mono({
 
 const title = "Nationwide Contractor Trigger Lists | True North Data Services";
 const description =
-  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.";
+  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS & aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png?v=20261227g",
   width: 1200,

@@ -24,7 +24,7 @@ const FEEDS: MediaCard[] = [
     line: "1 Metro or County · Monthly subscription",
     copy: "Weekly contractor triggers for 1 metro or county anywhere in the US, refreshed every Monday. Billed monthly.",
     triggers:
-      "Includes Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
+      "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
     cta: "Subscribe — $31.20/mo",
     checkout: "https://buy.stripe.com/4gMcN64tI2mL6A44KR0000G",
     tone: "amber",
@@ -38,7 +38,7 @@ const FEEDS: MediaCard[] = [
     line: "Multiple Regions · Monthly subscription",
     copy: "Weekly contractor triggers across multiple regions, refreshed every Monday. Billed monthly.",
     triggers:
-      "Includes every stacked trigger: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
+      "Includes every stacked trigger: Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
     cta: "Subscribe — $119.20/mo",
     checkout: "https://buy.stripe.com/3cI6oI5xM7H5bUoelr0000H",
     tone: "amber",
@@ -54,7 +54,7 @@ const FEEDS: MediaCard[] = [
     line: "All 50 States + DC · Monthly subscription",
     copy: "Weekly contractor triggers across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
     triggers:
-      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
+      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
     cta: "Subscribe — $239.20/mo",
     checkout: "https://buy.stripe.com/7sYcN65xMf9xe2w1yF0000I",
     tone: "amber",
@@ -115,7 +115,8 @@ export function MediaPricing() {
       <p className="mp-pricing-intro">
         Nationwide contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125
         counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census
-        housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to
+        housing-age data, plus GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to
+        exact GPS property coordinates, alongside metro parcel datasets. Delivered every Monday morning and filtered to
         the exact county, metro, region, or state you enter at checkout. Every plan is a monthly
         subscription and includes AI MCP Connector access.
       </p>
