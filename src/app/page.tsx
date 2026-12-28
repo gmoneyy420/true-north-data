@@ -19,7 +19,7 @@ export default async function HomePage() {
         <div className="mp-hero-map" aria-hidden="true" />
         <div className="mp-hero-inner">
           <h1>
-            Upper Midwest Homeowner Trigger Data for Contractors
+            Contractor Trigger Lists, Stacked and Ready to Work
           </h1>
           <p className="mp-hero-sub">
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $29/mo.
@@ -128,7 +128,7 @@ export default async function HomePage() {
               30-Day Snapshot at $49 one-time. Every plan now carries the new Upper Midwest triggers —
               Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
-              New-Business &amp; Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA
+              New-Business &amp; Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA
               expansions — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
             </p>
           </article>

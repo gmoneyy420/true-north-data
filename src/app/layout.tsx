@@ -30,7 +30,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Upper Midwest Homeowner Trigger Data for Contractors";
+const title = "Contractor Trigger Lists, Stacked and Ready to Work";
 const description =
   "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across Wisconsin, Minnesota, and Iowa — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Weekly feeds from $29/mo.";
 const previewImage = {
@@ -38,7 +38,7 @@ const previewImage = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "True North Data Services — Upper Midwest Homeowner Trigger Data for Contractors",
+  alt: "True North Data Services — Contractor Trigger Lists, Stacked and Ready to Work",
 };
 
 export const metadata: Metadata = {

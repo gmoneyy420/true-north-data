@@ -91,7 +91,7 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
     badge: "Single metro · weekly",
     featured: false,
     summary:
-      "A weekly CSV of verified residential permit and property signals for one metro in the current coverage area, now including the new Upper Midwest triggers for that metro: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA expansions. Includes AI MCP Connector access.",
+      "A weekly CSV of verified residential permit and property signals for one metro in the current coverage area, now including the new Upper Midwest triggers for that metro: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Includes AI MCP Connector access.",
     bullets: [
       "Choose one: Eau Claire County WI permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits",
       "Trade category, site address, dates, and owner/applicant fields where the source provides them",
@@ -108,7 +108,7 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
     badge: "Full feed · weekly",
     featured: true,
     summary:
-      "The full weekly homeowner intent feed across every covered area, combining residential permits and recent homebuyer signals with the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, plus the Milwaukee WI and Cedar Rapids IA expansions. Includes AI MCP Connector access.",
+      "The full weekly homeowner intent feed across every covered area, combining residential permits and recent homebuyer signals with the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, plus the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions. Includes AI MCP Connector access.",
     bullets: [
       "43,126 residential permits: 42,196 Minneapolis MN + 930 Eau Claire County WI",
       "529 recent homebuyer (new mover) sales in Eau Claire and Chippewa Counties WI",
@@ -126,7 +126,7 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
     badge: "One-time snapshot",
     featured: false,
     summary:
-      "A one-time CSV of the latest residential permits and recent homebuyers in the current coverage area, now covering the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI and Cedar Rapids IA expansions.",
+      "A one-time CSV of the latest residential permits and recent homebuyers in the current coverage area, now covering the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA expansions.",
     bullets: [
       "Latest residential permits for Minneapolis MN and Eau Claire County WI",
       "Recent homebuyer (new mover) sales for Eau Claire and Chippewa Counties WI",

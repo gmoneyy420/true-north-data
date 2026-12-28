@@ -30,6 +30,13 @@ const TRIGGERS = [
     detail: "Aging roof, aging HVAC and water heater, long-tenure ownership, tax delinquency, and storm-zone ZIP triggers in one file.",
   },
   {
+    name: "Madison / Dane County, WI Homeowner Triggers",
+    region: "Madison / Dane County, WI",
+    rows: "70,574",
+    detail:
+      "70,574 residential parcels, with 60,630 stacking 4+ triggers: Aging-Roof, Aging HVAC, Aging Water Heater, Storm-Zone ZIP, and Foreclosure/Estate.",
+  },
+  {
     name: "Cedar Rapids IA Residential Building Permits",
     region: "Cedar Rapids, IA",
     rows: "10,377",
@@ -62,7 +69,7 @@ export function TriggerCatalog() {
         <p className="eyebrow">New Upper Midwest trigger datasets</p>
         <h2 id="tn-triggers-title">Contractor trigger lists, stacked and ready to work.</h2>
         <p className="tn-lead">
-          Nine newly built trigger datasets across Minneapolis, Milwaukee, Cedar Rapids, and the wider
+          Ten newly built trigger datasets across Minneapolis, Milwaukee, Madison / Dane County, Cedar Rapids, and the wider
           Upper Midwest. Each row carries the owner and property fields your crew needs for direct mail,
           door-knocking, and ad audiences.
         </p>
