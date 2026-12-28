@@ -8,7 +8,6 @@ const links = [
   { href: "/#mcp-connector", label: "AI Connector" },
   { href: "/#trigger-datasets", label: "Triggers" },
   { href: "/#trigger-lists", label: "Weekly Plans" },
-  { href: "/#commercial", label: "Commercial" },
 ];
 
 export function SiteHeader() {

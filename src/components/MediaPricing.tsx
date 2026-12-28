@@ -143,13 +143,6 @@ export function MediaPricing() {
         </a>
       </aside>
 
-      <a className="mp-commercial-bar" href="#commercial">
-        <span>
-          <strong>Commercial Add-On:</strong> <b>333,598</b> metro commercial parcels (WI, MN, IA)
-          available alongside the nationwide weekly data feeds.
-        </span>
-        <span className="mp-commercial-link">TrueNorthData.pro</span>
-      </a>
     </section>
   );
 }

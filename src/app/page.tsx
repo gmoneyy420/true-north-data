@@ -1,17 +1,12 @@
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
-import { DataPacks } from "@/components/DataPacks";
 import { McpConnector } from "@/components/McpConnector";
 import { MediaPricing } from "@/components/MediaPricing";
-import { SamplePreview } from "@/components/SamplePreview";
 import { SiteShell } from "@/components/SiteShell";
 import { TriggerCatalog } from "@/components/TriggerCatalog";
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { loadParcelSamples } from "@/lib/loadData";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
 export default async function HomePage() {
-  const samples = await loadParcelSamples();
-
   return (
     <SiteShell>
       <CatalogJsonLd />
@@ -36,9 +31,6 @@ export default async function HomePage() {
             <a className="mp-btn mp-btn-primary" href="#lead-packs">
               View Data Plans
             </a>
-            <a className="mp-btn mp-btn-ghost" href="#commercial">
-              Commercial Add-Ons
-            </a>
           </div>
         </div>
         <p className="mp-hero-foot">
@@ -49,11 +41,11 @@ export default async function HomePage() {
         </p>
       </section>
 
-      <section className="mp-signals" id="signals" aria-label="Upper Midwest storm-chaser and homeowner signals">
+      <section className="mp-signals" id="signals" aria-label="Nationwide storm-chaser and homeowner signals">
         <div className="mp-signals-map" aria-hidden="true" />
         <div className="mp-signals-inner">
           <h2>
-            Upper Midwest
+            Nationwide
             <br />
             Storm-Chaser &amp;
             <br />
@@ -100,12 +92,6 @@ export default async function HomePage() {
             All 50 States + DC · 33,642 US ZIP codes · 3,125 counties
           </p>
         </div>
-        <p className="mp-signals-foot">
-          <span>
-            Secondary add-on: <strong>333,598</strong> WI/MN/IA commercial parcels
-          </span>
-          <a href="#commercial">TrueNorthData.pro</a>
-        </p>
       </section>
 
       <McpConnector />
@@ -122,13 +108,12 @@ export default async function HomePage() {
         <div className="card-grid three">
           <article className="glass info-card">
             <p className="panel-kicker">01 · Choose your plan</p>
-            <h3>Weekly feed or 30-day snapshot</h3>
+            <h3>Choose a monthly plan</h3>
             <p>
               Pick Single Metro Weekly at $31.20/mo, Multi-Region Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
               Aging-Roof, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
-              New-Business &amp; Occupancy Permits, including the Milwaukee WI, Madison / Dane County WI, and Cedar Rapids IA
-              expansions — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
+              New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
             </p>
           </article>
           <article className="glass info-card">
@@ -147,30 +132,10 @@ export default async function HomePage() {
               new movers, NOAA-matched hail and wind-hit homeowners, and the new stacked triggers: aging
               roofs, aging HVAC and water heaters, code violations, long-tenure owners, tax-delinquent
               properties, foreclosure and estate transfers, and commercial new-business and occupancy
-              permits. The snapshot is a one-time CSV.
+              permits.
             </p>
           </article>
         </div>
-      </section>
-
-      <section className="section" id="commercial">
-        <details className="glass commercial-addon">
-          <summary>
-            <span className="eyebrow">Secondary add-on</span>
-            <span className="commercial-title">Commercial Parcel &amp; LLC Data</span>
-            <span className="commercial-sub">
-              333,598 Upper Midwest commercial parcels across WI, MN, and IA, plus commercial permits and
-              weekly Iowa LLC filings. Tap to view the 8 commercial packs.
-            </span>
-          </summary>
-          <div className="commercial-body" id="datasets">
-            <DataPacks />
-            <div className="commercial-samples" id="commercial-preview">
-              <h3>Commercial parcel samples by state</h3>
-              <SamplePreview samples={samples} />
-            </div>
-          </div>
-        </details>
       </section>
 
       <section className="section contact-strip waitlist-contact" id="contact">

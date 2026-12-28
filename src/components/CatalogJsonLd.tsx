@@ -1,12 +1,5 @@
 import { TRIGGER_PACKS } from "@/lib/consumerPacks";
-import {
-  CONTACT_EMAIL,
-  IOWA_PACKS,
-  MINNESOTA_PACKS,
-  PACKS,
-  UPPER_MIDWEST_BUNDLE,
-  stripeCheckoutUrl,
-} from "@/lib/packs";
+import { CONTACT_EMAIL, stripeCheckoutUrl } from "@/lib/packs";
 
 const SITE = "https://truenorthdata.pro";
 
@@ -35,7 +28,7 @@ function offerFor(pack: { id: string; name: string; price: string; cadence: stri
 }
 
 export function CatalogJsonLd() {
-  const products = [...TRIGGER_PACKS, UPPER_MIDWEST_BUNDLE, ...PACKS, ...MINNESOTA_PACKS, ...IOWA_PACKS].map(offerFor);
+  const products = TRIGGER_PACKS.map(offerFor);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -51,7 +44,7 @@ export function CatalogJsonLd() {
         "@id": `${SITE}/#dataset`,
         name: "Nationwide Contractor Trigger Data Feeds",
         description:
-          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Commercial parcel files are available as a secondary add-on. Delivered as CSV.",
+          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, alongside metro parcel datasets. Delivered every Monday morning and filtered to the county, metro, or state entered at checkout. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },

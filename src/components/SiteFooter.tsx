@@ -15,7 +15,6 @@ export function SiteFooter() {
         <a href="/#mcp-connector">AI Connector (MCP)</a>
         <a href="/#trigger-datasets">Trigger datasets</a>
         <a href="/#trigger-lists">Weekly plans</a>
-        <a href="/#commercial">Commercial add-ons</a>
         <a href="/#contact">County waitlist</a>
         <a className="footer-quiet" href="/get-quotes/">Homeowner quotes</a>
         <a href="/terms">Terms</a>

@@ -44,11 +44,11 @@ export function McpConnector() {
       <div className="tn-mcp-panel">
         <div className="tn-mcp-head">
           <p className="eyebrow">Live AI Connector (MCP)</p>
-          <h2 id="tn-mcp-title">Ask your AI assistant for Upper Midwest contractor triggers.</h2>
+          <h2 id="tn-mcp-title">Ask your AI assistant for nationwide contractor triggers.</h2>
           <p className="tn-lead">
             True North Data Services offers an AI Connector (MCP) for Grok Bot, Claude, Cursor, and ChatGPT.
             Connect it once, then ask in plain English for aging roofs, aging HVAC, code violations,
-            long-tenure owners, tax-delinquent properties, and the rest of the Upper Midwest trigger catalog.
+            long-tenure owners, tax-delinquent properties, and the rest of the nationwide trigger catalog.
           </p>
           <ul className="tn-mcp-clients" aria-label="Supported AI assistants">
             <li>Grok Bot</li>
