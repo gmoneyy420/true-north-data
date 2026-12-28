@@ -2,7 +2,6 @@ import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { McpConnector } from "@/components/McpConnector";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SiteShell } from "@/components/SiteShell";
-import { TriggerCatalog } from "@/components/TriggerCatalog";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
@@ -95,8 +94,6 @@ export default async function HomePage() {
       </section>
 
       <McpConnector />
-
-      <TriggerCatalog />
 
       <MediaPricing />
 
