@@ -60,17 +60,50 @@ const TRIGGERS = [
     rows: "7,603",
     detail: "New business licenses, occupancy and change-of-use permits, tenant build-outs, and commercial remodels.",
   },
+  {
+    name: "Denver, CO Homeowner Triggers",
+    region: "Denver, CO",
+    rows: "210,708",
+    detail:
+      "210,708 Denver residential homeowner parcels stacked with aging-roof, aging HVAC, aging water heater, long-tenure, recent-buyer, code-violation, and storm and winter ZIP triggers.",
+    sample: "/samples/homeowner_triggers_denver_co_sample_5.csv",
+  },
+  {
+    name: "Chicago / Cook County, IL Homeowner Triggers",
+    region: "Chicago / Cook County, IL",
+    rows: "432,809",
+    detail:
+      "432,809 City of Chicago residential parcels with owner and mailing address, stacked with aging-roof, aging HVAC, aging water heater, long-tenure, active code-violation, and storm ZIP triggers.",
+    sample: "/samples/homeowner_triggers_chicago_cook_il_sample_5.csv",
+  },
+  {
+    name: "Columbus / Franklin & Cleveland / Cuyahoga, OH Homeowner Triggers",
+    region: "Columbus & Cleveland, OH",
+    rows: "783,380",
+    detail:
+      "783,380 residential homeowner parcels across Franklin and Cuyahoga counties, with 747,625 stacking 5 or more triggers.",
+    sample: "/samples/homeowner_triggers_columbus_cuyahoga_oh_sample_5.csv",
+  },
+  {
+    name: "Austin / Travis & Dallas / Dallas County, TX Homeowner Triggers",
+    region: "Austin & Dallas, TX",
+    rows: "987,120",
+    detail:
+      "987,120 residential homeowner parcels across Travis and Dallas counties, stacked with aging-roof, aging HVAC, aging water heater, long-tenure, recent-buyer, code-violation, and storm and winter ZIP triggers.",
+    sample: "/samples/homeowner_triggers_austin_dallas_tx_sample_5.csv",
+  },
 ] as const;
 
 export function TriggerCatalog() {
   return (
     <section className="section tn-triggers" id="trigger-datasets" aria-labelledby="tn-triggers-title">
       <div className="section-heading">
-        <p className="eyebrow">New Upper Midwest trigger datasets</p>
+        <p className="eyebrow">New nationwide metro trigger datasets</p>
         <h2 id="tn-triggers-title">Contractor trigger lists, stacked and ready to work.</h2>
         <p className="tn-lead">
-          Ten newly built trigger datasets across Minneapolis, Milwaukee, Madison / Dane County, Cedar Rapids, and the wider
-          Upper Midwest. Each row carries the owner and property fields your crew needs for direct mail,
+          Fourteen trigger datasets across Minneapolis, Milwaukee, Madison / Dane County, Cedar Rapids, and the wider
+          Upper Midwest, plus new national metros: Denver, Chicago / Cook County, Columbus &amp; Cleveland, and Austin
+          &amp; Dallas. Each row carries the owner and property fields your crew needs for direct mail,
           door-knocking, and ad audiences.
         </p>
       </div>
@@ -83,6 +116,13 @@ export function TriggerCatalog() {
               <strong>{item.rows}</strong> <span>rows</span>
             </p>
             <p className="tn-trigger-detail">{item.detail}</p>
+            {"sample" in item ? (
+              <p className="tn-trigger-detail">
+                <a href={item.sample} download>
+                  Download 5-row sample CSV
+                </a>
+              </p>
+            ) : null}
           </article>
         ))}
       </div>
