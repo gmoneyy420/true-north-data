@@ -18,14 +18,6 @@ export default async function HomePage() {
           <p className="mp-hero-sub">
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, and residential building permits across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.
           </p>
-          <div className="mp-pills">
-            <a className="mp-pill mp-pill-amber" href="#trigger-lists">
-              <i aria-hidden="true" /> Monthly plans from <strong>$31.20/mo</strong>
-            </a>
-            <a className="mp-pill mp-pill-cyan" href="#trigger-national-50-state">
-              <i aria-hidden="true" /> National 50-State <strong>$239.20/mo</strong>
-            </a>
-          </div>
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="#lead-packs">
               View Data Plans
