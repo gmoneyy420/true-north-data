@@ -4,11 +4,18 @@ export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: ["/", "/terms/", "/privacy/", "/refunds/"],
-      disallow: ["/admin", "/api/"],
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin", "/api/"],
+      },
+      {
+        userAgent: ["Googlebot", "Bingbot", "DuckDuckBot", "Slurp", "Applebot"],
+        allow: "/",
+        disallow: ["/admin", "/api/"],
+      },
+    ],
     sitemap: "https://truenorthdata.pro/sitemap.xml",
   };
 }
