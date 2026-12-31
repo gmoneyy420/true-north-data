@@ -1,12 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | True North Data Services",
-  description: "Terms of Service and Commercial Data License for True North Data Services.",
-};
+export const metadata: Metadata = pageMetadata("/terms/", "Read the Terms of Service and commercial data license for Contractor Intelligence roofing storm leads, aerial roof measurement, and construction estimating.");
 
 export default function TermsPage() {
   return (

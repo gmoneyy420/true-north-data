@@ -1,12 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
-export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | True North Data Services",
-  description: "Cancellation and refund terms for True North Data Services packs.",
-};
+export const metadata: Metadata = pageMetadata("/refunds/", "Learn about cancellation and refunds for Contractor Intelligence monthly subscriptions for contractor storm leads and roofing and construction tools.");
 
 export default function RefundsPage() {
   return (

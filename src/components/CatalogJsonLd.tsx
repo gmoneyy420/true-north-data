@@ -1,89 +1,121 @@
 import { TRIGGER_PACKS } from "@/lib/consumerPacks";
-import { CONTACT_EMAIL, stripeCheckoutUrl } from "@/lib/packs";
+import { CONTACT_EMAIL } from "@/lib/packs";
+import { HOME_FAQ } from "@/lib/faq";
+import { SITE_URL as SITE, SEO_IMAGE } from "@/lib/seo";
 
-const SITE = "https://truenorthdata.pro";
+const description =
+  "Find roofing storm leads, measure roofs with aerial imagery, and build 12-trade construction estimates across All 50 US States with Contractor Intelligence.";
 
-function offerFor(pack: { id: string; name: string; price: string; cadence: string; summary: string; checkout?: string }) {
-  const checkout = pack.checkout ?? stripeCheckoutUrl(pack.id);
-  const price = pack.price.replace(/[^0-9.]/g, "");
-  return {
-    "@type": "Product",
-    name: pack.name,
-    description: pack.summary,
-    brand: { "@type": "Brand", name: "True North Data Services" },
-    offers: {
+export function CatalogJsonLd() {
+  const offers = TRIGGER_PACKS.map((pack) => {
+    const price = pack.price.replace(/[^0-9.]/g, "");
+    return {
       "@type": "Offer",
-      url: checkout ?? `${SITE}/#datasets`,
-      priceCurrency: "USD",
+      "@id": SITE + "/#offer-" + pack.id,
+      name: pack.name,
+      description: pack.summary,
+      url: pack.checkout,
       price,
+      priceCurrency: "USD",
       availability: "https://schema.org/InStock",
+      areaServed: "US",
+      seller: { "@id": SITE + "/#organization" },
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price,
         priceCurrency: "USD",
-        unitText: pack.cadence.includes("mo") ? "MONTH" : "ONE_TIME",
+        billingDuration: "P1M",
+        unitCode: "MON",
+        unitText: "MONTH",
       },
-    },
-  };
-}
+    };
+  });
 
-export function CatalogJsonLd() {
-  const products = TRIGGER_PACKS.map(offerFor);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": `${SITE}/#organization`,
+        "@id": SITE + "/#organization",
         name: "True North Data Services",
-        url: SITE,
+        url: SITE + "/",
+        logo: SITE + "/images/true-north-icon.png",
         email: CONTACT_EMAIL,
+        areaServed: "US",
       },
       {
         "@type": "WebSite",
-        "@id": `\${SITE}/#website`,
-        name: "True North Data Services",
-        url: `\${SITE}/`,
-        publisher: { "@id": `\${SITE}/#organization` },
+        "@id": SITE + "/#website",
+        name: "Contractor Intelligence",
+        alternateName: "True North Data Services",
+        url: SITE + "/",
+        inLanguage: "en-US",
+        publisher: { "@id": SITE + "/#organization" },
+        areaServed: "US",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": SITE + "/#software",
+        name: "Contractor Intelligence",
+        description,
+        url: SITE + "/",
+        image: SEO_IMAGE,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        areaServed: "US",
+        provider: { "@id": SITE + "/#organization" },
+        publisher: { "@id": SITE + "/#organization" },
+        featureList: [
+          "Roofing storm leads and weekly contractor data feeds",
+          "Aerial Roof Imaging & Overhead Satellite Measurement",
+          "12-trade construction Estimate Calculator",
+          "AI Connector (MCP)",
+        ],
+        offers,
       },
       {
         "@type": "DataCatalog",
-        "@id": `\${SITE}/#catalog`,
+        "@id": SITE + "/#catalog",
         name: "Nationwide Contractor Trigger Data Plans",
-        url: `\${SITE}/`,
-        publisher: { "@id": `\${SITE}/#organization` },
+        url: SITE + "/",
+        publisher: { "@id": SITE + "/#organization" },
       },
       {
         "@type": "Dataset",
-        "@id": `${SITE}/#dataset`,
+        "@id": SITE + "/#dataset",
         name: "Nationwide Contractor Trigger Data Feeds",
         description:
-          "Ready-to-deliver weekly contractor trigger data covering all 50 US states: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus GPS and aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, alongside city parcel datasets. Delivered every Monday morning and filtered to the county, city, or state entered at checkout. Delivered as CSV.",
-        url: `${SITE}/`,
-        creator: { "@id": `${SITE}/#organization` },
-        publisher: { "@id": `${SITE}/#organization` },
-        spatialCoverage: [
-          { "@type": "AdministrativeArea", name: "United States" },
-          { "@type": "AdministrativeArea", name: "District of Columbia" },
-        ],
+          "Weekly contractor trigger data covering All 50 US States: 33,642 US ZIP codes and 3,125 counties, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus GPS and aerial roof imaging signals. Delivered every Monday morning as CSV, filtered to the county, city, or state entered at checkout.",
+        url: SITE + "/",
+        creator: { "@id": SITE + "/#organization" },
+        publisher: { "@id": SITE + "/#organization" },
+        spatialCoverage: { "@type": "Place", name: "All 50 US States" },
         keywords: [
-          "homeowner intent data",
+          "roofing storm leads",
           "residential permits",
           "new movers",
-          "building permits",
-          "GPS aerial roof imaging",
-          "Aerial Roof Imaging & Overhead Satellite Measurement with address and GPS lookup",
-          "damaged roof detection",
+          "aerial roof measurement",
+          "construction estimator",
         ],
       },
-      ...products,
+      {
+        "@type": "FAQPage",
+        "@id": SITE + "/#faq",
+        url: SITE + "/#faq",
+        inLanguage: "en-US",
+        mainEntity: HOME_FAQ.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
     ],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).split('<').join(String.fromCharCode(92) + 'u003c') }}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { HomeFaq } from "@/components/HomeFaq";
 import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
 import { MultiTradeEstimator } from "@/components/MultiTradeEstimator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
@@ -193,6 +194,8 @@ export default async function HomePage() {
         </div>
         <WaitlistForm />
       </section>
+      <HomeFaq />
+
       <SponsoredBanner id="tnds-ad-slot-footer" />
     </SiteShell>
   );

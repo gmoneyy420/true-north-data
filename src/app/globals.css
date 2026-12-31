@@ -5758,3 +5758,22 @@ main > .mp-hero > .mp-hero-inner {
 @media print {
   .tnds-ad-banner { display: none !important; }
 }
+
+/* Homepage FAQ */
+.tnds-faq-list { display: grid; gap: 10px; }
+.tnds-faq-item {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  background: rgba(7, 19, 38, 0.78);
+  padding: 0 18px;
+}
+.tnds-faq-item summary {
+  cursor: pointer;
+  padding: 16px 0;
+  color: #f8fafc;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tnds-faq-item p { margin: 0 0 16px; color: #cbd5e1; line-height: 1.6; }
+.tnds-faq-item summary:focus-visible { outline: 2px solid #f0c76e; outline-offset: 3px; }
+@media print { .tnds-faq { display: none !important; } }

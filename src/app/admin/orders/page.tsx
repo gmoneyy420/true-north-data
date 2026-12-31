@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { AdminOrders } from "@/components/AdminOrders";
 import { SiteShell } from "@/components/SiteShell";
 
-export const metadata: Metadata = {
-  title: "Orders | True North Data Services",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata("/admin/orders/", "Private order administration for Contractor Intelligence.", false);
 
 export default function AdminOrdersPage() {
   return (

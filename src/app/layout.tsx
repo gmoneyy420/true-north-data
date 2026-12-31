@@ -39,8 +39,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = "Contractor Intelligence";
-const description =
-  "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS & aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.";
+const description = "Find roofing storm leads, measure roofs with aerial imagery, and create 12-trade construction estimates across All 50 US States. Monthly plans from $9.99.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png?v=20261231-ci",
   width: 1200,

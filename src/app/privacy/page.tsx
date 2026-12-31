@@ -1,12 +1,10 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | True North Data Services",
-  description: "How True North Data Services handles order and contact form details.",
-};
+export const metadata: Metadata = pageMetadata("/privacy/", "Read how True North Data Services collects, uses, and protects order and contact information for Contractor Intelligence across All 50 US States.");
 
 export default function PrivacyPage() {
   return (
