@@ -8,7 +8,7 @@ type Msg = { from: "bot" | "user"; text: string };
 type Status = "idle" | "sending" | "sent" | "error";
 
 const GREETING =
-  "Hi! I'm the True North AI Assistant. Ask me about the ready-to-deliver weekly data feeds, the 30-Day Snapshot, Storm-Chaser hail & wind tracking, Monday delivery, area filtering at checkout, coverage across WI, MN & IA, or the early-access quote-request waitlist.";
+  "Hi! I'm the True North AI Assistant. Ask me about the ready-to-deliver weekly data feeds, Storm-Chaser hail & wind tracking, Monday delivery, area filtering at checkout, coverage across WI, MN & IA, or the early-access quote-request waitlist.";
 
 const CHIPS = [
   "What's included in pricing?",
@@ -21,17 +21,17 @@ const CHIPS = [
 
 const ANSWERS = {
   exclusive:
-    "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now, so contractors are not charged $199 or $349 before quote volume is live. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
+    "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
   pricing:
-    "Three nationwide monthly subscriptions: 5-Region Weekly $9.99/mo for 5 regions, All 50 States Weekly $19.99/mo for all 50 states and DC with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Each is refreshed every Monday. Commercial parcel and LLC data is a secondary add-on.",
+    "Three nationwide monthly subscriptions: 5-Region Weekly $9.99/mo for 5 regions, All 50 States Weekly $19.99/mo for all 50 states and DC with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Each is refreshed every Monday.",
   coverage:
     "We cover all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, alongside city parcel datasets. At checkout you enter the exact county, city, region, or state you want, and the file is filtered to that area. Current signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and Storm-Chaser tracking of 4,214 hail and wind events across 256 WI, MN & IA counties. Weekly feeds also carry stacked triggers including aging roofs, GPS & aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, aging HVAC and water heaters, code violations, and long-tenure owners.",
   delivery:
-    "Weekly feeds are delivered automatically every Monday morning. The 30-Day Snapshot is a one-time filtered CSV, not a subscription. Checkout is through Stripe, and the target county, city, or state entered at checkout is the area the CSV is filtered to.",
+    "Weekly feeds are delivered automatically every Monday morning. Checkout is through Stripe, and the target county, city, or state entered at checkout is the area the CSV is filtered to.",
   formats:
-    "Weekly feeds and the 30-Day Snapshot are delivered as clean, ready-to-import CSV files, with Parquet available for the data exports. Each file is filtered to the county, city, or state entered at checkout.",
+    "Weekly feeds are delivered as clean, ready-to-import CSV files, with Parquet available for the data exports. Each file is filtered to the county, city, or state entered at checkout.",
   storm:
-    "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds and the 30-Day Snapshot, filtered to the area you choose at checkout.",
+    "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds, filtered to the area you choose at checkout.",
   cancel:
     "5-Region Weekly ($9.99/mo), All 50 States Weekly ($19.99/mo), and Enterprise Weekly ($39.99/mo) are monthly subscriptions you can cancel anytime.",
   homeowner:
@@ -45,7 +45,7 @@ const ANSWERS = {
 function answer(raw: string): { text: string; contact?: boolean } {
   const q = raw.toLowerCase();
   if (/team|human|person|contact|call me|talk to|email|custom/.test(q)) return { text: ANSWERS.contact, contact: true };
-  if (/waitlist|early access|exclusiv|quote request|quote lead|lead pack|\$199|\$349|\$179/.test(q)) return { text: ANSWERS.exclusive };
+  if (/waitlist|early access|exclusiv|quote request|quote lead|lead pack/.test(q)) return { text: ANSWERS.exclusive };
   if (/price|pricing|cost|how much|\$|plan|pack|subscription cost|buy|snapshot/.test(q)) return { text: ANSWERS.pricing };
   if (/storm|hail|wind/.test(q)) return { text: ANSWERS.storm };
   if (/filter|checkout area|exact area/.test(q)) return { text: ANSWERS.delivery };

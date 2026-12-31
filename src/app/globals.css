@@ -3259,7 +3259,7 @@ a {
 }
 
 
-/* ===== GB-55: lead pricing layout — featured Pay-Per-Lead bar + 3 balanced pack cards ===== */
+/* ===== GB-55: lead pricing layout — featured offer bar + 3 balanced pack cards ===== */
 .lead-pricing {
   display: grid;
   gap: 18px;
@@ -3317,7 +3317,7 @@ a {
   padding-top: 14px;
 }
 
-/* Pay-Per-Lead trial: wide horizontal bar above the three packs */
+/* Featured offer: wide horizontal bar above the three packs */
 .lead-pricing .price-card.lead-trial {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(200px, 240px);

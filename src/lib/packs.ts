@@ -324,30 +324,6 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: "The one-time Iowa commercial parcel file and recent LLC formations are emailed within 1 business day, or immediately when automated fulfillment is available.",
     kind: "commercial-snapshot",
   },
-  "single-pay-per-lead": {
-    name: "Pay-Per-Lead (1 Exclusive Homeowner Quote Lead)",
-    price: "$39.99 one-time",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades (roofing, exteriors, HVAC, solar, remodel). Your 1 exclusive, opt-in homeowner quote lead is delivered by email/CSV as a homeowner submits a quote request in your service area. No subscription.`,
-    kind: "lead",
-  },
-  "starter-lead-pack": {
-    name: "Starter Lead Pack (5 Exclusive Homeowner Quote Leads)",
-    price: "$199 one-time",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades (roofing, exteriors, HVAC, solar, remodel). Your 5 exclusive, consented homeowner quote leads are delivered by email/CSV as homeowners submit quote requests in your service area.`,
-    kind: "lead",
-  },
-  "pro-lead-pack": {
-    name: "Pro Lead Pack (10 Exclusive Homeowner Quote Leads)",
-    price: "$349 one-time",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your 10 exclusive, consented homeowner quote leads are priority-routed and delivered by email/CSV as homeowners submit quote requests in your selected ZIPs or counties.`,
-    kind: "lead",
-  },
-  "lead-subscription": {
-    name: "Weekly Auto-Replenish Lead Subscription (5 Leads/Mo)",
-    price: "$179/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your exclusive, consented homeowner quote leads (5 per month) are delivered weekly by email/CSV as requests arrive in your service area.`,
-    kind: "lead",
-  },
   "trigger-single-region": {
     name: "Residential Permits & Recent Homebuyers — Single Region (Weekly)",
     price: "$39/mo",
