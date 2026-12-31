@@ -14,4 +14,4 @@
 :HL["/_next/static/media/fe4dd336abb0f76d-s.p.161_jydx6c0ui.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"get-quotes","h":96,"c":"$Q2"}]]
-0:{"b":"Er9vzeYatea3U1m1OkRWI","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"sfph67Z1Uuj1wfEX7PEJO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
