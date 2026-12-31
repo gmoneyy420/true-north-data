@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { createPortal } from "react-dom";
+import {
+  BIDS_KEY, PROFILE_KEY, addDays, calculateTotals, compressLogo, csv, displayDate,
+  downloadCsv, emptyJob, emptyProfile, formatNumber, formatRate, isRecord, lineTotal,
+  newJob, parseProfile, preciseRate, safeNumber, uid, validNumber,
+  type BidLine, type Job, type Profile,
+} from "@/lib/contractorBid";
 import { EstimatorIntro } from "@/components/EstimatorIntro";
 import { DEFAULT_ESTIMATE_MARGIN, TRADES } from "@/lib/constructionTrades";
 import { copyText } from "@/lib/inquiryMailto";
@@ -139,6 +146,60 @@ const money = (value: number) => currency.format(value);
 const num = (value: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 
+type SavedBid = {
+  id: string;
+  savedAt: string;
+  projectId: ProjectId;
+  area: number;
+  areaInput: string;
+  tier: Tier;
+  pitch: PitchId;
+  stories: StoriesId;
+  addons: Record<AddonId, boolean>;
+  marginInput: string;
+  wasteInput: string | null;
+  taxInput: string;
+  depositInput: string;
+  job: Job;
+  manual: { lines: BidLine[]; key: string } | null;
+  generatedSnapshot: BidLine[];
+  customLines: BidLine[];
+  termsOverride: string | null;
+  profile: Profile;
+  total: number;
+};
+
+function isBidLines(value: unknown): value is BidLine[] {
+  return Array.isArray(value) && value.every((line) =>
+    isRecord(line) &&
+    ["id", "description", "qty", "unit", "rate"].every((key) => typeof line[key] === "string") &&
+    (line.originalAmount === undefined || (typeof line.originalAmount === "number" && Number.isFinite(line.originalAmount))) &&
+    (line.basis === undefined || typeof line.basis === "string") &&
+    (line.details === undefined || (Array.isArray(line.details) && line.details.every((detail) =>
+      isRecord(detail) && typeof detail.label === "string" && typeof detail.basis === "string" && typeof detail.amount === "number"))));
+}
+
+function isSavedBid(value: unknown): value is SavedBid {
+  if (!isRecord(value)) return false;
+  const addons = value.addons;
+  const job = value.job;
+  const manual = value.manual;
+  return typeof value.id === "string" &&
+    typeof value.projectId === "string" && Object.prototype.hasOwnProperty.call(projects, value.projectId) &&
+    typeof value.area === "number" && Number.isFinite(value.area) &&
+    [0, 1, 2].includes(value.tier as number) &&
+    typeof value.pitch === "string" && Object.prototype.hasOwnProperty.call(pitches, value.pitch) &&
+    typeof value.stories === "string" && Object.prototype.hasOwnProperty.call(storiesOptions, value.stories) &&
+    isRecord(addons) && ["tearoff", "underlayment", "ventilation", "permits"].every((key) => typeof addons[key] === "boolean") &&
+    ["areaInput", "marginInput", "taxInput", "depositInput"].every((key) => typeof value[key] === "string") &&
+    (value.wasteInput === null || typeof value.wasteInput === "string") &&
+    (value.termsOverride === null || typeof value.termsOverride === "string") &&
+    isRecord(job) && Object.keys(emptyJob).every((key) => typeof job[key] === "string") &&
+    (manual === null || (isRecord(manual) && isBidLines(manual.lines) && typeof manual.key === "string")) &&
+    isBidLines(value.generatedSnapshot) && isBidLines(value.customLines) &&
+    isRecord(value.profile) && typeof value.total === "number" && Number.isFinite(value.total);
+}
+
 export function EstimateCalculator() {
   const [projectId, setProjectId] = useState<ProjectId>("roof");
   const [area, setArea] = useState(0);
@@ -147,23 +208,88 @@ export function EstimateCalculator() {
   const [tier, setTier] = useState<Tier>(0);
   const [pitch, setPitch] = useState<PitchId>("standard");
   const [stories, setStories] = useState<StoriesId>("1");
-  const [margin, setMargin] = useState(DEFAULT_ESTIMATE_MARGIN);
+  const [marginInput, setMarginInput] = useState(String(DEFAULT_ESTIMATE_MARGIN));
+  const [wasteInput, setWasteInput] = useState<string | null>(null);
+  const [taxInput, setTaxInput] = useState("0");
+  const [depositInput, setDepositInput] = useState("30");
   const [addons, setAddons] = useState<Record<AddonId, boolean>>({
-    tearoff: true,
-    underlayment: true,
-    ventilation: true,
-    permits: true,
+    tearoff: true, underlayment: true, ventilation: true, permits: true,
   });
+  const [profile, setProfile] = useState<Profile>({ ...emptyProfile });
+  const [job, setJob] = useState<Job>({ ...emptyJob });
+  const [manual, setManual] = useState<{ lines: BidLine[]; key: string } | null>(null);
+  const [customLines, setCustomLines] = useState<BidLine[]>([]);
+  const [termsOverride, setTermsOverride] = useState<string | null>(null);
+  const [savedBids, setSavedBids] = useState<SavedBid[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [profileMessage, setProfileMessage] = useState("");
+  const [mounted, setMounted] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | null>(null);
+  const profileRef = useRef<Profile>({ ...emptyProfile });
+  const logoRequest = useRef(0);
+
+  useEffect(() => {
+    setMounted(true);
+    setJob(newJob());
+    try {
+      const storedProfile = window.localStorage.getItem(PROFILE_KEY);
+      if (storedProfile) {
+        const parsed = parseProfile(JSON.parse(storedProfile));
+        profileRef.current = parsed;
+        setProfile(parsed);
+      }
+    } catch {
+      setProfileMessage("Could not read the saved company profile from this browser.");
+    }
+    try {
+      const storedBids = window.localStorage.getItem(BIDS_KEY);
+      if (storedBids) {
+        const parsed: unknown = JSON.parse(storedBids);
+        if (!Array.isArray(parsed)) throw new Error("Invalid saved bids");
+        setSavedBids(parsed.filter(isSavedBid));
+      }
+    } catch {
+      setMessage("Could not read saved bids from this browser.");
+    }
+    function syncStorage(event: StorageEvent) {
+      try {
+        if (event.key === BIDS_KEY) {
+          const parsed: unknown = event.newValue ? JSON.parse(event.newValue) : [];
+          if (Array.isArray(parsed)) setSavedBids(parsed.filter(isSavedBid));
+        }
+        if (event.key === PROFILE_KEY) {
+          const parsed = event.newValue ? parseProfile(JSON.parse(event.newValue)) : { ...emptyProfile };
+          profileRef.current = parsed;
+          setProfile(parsed);
+        }
+      } catch {
+        // Ignore unreadable updates from another tab.
+      }
+    }
+    window.addEventListener("storage", syncStorage);
+    return () => window.removeEventListener("storage", syncStorage);
+  }, []);
 
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
 
-  const wastePct = area > 0 ? (pitch === "low" ? 8 : pitch === "standard" ? 10 : 15) : 0;
-  const waste = wastePct / 100;
+  useEffect(() => {
+    if (!focusId) return;
+    document.getElementById("bid-description-" + focusId)?.focus();
+    setFocusId(null);
+  }, [focusId]);
 
+  const margin = safeNumber(marginInput, 100);
+  const taxPct = safeNumber(taxInput, 100);
+  const depositPct = safeNumber(depositInput, 100);
+  const shownWaste = wasteInput ?? (projectId === "gutters" ? "0" : "10");
+  const wastePct = safeNumber(shownWaste, 100);
+  const waste = wastePct / 100;
   const project = projects[projectId];
   const parsedArea = Number(areaInput);
   const areaValid =
@@ -323,12 +449,14 @@ export function EstimateCalculator() {
     if (projectId === "siding" || projectId === "gutters") {
       const option = projectId === "siding" ? TRADES.siding.options[[0, 1, 4][tier]] : TRADES.gutters.options[tier];
       const quantity = projectId === "gutters" ? gutterLength : area;
+      // Standalone gutter material rates include the 2026 installed-price baseline at 0% added waste.
+      const materialRate = projectId === "gutters" ? Number((option.material * 1.1).toFixed(6)) : option.material;
       const laborAdjustment = 1 + pitches[pitch].factor + storiesOptions[stories].factor;
       const exterior: Line[] = [
         {
           label: "Primary Materials",
-          basis: option.label + " · " + num(quantity) + " " + option.unit + " + " + wastePct + "% waste · " + money(option.material) + "/" + option.unit,
-          amount: cents(quantity * (1 + waste) * option.material),
+          basis: option.label + " · " + num(quantity) + " " + option.unit + " + " + wastePct + "% waste · " + money(materialRate) + "/" + option.unit,
+          amount: cents(quantity * (1 + waste) * materialRate),
         },
         {
           label: "Skilled Installation Labor",
@@ -394,43 +522,107 @@ export function EstimateCalculator() {
     };
   }, [projectId, area, tier, pitch, stories, margin, addons, waste, wastePct]);
 
+
+  const defaultLines = useMemo<BidLine[]>(() => estimate.lines.map((line) => {
+    const lump = line.label.startsWith("Permits") || line.label === "Demolition & Disposal";
+    const quantity = lineQuantity(line.label, area, waste, projectId);
+    const qty = area <= 0 ? 0 : lump ? 1 : Number(quantity.qty.toFixed(4));
+    return {
+      id: "generated-" + line.label.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      description: line.label,
+      qty: String(qty),
+      unit: lump ? "job" : quantity.unit,
+      rate: preciseRate(line.amount, qty),
+      originalAmount: line.amount,
+      basis: line.basis,
+      details: line.details?.map(({ label, basis, amount }) => ({ label, basis, amount })),
+    };
+  }), [estimate.lines, area, waste, projectId]);
+
+  const configKey = JSON.stringify({ projectId, area, tier, pitch, stories, addons, wastePct });
+  const generatedLines = manual ? manual.lines : defaultLines;
+  const lines = useMemo(() => [...generatedLines, ...customLines], [generatedLines, customLines]);
+  const totals = useMemo(
+    () => calculateTotals(lines, margin, taxPct, depositPct),
+    [lines, margin, taxPct, depositPct],
+  );
+
+  const invalidLines = lines.some((line) =>
+    !validNumber(line.qty) || !validNumber(line.rate) || line.description.trim() === "");
+  const invalidPercentages =
+    !validNumber(marginInput, 100) || !validNumber(shownWaste, 100) ||
+    !validNumber(taxInput, 100) || !validNumber(depositInput, 100);
+  const invalidDates = Boolean(job.bidDate && job.validUntil && job.validUntil < job.bidDate);
+  const hasPrice = areaValid || customLines.length > 0;
+  const badArea = areaInput.trim() !== "" && Number(areaInput) !== 0 && !areaValid;
+  const canUse = hasPrice && lines.length > 0 && !invalidLines && !invalidPercentages && !invalidDates && !badArea;
+
+  const measurement = projectId === "gutters"
+    ? num(area / 12) + " linear ft"
+    : num(area) + " sq ft" + (project.roof ? " (" + num(area / 100) + " roofing squares)" : "");
+
+  const defaultTerms = useMemo(() => [
+    "Scope of Work: " + project.label + " — " + measurement + ". Materials: " + project.tiers[tier] + ".",
+    "Work includes the materials, labor, and services listed in this proposal, plus jobsite cleanup upon completion.",
+    "Payment: " + depositPct + "% deposit upon acceptance; remaining balance of " + num(100 - depositPct) + "% due on completion.",
+    "This proposal is valid until " + (job.validUntil ? displayDate(job.validUntil) : "the valid-until date shown above") + ".",
+    "Additional work or concealed damage discovered after work begins requires a written change order approved by the client.",
+    "Work will be scheduled after acceptance of this proposal and receipt of the deposit.",
+  ].join("\n"), [project, measurement, tier, depositPct, job.validUntil]);
+  const terms = termsOverride ?? defaultTerms;
+
   const text = useMemo(() => {
     const out = [
-      "TRUE NORTH DATA SERVICES",
-      "Contractor Estimate — Itemized Breakdown",
+      profile.company || "CONTRACTOR PROPOSAL",
+      ...[
+        [profile.phone, profile.email].filter(Boolean).join(" | "),
+        profile.address,
+        profile.license ? "License #: " + profile.license : "",
+      ].filter(Boolean),
+      "DETAILED CONTRACTOR BID",
       "",
-      `Project Type: ${project.label}`,
-      projectId === "gutters" ? `Gutter Length: ${num(area / 12)} linear ft` : `Area: ${num(area)} sq ft${project.roof ? ` (${num(area / 100)} roofing squares)` : ""}`,
-      `Material Tier: ${project.tiers[tier]}`,
-      `Roof Pitch / Job Complexity: ${pitches[pitch].label}`,
-      `Stories: ${storiesOptions[stories].label}`,
-      `Waste Factor: ${wastePct}%`,
+      "Bid #: " + job.bidNumber,
+      "Bid Date: " + displayDate(job.bidDate),
+      "Valid Until: " + displayDate(job.validUntil),
+      "",
+      "Customer: " + (job.customer || "—"),
+      "Job Address: " + (job.address || "—"),
+      ...[
+        job.phone ? "Customer Phone: " + job.phone : "",
+        job.email ? "Customer Email: " + job.email : "",
+      ].filter(Boolean),
+      "",
+      "Project Type: " + project.label,
+      measurement,
+      "Material Tier: " + project.tiers[tier],
+      "Roof Pitch / Job Complexity: " + pitches[pitch].label,
+      "Stories: " + storiesOptions[stories].label,
+      "Waste Factor: " + wastePct + "%",
       "",
       "ITEMIZED COSTS",
     ];
-    for (const line of estimate.lines) {
-      out.push(`${line.label}: ${money(line.amount)}`);
-      out.push(`  ${line.basis}`);
-      for (const detail of line.details ?? []) {
-        out.push(`  - ${detail.label}: ${money(detail.amount)} (${detail.basis})`);
-      }
+    for (const line of lines) {
+      out.push(line.description + ": " + money(lineTotal(line)));
+      out.push("  " + formatNumber(safeNumber(line.qty)) + " " + line.unit + " × " + formatRate(safeNumber(line.rate)) + (line.unit ? "/" + line.unit : ""));
     }
-    const excluded = (Object.keys(addons) as AddonId[])
-      .filter((key) => !addons[key])
-      .map((key) => addonLabel(key, projectId));
-    if (excluded.length) out.push("", `Not included: ${excluded.join(", ")}`);
     out.push(
       "",
-      `Direct Job Cost Subtotal: ${money(estimate.subtotal)}`,
-      `Overhead & Profit Margin (${margin}% of direct job cost): ${money(estimate.overhead)}`,
-      `Estimated Total: ${money(estimate.total)}`,
-      `Low–High Market Range (±8%): ${money(estimate.low)} – ${money(estimate.high)}`,
-      projectId === "gutters" ? `Cost per Linear Ft: ${money(estimate.perSqFt * 12)}` : `Cost per Sq Ft: ${money(estimate.perSqFt)}`,
+      "Direct Job Cost Subtotal: " + money(totals.subtotal),
+      "Overhead & Profit (" + margin + "%): " + money(totals.overhead),
+      "Subtotal Before Tax: " + money(totals.pretax),
+      "Sales Tax (" + taxPct + "%): " + money(totals.tax),
+      "Grand Total: " + money(totals.total),
+      "Deposit Due (" + depositPct + "%): " + money(totals.deposit),
+      "Balance on Completion: " + money(totals.balance),
+      "",
+      "SCOPE OF WORK / TERMS & CONDITIONS",
+      terms,
+      "",
+      "Client Signature: ______________________________  Date: " + (job.clientSignDate ? displayDate(job.clientSignDate) : "______________"),
+      "Contractor Signature: __________________________  Date: " + (job.contractorSignDate ? displayDate(job.contractorSignDate) : "______________"),
     );
-    if (project.roof) out.push(`Cost per Roofing Square: ${money(estimate.perSquare)}`);
-    out.push("", "Planning estimates only. Customize to local supplier and labor rates. Not a binding quote.");
     return out.join("\n");
-  }, [project, projectId, area, tier, pitch, stories, estimate, margin, addons, wastePct]);
+  }, [profile, job, project, measurement, tier, pitch, stories, wastePct, lines, totals, margin, taxPct, depositPct, terms]);
 
   useEffect(() => {
     setCopyState("idle");
@@ -444,6 +636,96 @@ export function EstimateCalculator() {
     timer.current = window.setTimeout(() => setCopyState("idle"), 3000);
   }
 
+  function updateProfile(patch: Partial<Profile>) {
+    const next = { ...profileRef.current, ...patch };
+    profileRef.current = next;
+    setProfile(next);
+    try {
+      window.localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
+      setProfileMessage("Company profile saved on this device.");
+      return true;
+    } catch {
+      setProfileMessage("Could not save the company profile. Browser storage may be full or disabled.");
+      return false;
+    }
+  }
+
+  async function handleLogo(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    const request = ++logoRequest.current;
+    try {
+      const logo = await compressLogo(file);
+      if (request !== logoRequest.current) return;
+      const previous = profileRef.current.logo;
+      if (!updateProfile({ logo })) {
+        const restored = { ...profileRef.current, logo: previous };
+        profileRef.current = restored;
+        setProfile(restored);
+        setProfileMessage("Could not save this logo. Browser storage may be full or disabled.");
+      }
+    } catch (error) {
+      setProfileMessage(error instanceof Error ? error.message : "Could not upload this logo.");
+    }
+  }
+
+  function updateJob(key: keyof Job, value: string) {
+    setJob((current) => {
+      const next = { ...current, [key]: value };
+      if (key === "bidDate" && value && (!current.validUntil || current.validUntil === addDays(current.bidDate, 30))) {
+        next.validUntil = addDays(value, 30);
+      }
+      return next;
+    });
+  }
+
+  function editLine(id: string, key: "description" | "qty" | "unit" | "rate", value: string) {
+    const update = (line: BidLine): BidLine => {
+      if (line.id !== id) return line;
+      const next: BidLine = { ...line, [key]: value };
+      if (key === "qty" || key === "rate") {
+        delete next.originalAmount;
+        delete next.basis;
+        delete next.details;
+      }
+      return next;
+    };
+    if (customLines.some((line) => line.id === id)) {
+      setCustomLines((current) => current.map(update));
+    } else {
+      setManual((current) => ({
+        lines: (current?.lines ?? defaultLines).map(update),
+        key: current?.key ?? configKey,
+      }));
+    }
+  }
+
+  function removeLine(id: string) {
+    if (customLines.some((line) => line.id === id)) {
+      setCustomLines((current) => current.filter((line) => line.id !== id));
+    } else {
+      setManual((current) => ({
+        lines: (current?.lines ?? defaultLines).filter((line) => line.id !== id),
+        key: current?.key ?? configKey,
+      }));
+    }
+  }
+
+  function addCustomLine() {
+    const id = "custom-" + uid();
+    setCustomLines((current) => [...current, {
+      id, description: "Custom Line Item", qty: "1", unit: "job", rate: "0", custom: true,
+    }]);
+    setFocusId(id);
+  }
+
+  function resetLines() {
+    setManual(null);
+    setCustomLines([]);
+    setMessage("Line items reset to the default pricing for this project.");
+  }
+
   function changeProject(next: ProjectId) {
     if (next === projectId) return;
     setProjectId(next);
@@ -453,7 +735,9 @@ export function EstimateCalculator() {
     setTier(0);
     setPitch("standard");
     setStories("1");
-    setMargin(DEFAULT_ESTIMATE_MARGIN);
+    setMarginInput(String(DEFAULT_ESTIMATE_MARGIN));
+    setWasteInput(null);
+    setManual(null);
     const roofProject = projects[next].roof;
     setAddons({
       tearoff: roofProject,
@@ -462,6 +746,7 @@ export function EstimateCalculator() {
       permits: roofProject,
     });
     setCopyState("idle");
+    if (manual) setMessage("Generated line items were reset for the new project type. Custom line items were kept.");
   }
 
   function handlePrint() {
@@ -479,19 +764,268 @@ export function EstimateCalculator() {
     setAreaInput(value.trim() === "" ? "" : String(entered));
   }
 
+  function currentSavedBids(): SavedBid[] {
+    const raw = window.localStorage.getItem(BIDS_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new Error("Invalid saved bids");
+    return parsed.filter(isSavedBid);
+  }
+
+  function persistBids(update: (current: SavedBid[]) => SavedBid[]): SavedBid[] | null {
+    try {
+      const next = update(currentSavedBids());
+      window.localStorage.setItem(BIDS_KEY, JSON.stringify(next));
+      setSavedBids(next);
+      return next;
+    } catch {
+      setMessage("Could not save changes to bids. Browser storage may be full, disabled, or unreadable.");
+      return null;
+    }
+  }
+
+  function snapshot(id: string): SavedBid {
+    return {
+      id,
+      savedAt: new Date().toISOString(),
+      projectId, area, areaInput, tier, pitch, stories, addons,
+      marginInput, wasteInput, taxInput, depositInput,
+      job, manual, generatedSnapshot: generatedLines,
+      customLines, termsOverride, profile,
+      total: totals.total,
+    };
+  }
+
+  function saveBid() {
+    if (!canUse) return;
+    const id = activeId ?? uid();
+    const bid = snapshot(id);
+    const next = persistBids((current) => [bid, ...current.filter((item) => item.id !== id)]);
+    if (next) {
+      setActiveId(id);
+      setMessage("Saved bid " + (job.bidNumber || project.label) + " on this device.");
+    }
+  }
+
+  function loadBid(bid: SavedBid) {
+    setProjectId(bid.projectId);
+    setArea(bid.area);
+    setAreaInput(bid.areaInput);
+    setSquaresInput(null);
+    setTier(bid.tier);
+    setPitch(bid.pitch);
+    setStories(bid.stories);
+    setAddons(bid.addons);
+    setMarginInput(bid.marginInput);
+    setWasteInput(bid.wasteInput);
+    setTaxInput(bid.taxInput);
+    setDepositInput(bid.depositInput);
+    setJob({ ...emptyJob, ...bid.job });
+    setManual(bid.manual);
+    setCustomLines(bid.customLines);
+    setTermsOverride(bid.termsOverride);
+    setProfile(parseProfile(bid.profile));
+    profileRef.current = parseProfile(bid.profile);
+    logoRequest.current++;
+    setActiveId(bid.id);
+    setDeleteId(null);
+    setMessage("Loaded bid " + (bid.job.bidNumber || projects[bid.projectId].label) + ".");
+  }
+  function duplicateBid(bid: SavedBid) {
+    const copy: SavedBid = {
+      ...bid,
+      id: uid(),
+      savedAt: new Date().toISOString(),
+      job: {
+        ...bid.job,
+        bidNumber: newJob().bidNumber,
+        clientSigner: bid.job.clientSigner,
+        clientSignDate: "",
+        contractorSignDate: "",
+      },
+      manual: bid.manual ? { ...bid.manual, lines: bid.manual.lines.map((line) => ({ ...line })) } : null,
+      generatedSnapshot: bid.generatedSnapshot.map((line) => ({ ...line })),
+      customLines: bid.customLines.map((line) => ({ ...line, id: "custom-" + uid() })),
+    };
+    const next = persistBids((current) => [copy, ...current]);
+    if (next) {
+      loadBid(copy);
+      setMessage("Duplicated bid as " + copy.job.bidNumber + ". You are now editing the copy.");
+    }
+  }
+
+  function deleteBid(id: string) {
+    const next = persistBids((current) => current.filter((bid) => bid.id !== id));
+    if (next) {
+      if (activeId === id) setActiveId(null);
+      setDeleteId(null);
+      setMessage("Saved bid deleted. The current bid remains open in the editor.");
+    }
+  }
+
+  function startNewBid() {
+    setProjectId("roof");
+    setArea(0);
+    setAreaInput("");
+    setSquaresInput(null);
+    setTier(0);
+    setPitch("standard");
+    setStories("1");
+    setMarginInput(String(DEFAULT_ESTIMATE_MARGIN));
+    setWasteInput(null);
+    setTaxInput("0");
+    setDepositInput("30");
+    setAddons({ tearoff: true, underlayment: true, ventilation: true, permits: true });
+    setManual(null);
+    setCustomLines([]);
+    setTermsOverride(null);
+    setJob(newJob());
+    setActiveId(null);
+    setDeleteId(null);
+    try {
+      const stored = window.localStorage.getItem(PROFILE_KEY);
+      const currentProfile = stored ? parseProfile(JSON.parse(stored)) : { ...profileRef.current };
+      profileRef.current = currentProfile;
+      setProfile(currentProfile);
+    } catch {
+      // Keep the current profile if storage is unavailable.
+    }
+    setMessage("Started a new bid. Your company profile and saved bids are unchanged.");
+  }
+
+  function handleExport() {
+    const rows: (string | number)[][] = [
+      ["Contractor Proposal"],
+      ["Company", profile.company],
+      ["Company Phone", profile.phone],
+      ["Company Email", profile.email],
+      ["License #", profile.license],
+      ["Business Address / Website", profile.address],
+      ["Bid #", job.bidNumber],
+      ["Bid Date", job.bidDate],
+      ["Valid Until", job.validUntil],
+      ["Customer", job.customer],
+      ["Job Address", job.address],
+      ["Customer Phone", job.phone],
+      ["Customer Email", job.email],
+      ["Project Type", project.label],
+      ["Measurement", measurement],
+      ["Material Tier", project.tiers[tier]],
+      ["Waste %", String(wastePct)],
+      [],
+      ["Description", "Qty", "Unit", "Unit Rate", "Line Total"],
+      ...lines.map((line) => [
+        line.description, String(safeNumber(line.qty)), line.unit,
+        String(safeNumber(line.rate)), lineTotal(line),
+      ]),
+      [],
+      ["Direct Job Cost Subtotal", "", "", "", totals.subtotal],
+      ["Overhead & Profit (" + margin + "%)", "", "", "", totals.overhead],
+      ["Subtotal Before Tax", "", "", "", totals.pretax],
+      ["Sales Tax (" + taxPct + "%)", "", "", "", totals.tax],
+      ["Grand Total", "", "", "", totals.total],
+      ["Deposit Due (" + depositPct + "%)", "", "", "", totals.deposit],
+      ["Balance on Completion", "", "", "", totals.balance],
+      [],
+      ["Scope of Work / Terms & Conditions", terms],
+      ["Client", job.clientSigner || job.customer, job.clientSignDate],
+      ["Contractor", job.contractorSigner || profile.company, job.contractorSignDate],
+    ];
+    downloadCsv(csv(rows), job.bidNumber);
+    setMessage("CSV exported.");
+  }
+
+  const summaryRows: [string, number][] = [
+    ["Direct Job Cost Subtotal", totals.subtotal],
+    ["Overhead & Profit (" + margin + "%)", totals.overhead],
+    ["Subtotal Before Tax", totals.pretax],
+    ["Sales Tax (" + taxPct + "%)", totals.tax],
+  ];
+
   return (
-    <section className="ec-section" id="estimate-calculator" aria-labelledby="estimate-calculator-title">
+    <section className="ec-section bid-builder" id="estimate-calculator" aria-labelledby="estimate-calculator-title">
       <div className="ec-bg" aria-hidden="true" />
       <div className="ec-inner">
         <EstimatorIntro />
 
-        <div className="ec-grid">
+        <div className="bid-two-col bid-top">
+          <div className="ec-panel bid-panel" data-testid="company-profile">
+            <div className="ec-panel-head">
+              <h3>Contractor Company Profile</h3>
+              <span>Saved on device</span>
+            </div>
+            <div className="bid-fields">
+              {([
+                ["company", "Company Name", "text", "organization"],
+                ["license", "License #", "text", "off"],
+                ["phone", "Phone", "tel", "tel"],
+                ["email", "Email", "email", "email"],
+              ] as const).map(([key, label, type, auto]) => (
+                <div className="bid-field" key={key}>
+                  <label htmlFor={"bid-company-" + key}>{label}</label>
+                  <input id={"bid-company-" + key} type={type} autoComplete={auto} maxLength={200}
+                    value={profile[key]} onChange={(event) => updateProfile({ [key]: event.target.value })} />
+                </div>
+              ))}
+              <div className="bid-field bid-span">
+                <label htmlFor="bid-company-address">Business Address / Website</label>
+                <input id="bid-company-address" type="text" maxLength={300} value={profile.address}
+                  placeholder="Street address, city, state ZIP or website"
+                  onChange={(event) => updateProfile({ address: event.target.value })} />
+              </div>
+              <div className="bid-field bid-span">
+                <label htmlFor="bid-company-logo">Company Logo (optional)</label>
+                <div className="bid-logo-row">
+                  {profile.logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="bid-logo" src={profile.logo} alt="Company logo preview" />
+                  )}
+                  <input id="bid-company-logo" type="file" accept="image/png,image/jpeg,image/webp" onChange={handleLogo} />
+                  {profile.logo && (
+                    <button type="button" className="bid-btn bid-danger" onClick={() => {
+                      logoRequest.current++;
+                      updateProfile({ logo: "" });
+                    }}>Remove Logo</button>
+                  )}
+                </div>
+              </div>
+            </div>
+            <p className="ec-help" role="status">{profileMessage || "Your company profile is automatically saved in this browser for future bids."}</p>
+          </div>
+
+          <div className="ec-panel bid-panel" data-testid="customer-info">
+            <div className="ec-panel-head">
+              <h3>Customer &amp; Job Info</h3>
+              <span>01 / Customer</span>
+            </div>
+            <div className="bid-fields">
+              {([
+                ["customer", "Customer Name", "text"],
+                ["email", "Customer Email", "email"],
+                ["address", "Job Address", "text"],
+                ["phone", "Customer Phone", "tel"],
+                ["bidNumber", "Bid #", "text"],
+                ["bidDate", "Bid Date", "date"],
+                ["validUntil", "Valid-Until Date", "date"],
+              ] as const).map(([key, label, type]) => (
+                <div className={"bid-field" + (key === "address" ? " bid-span" : "")} key={key}>
+                  <label htmlFor={"bid-job-" + key}>{label}</label>
+                  <input id={"bid-job-" + key} type={type} maxLength={300}
+                    min={key === "validUntil" && job.bidDate ? job.bidDate : undefined}
+                    value={job[key]} onChange={(event) => updateJob(key, event.target.value)} />
+                </div>
+              ))}
+            </div>
+            <p className="ec-help">Proposals are valid for 30 days by default.</p>
+          </div>
+        </div>
+
+        <div className="ec-grid bid-project-grid">
           <div className="ec-panel ec-controls">
             <div className="ec-panel-head">
               <h3>Project Details</h3>
-              <span>01 / Scope</span>
+              <span>02 / Scope</span>
             </div>
-
             <div className="ec-field">
               <label className="ec-label" htmlFor="ec-project">Project Type</label>
               <select
@@ -635,143 +1169,371 @@ export function EstimateCalculator() {
               </div>
             </fieldset>
 
+
             <div className="ec-field">
-              <div className="ec-field-top">
-                <label className="ec-label" htmlFor="ec-margin">Overhead &amp; Profit Margin</label>
-                <output className="ec-margin" htmlFor="ec-margin">{margin}%</output>
-              </div>
-              <input
-                id="ec-margin"
-                type="range"
-                min={10}
-                max={40}
-                step={1}
-                value={margin}
-                onChange={(event) => setMargin(Number(event.target.value))}
-              />
-              <div className="ec-range-labels ec-margin-labels" aria-hidden="true">
-                <span>10%</span>
-                <span>40%</span>
-              </div>
-              <p className="ec-help">Added as a percentage of direct job cost.</p>
+              <label className="ec-label" htmlFor="ec-waste">Waste %</label>
+              <input id="ec-waste" type="number" inputMode="decimal" min={0} max={100} step="any"
+                value={shownWaste} aria-invalid={!validNumber(shownWaste, 100)}
+                aria-describedby="ec-waste-help"
+                onChange={(event) => setWasteInput(event.target.value)} />
+              <p className="ec-help" id="ec-waste-help">Added to primary materials. Default: 10% for roof and siding, 0% for gutters.</p>
             </div>
           </div>
+        </div>
 
-          <div className="ec-panel ec-results">
-            <div className="ec-panel-head">
-              <h3>Detailed Job Breakdown</h3>
-              <span>02 / Live estimate</span>
-            </div>
-
-            <p className="ec-summary">
-              {project.label} <span aria-hidden="true">·</span> {projectId === "gutters" ? num(area / 12) + " linear ft" : num(area) + " sq ft"}
-              {project.roof ? ` · ${num(area / 100)} roofing squares` : ""}
+        <div className="ec-panel bid-panel bid-lines-panel" data-testid="bid-lines">
+          <div className="ec-panel-head">
+            <h3>Bid Line Items</h3>
+            <span>03 / Edit bid</span>
+          </div>
+          <p className="ec-summary">
+            {project.label} <span aria-hidden="true">·</span> {measurement} · {project.tiers[tier]}
+          </p>
+          {area <= 0 && (
+            <p className="ec-help" data-testid="estimate-empty-prompt">
+              Enter job details above to calculate live line-item pricing
             </p>
+          )}
+          <p className="ec-help">Edit any description, quantity, unit, or unit rate. Line totals are direct job costs before overhead and profit.</p>
 
-            {area <= 0 && (
-              <p className="ec-help" data-testid="estimate-empty-prompt">
-                Enter job details above to calculate live line-item pricing
-              </p>
+          {manual && manual.key !== configKey && (
+            <div className="bid-notice" role="status">
+              Project details changed after you edited the line items. Your edited lines are preserved.
+              <button type="button" className="bid-btn" onClick={() => setManual(null)}>Update Default Lines</button>
+            </div>
+          )}
+
+          <div className="bid-line bid-line-header" aria-hidden="true">
+            <span>Description</span><span>Qty</span><span>Unit</span><span>Unit Rate ($)</span><span>Line Total</span><span />
+          </div>
+          <div className="bid-line-list">
+            {lines.map((line, index) => (
+              <div className={"bid-line" + (line.custom ? " bid-line-custom" : "")} key={line.id} data-testid="bid-line">
+                <div className="bid-field bid-description">
+                  <label htmlFor={"bid-description-" + line.id}>Description</label>
+                  <input id={"bid-description-" + line.id} type="text" maxLength={300}
+                    aria-label={"Description for line " + (index + 1)}
+                    aria-invalid={line.description.trim() === ""}
+                    list={line.custom ? "bid-common-extras" : undefined}
+                    value={line.description}
+                    onChange={(event) => editLine(line.id, "description", event.target.value)} />
+                  {line.basis && !line.details && <span className="ec-basis">{line.basis}</span>}
+                  {line.details && (
+                    <details className="bid-line-details">
+                      <summary>View included costs</summary>
+                      <ul className="ec-details">
+                        {line.details.map((detail) => (
+                          <li key={detail.label}>
+                            <span><span className="ec-detail-name">{detail.label}</span><span className="ec-detail-basis">{detail.basis}</span></span>
+                            <span className="ec-detail-amount">{money(detail.amount)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+                <div className="bid-field">
+                  <label htmlFor={"bid-qty-" + line.id}>Qty</label>
+                  <input id={"bid-qty-" + line.id} type="number" inputMode="decimal" min={0} step="any"
+                    aria-label={"Qty for line " + (index + 1)} aria-invalid={!validNumber(line.qty)}
+                    value={line.qty} onChange={(event) => editLine(line.id, "qty", event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor={"bid-unit-" + line.id}>Unit</label>
+                  <input id={"bid-unit-" + line.id} type="text" maxLength={40}
+                    aria-label={"Unit for line " + (index + 1)}
+                    value={line.unit} onChange={(event) => editLine(line.id, "unit", event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor={"bid-rate-" + line.id}>Unit Rate ($)</label>
+                  <input id={"bid-rate-" + line.id} type="number" inputMode="decimal" min={0} step="any"
+                    aria-label={"Unit Rate for line " + (index + 1)} aria-invalid={!validNumber(line.rate)}
+                    value={line.rate} onChange={(event) => editLine(line.id, "rate", event.target.value)} />
+                </div>
+                <div className="bid-line-total">
+                  <span>Line Total</span>
+                  <strong data-testid="bid-line-total">{money(lineTotal(line))}</strong>
+                </div>
+                <button type="button" className="bid-btn bid-danger bid-delete-line"
+                  aria-label={"Delete line " + (index + 1)} onClick={() => removeLine(line.id)}>Delete</button>
+              </div>
+            ))}
+            {lines.length === 0 && <p className="ec-help">No line items. Add a custom line item or reset to default lines.</p>}
+          </div>
+          <datalist id="bid-common-extras">
+            <option value="Steep / High Charge" />
+            <option value="Extra Tear-Off Layer" />
+            <option value="Dumpster Rental" />
+            <option value="Permit Fee" />
+            <option value="Chimney Flashing" />
+            <option value="Decking Replacement" />
+          </datalist>
+          <div className="bid-actions">
+            <button type="button" className="bid-btn bid-primary" onClick={addCustomLine}>+ Add Custom Line Item</button>
+            <button type="button" className="bid-btn" onClick={resetLines}>Reset to Default Lines</button>
+          </div>
+
+          <div className="bid-pricing bid-two-col">
+            <div>
+              <h4 className="bid-subtitle">Pricing &amp; Payment Settings</h4>
+              <div className="bid-fields">
+                <div className="bid-field">
+                  <label htmlFor="ec-margin">Overhead &amp; Profit %</label>
+                  <input id="ec-margin" type="number" inputMode="decimal" min={0} max={100} step="any"
+                    value={marginInput} aria-invalid={!validNumber(marginInput, 100)}
+                    onChange={(event) => setMarginInput(event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor="bid-tax">Sales Tax %</label>
+                  <input id="bid-tax" type="number" inputMode="decimal" min={0} max={100} step="any"
+                    value={taxInput} aria-invalid={!validNumber(taxInput, 100)}
+                    onChange={(event) => setTaxInput(event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor="bid-deposit">Deposit %</label>
+                  <input id="bid-deposit" type="number" inputMode="decimal" min={0} max={100} step="any"
+                    value={depositInput} aria-invalid={!validNumber(depositInput, 100)}
+                    onChange={(event) => setDepositInput(event.target.value)} />
+                </div>
+              </div>
+              <p className="ec-help">Overhead and profit are added to all line items, including custom items. Sales tax applies to the subtotal after overhead and profit. The deposit is a percentage of the grand total.</p>
+              <div className={"ec-metrics" + (project.roof ? "" : " ec-metrics-two")}>
+                <div>
+                  <span>Low–High Market Range (±8%)</span>
+                  <strong>{money(cents(totals.pretax * 0.92))} – {money(cents(totals.pretax * 1.08))}</strong>
+                </div>
+                <div>
+                  <span>{projectId === "gutters" ? "Per Linear Ft Rate" : "Per Sq Ft Rate"}</span>
+                  <strong>{money(area > 0 ? totals.pretax / area * (projectId === "gutters" ? 12 : 1) : 0)}</strong>
+                </div>
+                {project.roof && (
+                  <div>
+                    <span>Cost per Roofing Square</span>
+                    <strong>{money(area > 0 ? totals.pretax / (area / 100) : 0)}</strong>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="bid-summary">
+              <dl className="bid-totals">
+                {summaryRows.map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{money(value)}</dd></div>
+                ))}
+              </dl>
+              <div className="ec-total">
+                <span>Grand Total</span>
+                <strong data-testid="estimate-total">{money(totals.total)}</strong>
+              </div>
+              <dl className="bid-totals bid-payments">
+                <div><dt>Deposit Due ({depositPct}%)</dt><dd data-testid="bid-deposit-due">{money(totals.deposit)}</dd></div>
+                <div><dt>Balance on Completion ({num(100 - depositPct)}%)</dt><dd data-testid="bid-balance">{money(totals.balance)}</dd></div>
+              </dl>
+              <p className="sr-only" aria-live="polite">Estimated total {money(totals.total)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="ec-panel bid-panel bid-gap">
+          <div className="ec-panel-head">
+            <h3>Scope, Terms &amp; Signatures</h3>
+            <span>04 / Proposal</span>
+          </div>
+          <div className="bid-field bid-terms">
+            <label htmlFor="bid-terms">Scope of Work / Terms &amp; Conditions</label>
+            <textarea id="bid-terms" rows={7} maxLength={6000} value={terms}
+              onChange={(event) => setTermsOverride(event.target.value)} />
+            {termsOverride !== null && (
+              <div><button type="button" className="bid-btn" onClick={() => setTermsOverride(null)}>Reset Default Terms</button></div>
             )}
+          </div>
+          <div className="bid-two-col bid-signatures">
+            <div className="bid-signature-card">
+              <h4 className="bid-subtitle">Client Signature &amp; Date</h4>
+              <div className="bid-fields">
+                <div className="bid-field">
+                  <label htmlFor="bid-client-signer">Client Printed Name</label>
+                  <input id="bid-client-signer" type="text" maxLength={200} placeholder={job.customer || "Client name"}
+                    value={job.clientSigner} onChange={(event) => updateJob("clientSigner", event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor="bid-client-date">Client Signature Date</label>
+                  <input id="bid-client-date" type="date" value={job.clientSignDate}
+                    onChange={(event) => updateJob("clientSignDate", event.target.value)} />
+                </div>
+              </div>
+            </div>
+            <div className="bid-signature-card">
+              <h4 className="bid-subtitle">Contractor Signature &amp; Date</h4>
+              <div className="bid-fields">
+                <div className="bid-field">
+                  <label htmlFor="bid-contractor-signer">Contractor Printed Name</label>
+                  <input id="bid-contractor-signer" type="text" maxLength={200} placeholder={profile.company || "Contractor name"}
+                    value={job.contractorSigner} onChange={(event) => updateJob("contractorSigner", event.target.value)} />
+                </div>
+                <div className="bid-field">
+                  <label htmlFor="bid-contractor-date">Contractor Signature Date</label>
+                  <input id="bid-contractor-date" type="date" value={job.contractorSignDate}
+                    onChange={(event) => updateJob("contractorSignDate", event.target.value)} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <p className="ec-help">The printed proposal includes signature and date lines for the client and contractor.</p>
 
-            <table className="ec-table">
-              <caption className="sr-only">Itemized estimate for {project.label}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Category &amp; basis</th>
-                  <th scope="col">Qty</th>
-                  <th scope="col">Unit rate</th>
-                  <th scope="col">Subtotal</th>
-                </tr>
-              </thead>
+          {(invalidLines || invalidPercentages || invalidDates) && (
+            <p className="ec-help ec-error" role="alert">
+              {invalidDates
+                ? "The valid-until date must be on or after the bid date."
+                : "Enter a description for every line item, non-negative quantities and rates, and percentages from 0 to 100."}
+            </p>
+          )}
+
+          <div className="bid-actions bid-final-actions">
+            <button type="button" className="bid-btn bid-primary" onClick={saveBid} disabled={!canUse}>Save Bid</button>
+            <button type="button" className="bid-btn bid-primary ec-print-proposal" onClick={handlePrint} disabled={!canUse}>Print / Save PDF</button>
+            <button type="button" className="bid-btn" onClick={handleCopy} disabled={!canUse}>
+              <span aria-live="polite">{copyState === "copied" ? "Copied!" : "Copy Detailed Bid"}</span>
+            </button>
+            <button type="button" className="bid-btn" onClick={handleExport} disabled={!canUse}>Export CSV</button>
+          </div>
+          {copyState === "failed" && (
+            <div className="ec-copy-fallback">
+              <p role="alert">Could not copy automatically. Select and copy the bid below.</p>
+              <textarea readOnly value={text} aria-label="Plain-text bid" onFocus={(event) => event.target.select()} />
+            </div>
+          )}
+          <p className="ec-disclaimer">
+            Default figures are planning estimates and can be customized to local supplier and labor rates.
+            Review the proposal before sending it to your client.
+          </p>
+        </div>
+
+        <div className="ec-panel bid-panel bid-gap" data-testid="saved-bids">
+          <div className="ec-panel-head">
+            <h3>Saved Bids ({savedBids.length})</h3>
+            <button type="button" className="bid-btn" onClick={startNewBid}>+ New Bid</button>
+          </div>
+          <p className="ec-help" role="status" data-testid="bid-message">{message || "Saved bids are stored only in this browser. Save your current bid before loading another or starting a new one."}</p>
+          {savedBids.length === 0 ? (
+            <p className="ec-help bid-empty-saved">No saved bids yet. Complete a bid and select Save Bid.</p>
+          ) : (
+            <ul className="bid-saved-list">
+              {savedBids.map((bid) => (
+                <li key={bid.id} className={bid.id === activeId ? "is-active" : ""} data-testid="saved-bid">
+                  <div className="bid-saved-info">
+                    <strong>{bid.job.customer || projects[bid.projectId].label}</strong>
+                    <span>{bid.job.bidNumber} · {projects[bid.projectId].label} · {displayDate(bid.job.bidDate)}</span>
+                    {bid.job.address && <span>{bid.job.address}</span>}
+                    <strong className="bid-saved-total">{money(bid.total)}</strong>
+                  </div>
+                  <div className="bid-actions">
+                    {deleteId === bid.id ? (
+                      <>
+                        <button type="button" className="bid-btn bid-danger" onClick={() => deleteBid(bid.id)}>Confirm Delete</button>
+                        <button type="button" className="bid-btn" onClick={() => setDeleteId(null)}>Cancel</button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="button" className="bid-btn" onClick={() => loadBid(bid)}>Load</button>
+                        <button type="button" className="bid-btn" onClick={() => duplicateBid(bid)}>Duplicate</button>
+                        <button type="button" className="bid-btn bid-danger" onClick={() => setDeleteId(bid.id)}>Delete</button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      {mounted && createPortal(
+        <div className="bid-print-root">
+          <article className="bid-proposal">
+            <header className="bid-proposal-header">
+              <div className="bid-proposal-company">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {profile.logo && <img src={profile.logo} alt="" />}
+                <div>
+                  <h1>{profile.company || "Contractor Proposal"}</h1>
+                  {(profile.phone || profile.email) && <p>{[profile.phone, profile.email].filter(Boolean).join("  |  ")}</p>}
+                  {profile.address && <p>{profile.address}</p>}
+                  {profile.license && <p>License #: {profile.license}</p>}
+                </div>
+              </div>
+              <div className="bid-proposal-meta">
+                <h2>PROPOSAL</h2>
+                <p><strong>Bid #:</strong> {job.bidNumber || "—"}</p>
+                <p><strong>Bid Date:</strong> {displayDate(job.bidDate)}</p>
+                <p><strong>Valid Until:</strong> {displayDate(job.validUntil)}</p>
+              </div>
+            </header>
+            <div className="bid-proposal-info">
+              <div>
+                <h3>Prepared For</h3>
+                <p><strong>{job.customer || "—"}</strong></p>
+                {job.address && <p>{job.address}</p>}
+                {job.phone && <p>{job.phone}</p>}
+                {job.email && <p>{job.email}</p>}
+              </div>
+              <div>
+                <h3>Project</h3>
+                <p><strong>{project.label}</strong></p>
+                <p>{measurement}</p>
+                <p>{project.tiers[tier]}</p>
+                <p>{pitches[pitch].label} · {storiesOptions[stories].label} · {wastePct}% material waste</p>
+              </div>
+            </div>
+            <table className="bid-proposal-table">
+              <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Unit Rate</th><th>Line Total</th></tr></thead>
               <tbody>
-                {estimate.lines.map((line) => (
-                  <tr key={line.label}>
-                    <th scope="row">
-                      <span className="ec-line-label">{line.label}</span>
-                      {!line.details && <span className="ec-basis">{line.basis}</span>}
-                      {line.details && (
-                        <ul className="ec-details">
-                          {line.details.map((detail) => (
-                            <li key={detail.label}>
-                              <span>
-                                <span className="ec-detail-name">{detail.label}</span>
-                                <span className="ec-detail-basis">{detail.basis}</span>
-                              </span>
-                              <span className="ec-detail-amount">{money(detail.amount)}</span>
-                            </li>
-                          ))}
-                        </ul>
+                {lines.map((line) => (
+                  <tr key={line.id}>
+                    <td>
+                      <strong>{line.description}</strong>
+                      {line.details && line.details.length > 0 && (
+                        <div className="bid-proposal-detail">{line.details.filter((d) => d.amount > 0).map((d) => d.label).join(", ")}</div>
                       )}
-                    </th>
-                    <td data-label="Qty">{lineQty(line.label, area, waste, projectId)}</td>
-                    <td data-label="Unit rate">{lineRate(line.label, line.amount, area, waste, projectId)}</td>
-                    <td data-label="Subtotal">{money(line.amount)}</td>
+                    </td>
+                    <td>{formatNumber(safeNumber(line.qty))}</td>
+                    <td>{line.unit}</td>
+                    <td>{formatRate(safeNumber(line.rate))}</td>
+                    <td>{money(lineTotal(line))}</td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr className="ec-subtotal">
-                  <th scope="row">Direct Job Cost Subtotal</th>
-                  <td />
-                  <td />
-                  <td>{money(estimate.subtotal)}</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <span className="ec-line-label">Overhead &amp; Profit Margin ({area > 0 ? margin : 0}%)</span>
-                    <span className="ec-basis">{margin}% × {money(estimate.subtotal)} direct job cost</span>
-                  </th>
-                  <td data-label="Qty">{area > 0 ? 1 : 0}</td>
-                  <td data-label="Unit rate">{area > 0 ? margin : 0}%</td>
-                  <td data-label="Subtotal">{money(estimate.overhead)}</td>
-                </tr>
-              </tfoot>
             </table>
-
-            <div className="ec-total">
-              <span>Estimated Job Total</span>
-              <strong data-testid="estimate-total">{money(estimate.total)}</strong>
+            <div className="bid-proposal-summary">
+              <dl>
+                {summaryRows.map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{money(value)}</dd></div>
+                ))}
+                <div className="bid-proposal-grand"><dt>Grand Total</dt><dd>{money(totals.total)}</dd></div>
+                <div><dt>Deposit Due ({depositPct}%)</dt><dd>{money(totals.deposit)}</dd></div>
+                <div><dt>Balance on Completion</dt><dd>{money(totals.balance)}</dd></div>
+              </dl>
             </div>
-
-            <div className={`ec-metrics${project.roof ? "" : " ec-metrics-two"}`}>
-              <div>
-                <span>Low–High Market Range (±8%)</span>
-                <strong>{money(estimate.low)} – {money(estimate.high)}</strong>
-              </div>
-              <div>
-                <span>{projectId === "gutters" ? "Per Linear Ft Rate" : "Per Sq Ft Rate"}</span>
-                <strong>{money(projectId === "gutters" ? estimate.perSqFt * 12 : estimate.perSqFt)}</strong>
-              </div>
-              {project.roof && (
-                <div>
-                  <span>Cost per Roofing Square</span>
-                  <strong>{money(estimate.perSquare)}</strong>
-                </div>
-              )}
-            </div>
-
-            <p className="sr-only" aria-live="polite">Estimated total {money(estimate.total)}</p>
-
-            <button className="ec-copy" type="button" onClick={handleCopy} disabled={!areaValid}>
-              <span aria-live="polite">{copyState === "copied" ? "Copied!" : "Copy Detailed Estimate"}</span>
-            </button>
-            {copyState === "failed" && (
-              <div className="ec-copy-fallback">
-                <p role="alert">Could not copy automatically. Select and copy the estimate below.</p>
-                <textarea readOnly value={text} aria-label="Plain-text estimate" onFocus={(event) => event.target.select()} />
-              </div>
+            {terms.trim() && (
+              <section className="bid-proposal-terms">
+                <h3>Scope of Work / Terms &amp; Conditions</h3>
+                <p>{terms}</p>
+              </section>
             )}
-            <button className="ec-copy ec-print" type="button" onClick={handlePrint} disabled={!areaValid}>
-              Print / Save PDF
-            </button>
-            <p className="ec-disclaimer">
-              These figures are planning estimates and can be customized to local supplier and labor rates.
-              Obtain an on-site quote before starting work.
-            </p>
-          </div>
-        </div>
-      </div>
+            <section className="bid-proposal-signatures">
+              <div>
+                <div className="bid-proposal-signline">Client Signature</div>
+                <p>{job.clientSigner || job.customer || "\u00a0"}</p>
+                <div className="bid-proposal-date">Date: {job.clientSignDate ? displayDate(job.clientSignDate) : ""}</div>
+              </div>
+              <div>
+                <div className="bid-proposal-signline">Contractor Signature</div>
+                <p>{job.contractorSigner || profile.company || "\u00a0"}</p>
+                <div className="bid-proposal-date">Date: {job.contractorSignDate ? displayDate(job.contractorSignDate) : ""}</div>
+              </div>
+            </section>
+          </article>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 }
@@ -798,17 +1560,4 @@ function lineQuantity(label: string, area: number, waste: number, projectId: Pro
     qty: label === "Primary Materials" ? qty * (1 + waste) : qty,
     unit: gutter ? "lin ft" : "sq ft",
   };
-}
-
-function lineQty(label: string, area: number, waste: number, projectId: ProjectId) {
-  if (label.startsWith("Permits")) return area > 0 ? "1 job" : "0";
-  if (label === "Demolition & Disposal") return area > 0 ? "1 job" : "0";
-  const { qty, unit } = lineQuantity(label, area, waste, projectId);
-  return num(qty) + " " + unit;
-}
-
-function lineRate(label: string, amount: number, area: number, waste: number, projectId: ProjectId) {
-  if (label.startsWith("Permits") || label === "Demolition & Disposal") return money(amount);
-  const { qty, unit } = lineQuantity(label, area, waste, projectId);
-  return money(qty > 0 ? amount / qty : 0) + "/" + unit;
 }
