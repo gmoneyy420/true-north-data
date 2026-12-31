@@ -1108,6 +1108,8 @@ export const STATE_COVERAGE: StateCoverage[] = [
       "Milwaukee",
       "Madison",
       "Green Bay",
+      "Eau Claire",
+      "Wausau",
       "Racine"
     ],
     "localPermits": [

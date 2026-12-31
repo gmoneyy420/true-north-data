@@ -40,6 +40,51 @@ const LABEL_NUDGE: Record<string, [number, number]> = {
   HI: [0, 0],
 };
 
+// Verified Wisconsin regional aggregates (counts only, no names or street addresses), computed from
+// /workspace/consumer-property-datasets and /workspace/true-north-data-site/src/data/wisconsin_commercial_summary_by_county.json.
+const WI_REGIONS: {
+  id: string;
+  title: string;
+  counties: string;
+  cities: string[];
+  stats: { label: string; value: number }[];
+  note: string;
+}[] = [
+  {
+    id: "eau-claire-chippewa-valley",
+    title: "Eau Claire & Chippewa Valley",
+    counties: "Eau Claire, Chippewa & Dunn Counties",
+    cities: ["Eau Claire", "Altoona", "Chippewa Falls", "Menomonie"],
+    stats: [
+      { label: "Eau Claire County residential permits", value: 930 },
+      { label: "Eau Claire & Chippewa residential homeowner records", value: 64201 },
+      { label: "Eau Claire & Chippewa storm-hit homeowner records", value: 47048 },
+      { label: "New movers, Oct-Nov 2026 (3 counties)", value: 548 },
+      { label: "Foreclosure & estate transfer triggers (3 counties)", value: 71 },
+      { label: "NOAA hail & wind events 2025-2026 (3 counties)", value: 33 },
+      { label: "Housing units (Census, 25 ZIP codes)", value: 96118 },
+      { label: "Commercial parcels (3 counties)", value: 7326 },
+    ],
+    note: "Every ZIP code in Eau Claire, Chippewa, and Dunn Counties recorded severe storm events in 2025-2026.",
+  },
+  {
+    id: "wausau-central-wi",
+    title: "Wausau & Central WI",
+    counties: "Marathon, Portage & Wood Counties",
+    cities: ["Wausau", "Weston", "Schofield", "Rothschild", "Stevens Point", "Marshfield"],
+    stats: [
+      { label: "New movers, Oct-Nov 2026 (3 counties)", value: 695 },
+      { label: "Foreclosure & estate transfer triggers (3 counties)", value: 106 },
+      { label: "NOAA hail & wind events 2025-2026 (3 counties)", value: 68 },
+      { label: "Housing units (Census, 39 ZIP codes)", value: 123927 },
+      { label: "Owner-occupied housing units (Census)", value: 83476 },
+      { label: "Housing units built before 2000 (Census)", value: 97583 },
+      { label: "Commercial parcels (3 counties)", value: 9057 },
+    ],
+    note: "Every ZIP code in Marathon, Portage, and Wood Counties recorded severe storm events in 2025-2026. Also covered by the statewide Wisconsin new-mover feed.",
+  },
+];
+
 const VIEW_W = 975;
 const VIEW_H = 610;
 
@@ -285,6 +330,38 @@ export function TriggerSignalsMap() {
                 ))}
               </ul>
             </div>
+
+            {state.code === "WI" && (
+              <div className="tsm-block tsm-wi-feeds" id="wisconsin-live-feeds">
+                <p className="tsm-block-label">Wisconsin live data feeds by region</p>
+                <div className="tsm-wi-regions">
+                  {WI_REGIONS.map((region) => (
+                    <article className="tsm-wi-region" key={region.id} data-region={region.id}>
+                      <h4>{region.title}</h4>
+                      <p className="tsm-wi-counties">{region.counties}</p>
+                      <ul className="tsm-cities tsm-wi-cities">
+                        {region.cities.map((city) => (
+                          <li key={city}>{city}</li>
+                        ))}
+                      </ul>
+                      <dl className="tsm-wi-stats">
+                        {region.stats.map((item) => (
+                          <div key={item.label}>
+                            <dt>{item.label}</dt>
+                            <dd>{fmt(item.value)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p className="tsm-wi-note">{region.note}</p>
+                    </article>
+                  ))}
+                </div>
+                <p className="tsm-wi-note">
+                  Statewide Wisconsin feeds: 15,292 new movers (Oct-Nov 2026, all 72 counties) and 175,865 commercial parcels.
+                  Aggregate coverage only.
+                </p>
+              </div>
+            )}
 
             <div className="tsm-block">
               <p className="tsm-block-label">Active trigger signals</p>

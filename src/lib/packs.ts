@@ -212,7 +212,7 @@ export type DeliveryCadence = (typeof DELIVERY_CADENCES)[number];
 export const ORDER_STATUSES = ["new", "invoiced", "paid", "delivered"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-export const METRO_OPTION = "Eau Claire–Chippewa Area";
+export const AREA_OPTION = "Eau Claire–Chippewa Area";
 
 export const BROKER_LICENSE_TYPES = [
   "internal-enterprise",
@@ -348,7 +348,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your exclusive, consented homeowner quote leads (5 per month) are delivered weekly by email/CSV as requests arrive in your service area.`,
     kind: "lead",
   },
-  "trigger-single-metro": {
+  "trigger-single-region": {
     name: "Residential Permits & Recent Homebuyers — Single Region (Weekly)",
     price: "$39/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the region you want (Eau Claire County WI residential permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits). Your weekly CSV is emailed within 1 business day.`,
@@ -360,7 +360,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly homeowner intent feed (residential permits and recent homebuyers across the current coverage area) is emailed within 1 business day, then weekly.`,
     kind: "trigger",
   },
-  "nationwide-single-metro": {
+  "nationwide-single-region": {
     name: "Single Region Weekly",
     price: "$31.20/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the region or county you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
@@ -378,7 +378,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",
   },
-  "5-region-metro-weekly": {
+  "5-region-weekly-legacy": {
     name: "5-Region Weekly",
     price: "$9.99/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the 5 regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,

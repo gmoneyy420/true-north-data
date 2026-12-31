@@ -1,7 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { copyText } from "@/lib/inquiryMailto";
+import {
+  DAMAGE_LEVELS,
+  PHOTO_VIEWS,
+  REFERENCE_SCALES,
+  estimateFromPhoto,
+  extractFeatures,
+  loadImage,
+  makeDemoPhoto,
+  suggestedDamage,
+  wasteFactor,
+  type DamageSeverity,
+  type PhotoEstimate,
+  type PhotoView,
+  type ReferenceScale,
+} from "@/lib/photoEstimate";
 
 type ProjectId = "roof" | "storm" | "siding" | "gutters" | "full";
 type Tier = 0 | 1 | 2;
@@ -125,7 +140,17 @@ const storiesOptions: Record<StoriesId, { label: string; factor: number }> = {
 const tierLabor = [1, 1.1, 1.35];
 
 
-type Line = { label: string; basis: string; amount: number; details?: Line[] };
+type Line = { label: string; basis: string; amount: number; qty?: string; rate?: string; details?: Line[] };
+
+type JobPhoto = {
+  id: string;
+  name: string;
+  url: string;
+  view: PhotoView;
+  status: "analyzing" | "done" | "error";
+  estimate?: PhotoEstimate;
+  error?: string;
+};
 
 const cents = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -148,11 +173,29 @@ export function EstimateCalculator() {
     permits: true,
   });
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [photos, setPhotos] = useState<JobPhoto[]>([]);
+  const [reference, setReference] = useState<ReferenceScale>("door");
+  const [damage, setDamage] = useState<DamageSeverity>("none");
+  const [damageTouched, setDamageTouched] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [photoArea, setPhotoArea] = useState<number | null>(null);
+  const [areaSource, setAreaSource] = useState<"manual" | "photo">("manual");
+  const fileInput = useRef<HTMLInputElement | null>(null);
+  const photosRef = useRef<JobPhoto[]>([]);
+  photosRef.current = photos;
   const timer = useRef<number | null>(null);
 
   useEffect(() => () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
   }, []);
+
+  const analyzed = photos.filter((photo) => photo.status === "done" && photo.estimate);
+  const analyzing = photos.some((photo) => photo.status === "analyzing");
+  const complexity = analyzed.length
+    ? analyzed.reduce((sum, photo) => sum + (photo.estimate?.features.roofEdgeDensity ?? 0), 0) / analyzed.length
+    : 0;
+  const wastePct = analyzed.length ? wasteFactor(pitch, damage, complexity) : 10;
+  const waste = wastePct / 100;
 
   const project = projects[projectId];
   const parsedArea = Number(areaInput);
@@ -165,7 +208,6 @@ export function EstimateCalculator() {
   const estimate = useMemo(() => {
     const p = projects[projectId];
     const squares = area / 100;
-    const waste = 0.1;
     const orderedArea = area * (1 + waste);
     const gutterLength = area / 12;
     const gutterCost = projects.gutters.materials[tier] * 12;
@@ -176,7 +218,7 @@ export function EstimateCalculator() {
     if (projectId === "gutters") {
       materialBasis = `${p.tiers[tier]} · ${num(gutterLength)} linear ft`;
     }
-    materialBasis += ` + 10% waste · ${money(projectId === "gutters" ? gutterCost : p.materials[tier])}/${projectId === "gutters" ? "linear ft" : "sq ft"}`;
+    materialBasis += ` + ${wastePct}% waste · ${money(projectId === "gutters" ? gutterCost : p.materials[tier])}/${projectId === "gutters" ? "linear ft" : "sq ft"}`;
 
     const primaryDetails: Line[] = [];
     if (projectId === "full") {
@@ -320,7 +362,29 @@ export function EstimateCalculator() {
       perSqFt: total / area,
       perSquare: total / squares,
     };
-  }, [projectId, area, tier, pitch, stories, margin, addons]);
+  }, [projectId, area, tier, pitch, stories, margin, addons, waste, wastePct]);
+
+  const inspectionNotes = useMemo(() => {
+    if (!analyzed.length) return [] as string[];
+    const notes: string[] = [];
+    const views = Array.from(new Set(analyzed.map((photo) => PHOTO_VIEWS[photo.view].label)));
+    notes.push(`Photo Inspection: ${analyzed.length} job photo${analyzed.length === 1 ? "" : "s"} analyzed on this device (${views.join(", ")}).`);
+    const avg = (pick: (e: PhotoEstimate) => number) =>
+      analyzed.reduce((sum, photo) => sum + pick(photo.estimate as PhotoEstimate), 0) / analyzed.length;
+    notes.push(
+      `Surface coverage: structure fills about ${Math.round(avg((e) => e.features.structureShare) * 100)}% of the frame; sky ${Math.round(avg((e) => e.features.skyShare) * 100)}%, vegetation and lawn ${Math.round(avg((e) => e.features.vegetationShare) * 100)}%.`,
+    );
+    notes.push(
+      `Edge & texture analysis: ${complexity > 0.16 ? "complex roof lines, valleys, or multiple facets detected" : complexity > 0.09 ? "moderate roof-line complexity detected" : "simple roof lines detected"} (edge density ${(complexity * 100).toFixed(1)}%).`,
+    );
+    notes.push(
+      `Reference scale calibration: ${REFERENCE_SCALES[reference].label}. ${storiesOptions[stories].label}, ${pitches[pitch].label} pitch.`,
+    );
+    notes.push(`Damage severity: ${DAMAGE_LEVELS[damage].label}. Recommended waste factor ${wastePct}%.`);
+    if (photoArea) notes.push(`Photo-estimated area: ${num(photoArea)} sq ft${areaSource === "photo" ? " (applied to this estimate)" : " (manual area currently applied)"}.`);
+    notes.push("Photo estimates are planning figures from image proportions and the selected reference scale. Confirm with an on-site measurement.");
+    return notes;
+  }, [analyzed, complexity, reference, stories, pitch, damage, wastePct, photoArea, areaSource]);
 
   const text = useMemo(() => {
     const out = [
@@ -332,6 +396,13 @@ export function EstimateCalculator() {
       `Material Tier: ${project.tiers[tier]}`,
       `Roof Pitch / Job Complexity: ${pitches[pitch].label}`,
       `Stories: ${storiesOptions[stories].label}`,
+      `Waste Factor: ${wastePct}%`,
+      ...(analyzed.length
+        ? [
+            `Photo Estimate: ${analyzed.length} job photo${analyzed.length === 1 ? "" : "s"} analyzed · Damage severity: ${DAMAGE_LEVELS[damage].label}`,
+            ...inspectionNotes,
+          ]
+        : []),
       "",
       "ITEMIZED COSTS",
     ];
@@ -357,7 +428,7 @@ export function EstimateCalculator() {
     if (project.roof) out.push(`Cost per Roofing Square: ${money(estimate.perSquare)}`);
     out.push("", "Planning estimates only. Customize to local supplier and labor rates. Not a binding quote.");
     return out.join("\n");
-  }, [project, projectId, area, tier, pitch, stories, estimate, margin, addons]);
+  }, [project, projectId, area, tier, pitch, stories, estimate, margin, addons, wastePct, analyzed.length, damage]);
 
   useEffect(() => {
     setCopyState("idle");
@@ -369,6 +440,146 @@ export function EstimateCalculator() {
     setCopyState(ok ? "copied" : "failed");
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopyState("idle"), 3000);
+  }
+
+
+
+  function applyArea(value: number, source: "manual" | "photo") {
+    const next = Math.min(MAX_AREA, Math.max(MIN_AREA, Math.round(value)));
+    setArea(next);
+    setAreaInput(String(next));
+    setAreaSource(source);
+  }
+
+  function areaForPhoto(estimate: PhotoEstimate, id: ProjectId) {
+    if (id === "siding") return estimate.wallSqFt;
+    return estimate.roofSqFt;
+  }
+
+  function combinedPhotoArea(list: JobPhoto[], id: ProjectId) {
+    const done = list.filter((photo) => photo.status === "done" && photo.estimate);
+    if (!done.length) return null;
+    // Prefer the most reliable views: aerial first, then elevations, then close-ups.
+    const weight: Record<PhotoView, number> = { aerial: 3, front: 2, side: 2, gutter: 1, damage: 1 };
+    let total = 0;
+    let weights = 0;
+    for (const photo of done) {
+      const w = weight[photo.view];
+      total += areaForPhoto(photo.estimate as PhotoEstimate, id) * w;
+      weights += w;
+    }
+    return Math.round(total / weights);
+  }
+
+  async function analyzePhoto(id: string, url: string, view: PhotoView) {
+    try {
+      const image = await loadImage(url);
+      const features = extractFeatures(image);
+      const settings = { reference, stories, pitch };
+      const estimate = estimateFromPhoto(features, view, settings.reference, settings.stories, settings.pitch);
+      // Keep the analyzing step visible briefly so the progress state is readable.
+      await new Promise((resolve) => window.setTimeout(resolve, 650));
+      setPhotos((current) => current.map((photo) => (photo.id === id ? { ...photo, status: "done", estimate } : photo)));
+    } catch (error) {
+      setPhotos((current) =>
+        current.map((photo) =>
+          photo.id === id ? { ...photo, status: "error", error: error instanceof Error ? error.message : "Could not analyze this photo." } : photo,
+        ),
+      );
+    }
+  }
+
+  function defaultView(): PhotoView {
+    if (projectId === "siding") return "front";
+    if (projectId === "gutters") return "gutter";
+    if (projectId === "storm") return "damage";
+    return "aerial";
+  }
+
+  function addFiles(files: FileList | File[]) {
+    const images = Array.from(files).filter((file) => file.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name));
+    if (!images.length) return;
+    const view = defaultView();
+    const added: JobPhoto[] = images.slice(0, 12).map((file, index) => ({
+      id: `${Date.now()}-${index}-${Math.random().toString(36).slice(2, 8)}`,
+      name: file.name || `Job photo ${index + 1}`,
+      url: URL.createObjectURL(file),
+      view,
+      status: "analyzing",
+    }));
+    setPhotos((current) => [...current, ...added]);
+    for (const photo of added) void analyzePhoto(photo.id, photo.url, photo.view);
+  }
+
+  async function loadDemoPhoto() {
+    const blob = await makeDemoPhoto();
+    const file = new File([blob], "demo-job-photo.jpg", { type: "image/jpeg" });
+    const view: PhotoView = "front";
+    const photo: JobPhoto = {
+      id: `demo-${Date.now()}`,
+      name: "Demo job photo (front elevation)",
+      url: URL.createObjectURL(file),
+      view,
+      status: "analyzing",
+    };
+    setPhotos((current) => [...current, photo]);
+    void analyzePhoto(photo.id, photo.url, photo.view);
+  }
+
+  function removePhoto(id: string) {
+    setPhotos((current) => {
+      const target = current.find((photo) => photo.id === id);
+      if (target) URL.revokeObjectURL(target.url);
+      return current.filter((photo) => photo.id !== id);
+    });
+  }
+
+  function changePhotoView(id: string, view: PhotoView) {
+    setPhotos((current) =>
+      current.map((photo) =>
+        photo.id === id && photo.estimate
+          ? { ...photo, view, estimate: estimateFromPhoto(photo.estimate.features, view, reference, stories, pitch) }
+          : { ...photo, view },
+      ),
+    );
+  }
+
+  // Re-estimate every analyzed photo when calibration, stories, or pitch change.
+  useEffect(() => {
+    setPhotos((current) =>
+      current.map((photo) =>
+        photo.estimate
+          ? { ...photo, estimate: estimateFromPhoto(photo.estimate.features, photo.view, reference, stories, pitch) }
+          : photo,
+      ),
+    );
+  }, [reference, stories, pitch]);
+
+  // Feed the photo-estimated square footage into the breakdown whenever analysis finishes or inputs change.
+  const analyzedKey = photos.map((photo) => `${photo.id}:${photo.status}:${photo.view}:${photo.estimate?.roofSqFt ?? ""}:${photo.estimate?.wallSqFt ?? ""}`).join("|");
+  useEffect(() => {
+    const next = combinedPhotoArea(photos, projectId);
+    setPhotoArea(next);
+    if (next !== null) applyArea(next, "photo");
+    if (!damageTouched) {
+      const done = photos.filter((photo) => photo.status === "done" && photo.estimate);
+      if (done.length) setDamage(suggestedDamage(done.map((photo) => (photo.estimate as PhotoEstimate).features)));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [analyzedKey, projectId]);
+
+  useEffect(() => () => {
+    for (const photo of photosRef.current) URL.revokeObjectURL(photo.url);
+  }, []);
+
+  function onDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setDragging(false);
+    if (event.dataTransfer?.files?.length) addFiles(event.dataTransfer.files);
+  }
+
+  function handlePrint() {
+    window.print();
   }
 
   function syncAreaBlur() {
@@ -393,6 +604,157 @@ export function EstimateCalculator() {
             Build an exterior project estimate and see every material, labor, and overhead cost.
             Adjust the scope to update your breakdown instantly.
           </p>
+        </div>
+
+        <div
+          className={`ec-photo${dragging ? " is-dragging" : ""}`}
+          onDragOver={(event) => {
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={onDrop}
+        >
+          <div className="ec-panel-head">
+            <h3>Job Photo Upload &amp; AI Sq Ft Estimator</h3>
+            <span>Photo-based estimate</span>
+          </div>
+          <p className="ec-photo-intro">
+            Upload one or more jobsite photos of the roof, siding, or exterior. Photos are analyzed on your device to estimate
+            total square footage, roofing squares, and waste factor, then feed the detailed job breakdown below.
+          </p>
+          <div className="ec-dropzone">
+            <input
+              ref={fileInput}
+              id="ec-photo-input"
+              className="ec-photo-input"
+              type="file"
+              accept="image/*"
+              multiple
+              capture="environment"
+              onChange={(event) => {
+                if (event.target.files) addFiles(event.target.files);
+                event.target.value = "";
+              }}
+            />
+            <div className="ec-dropzone-copy">
+              <strong>Drag &amp; drop job photos here</strong>
+              <span>or tap to use your iPhone camera or photo library</span>
+            </div>
+            <div className="ec-dropzone-actions">
+              <button type="button" className="ec-photo-btn ec-photo-btn-primary" onClick={() => fileInput.current?.click()}>
+                Upload Job Photo
+              </button>
+              <button type="button" className="ec-photo-btn" onClick={() => void loadDemoPhoto()}>
+                Try Demo Photo
+              </button>
+            </div>
+          </div>
+
+          <div className="ec-photo-settings">
+            <div className="ec-field">
+              <label className="ec-label" htmlFor="ec-reference">Reference Scale Calibration</label>
+              <select id="ec-reference" value={reference} onChange={(event) => setReference(event.target.value as ReferenceScale)}>
+                {(Object.keys(REFERENCE_SCALES) as ReferenceScale[]).map((id) => (
+                  <option key={id} value={id}>{REFERENCE_SCALES[id].label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="ec-field">
+              <label className="ec-label" htmlFor="ec-damage">Damage Severity</label>
+              <select
+                id="ec-damage"
+                value={damage}
+                onChange={(event) => {
+                  setDamage(event.target.value as DamageSeverity);
+                  setDamageTouched(true);
+                }}
+              >
+                {(Object.keys(DAMAGE_LEVELS) as DamageSeverity[]).map((id) => (
+                  <option key={id} value={id}>{DAMAGE_LEVELS[id].label}</option>
+                ))}
+              </select>
+            </div>
+            <p className="ec-help">Stories and roof pitch from Project Details are included in the photo estimate.</p>
+          </div>
+
+          {photos.length > 0 && (
+            <ul className="ec-photo-list" aria-label="Uploaded job photos">
+              {photos.map((photo) => (
+                <li key={photo.id} className={`ec-photo-chip is-${photo.status}`}>
+                  <img src={photo.url} alt={photo.name} />
+                  <div className="ec-photo-chip-body">
+                    <span className="ec-photo-name">{photo.name}</span>
+                    <label className="ec-photo-view">
+                      <span>Photo View</span>
+                      <select value={photo.view} onChange={(event) => changePhotoView(photo.id, event.target.value as PhotoView)} aria-label={`Photo view for ${photo.name}`}>
+                        {(Object.keys(PHOTO_VIEWS) as PhotoView[]).map((id) => (
+                          <option key={id} value={id}>{PHOTO_VIEWS[id].label}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <span className="ec-photo-status" data-testid="photo-status">
+                      {photo.status === "analyzing"
+                        ? "Analyzing Job Photos..."
+                        : photo.status === "error"
+                          ? photo.error
+                          : `${num(areaForPhoto(photo.estimate as PhotoEstimate, projectId))} sq ft · ${photo.estimate?.confidence} confidence`}
+                    </span>
+                  </div>
+                  <button type="button" className="ec-photo-remove" onClick={() => removePhoto(photo.id)} aria-label={`Remove ${photo.name}`}>
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {analyzing && (
+            <p className="ec-analyzing" role="status" aria-live="polite">
+              <span className="ec-spinner" aria-hidden="true" /> Analyzing Job Photos...
+            </p>
+          )}
+
+          {photoArea !== null && !analyzing && (
+            <div className="ec-photo-results" data-testid="photo-results">
+              <div className="ec-photo-metrics">
+                <div>
+                  <span>Estimated Total Sq Ft</span>
+                  <strong data-testid="photo-sqft">{num(photoArea)}</strong>
+                </div>
+                {project.roof && (
+                  <div>
+                    <span>Roofing Squares</span>
+                    <strong>{num(photoArea / 100)}</strong>
+                  </div>
+                )}
+                <div>
+                  <span>Waste Factor</span>
+                  <strong>{wastePct}%</strong>
+                </div>
+                <div>
+                  <span>Applied To Breakdown</span>
+                  <strong>{areaSource === "photo" ? `${num(area)} sq ft` : `${num(area)} sq ft (manual)`}</strong>
+                </div>
+              </div>
+              <div className="ec-tune" role="group" aria-label="Fine-tune estimated square footage">
+                <span className="ec-label">Fine-tune estimate</span>
+                <button type="button" onClick={() => applyArea(area * 0.9, "photo")}>-10%</button>
+                <button type="button" onClick={() => applyArea(area - 100, "photo")}>-100 sq ft</button>
+                <button type="button" onClick={() => applyArea(photoArea, "photo")}>Reset to photo</button>
+                <button type="button" onClick={() => applyArea(area + 100, "photo")}>+100 sq ft</button>
+                <button type="button" onClick={() => applyArea(area * 1.1, "photo")}>+10%</button>
+              </div>
+              <div className="ec-notes">
+                <p className="ec-label">Photo Inspection &amp; Scope Notes</p>
+                <ul>
+                  {inspectionNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="ec-grid">
@@ -439,6 +801,7 @@ export function EstimateCalculator() {
                     const value = Number(event.target.value);
                     setArea(value);
                     setAreaInput(String(value));
+                    setAreaSource("manual");
                   }}
                 />
                 <input
@@ -457,6 +820,7 @@ export function EstimateCalculator() {
                     const parsed = Number(value);
                     if (value.trim() !== "" && Number.isFinite(parsed) && parsed >= MIN_AREA && parsed <= MAX_AREA) {
                       setArea(parsed);
+                      setAreaSource("manual");
                     }
                   }}
                   onBlur={syncAreaBlur}
@@ -549,7 +913,7 @@ export function EstimateCalculator() {
 
           <div className="ec-panel ec-results">
             <div className="ec-panel-head">
-              <h3>Itemized Breakdown</h3>
+              <h3>Detailed Job Breakdown</h3>
               <span>02 / Live estimate</span>
             </div>
 
@@ -563,7 +927,9 @@ export function EstimateCalculator() {
               <thead>
                 <tr>
                   <th scope="col">Category &amp; basis</th>
-                  <th scope="col">Amount</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Unit rate</th>
+                  <th scope="col">Subtotal</th>
                 </tr>
               </thead>
               <tbody>
@@ -586,13 +952,17 @@ export function EstimateCalculator() {
                         </ul>
                       )}
                     </th>
-                    <td>{money(line.amount)}</td>
+                    <td data-label="Qty">{lineQty(line.label, area, waste, projectId)}</td>
+                    <td data-label="Unit rate">{lineRate(line.label, line.amount, area, waste, projectId)}</td>
+                    <td data-label="Subtotal">{money(line.amount)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr className="ec-subtotal">
                   <th scope="row">Direct Job Cost Subtotal</th>
+                  <td />
+                  <td />
                   <td>{money(estimate.subtotal)}</td>
                 </tr>
                 <tr>
@@ -600,13 +970,15 @@ export function EstimateCalculator() {
                     <span className="ec-line-label">Overhead &amp; Profit Margin ({margin}%)</span>
                     <span className="ec-basis">{margin}% × {money(estimate.subtotal)} direct job cost</span>
                   </th>
-                  <td>{money(estimate.overhead)}</td>
+                  <td data-label="Qty">1</td>
+                  <td data-label="Unit rate">{margin}%</td>
+                  <td data-label="Subtotal">{money(estimate.overhead)}</td>
                 </tr>
               </tfoot>
             </table>
 
             <div className="ec-total">
-              <span>Estimated Total</span>
+              <span>Estimated Job Total</span>
               <strong data-testid="estimate-total">{money(estimate.total)}</strong>
             </div>
 
@@ -616,7 +988,7 @@ export function EstimateCalculator() {
                 <strong>{money(estimate.low)} – {money(estimate.high)}</strong>
               </div>
               <div>
-                <span>Cost per Sq Ft</span>
+                <span>Per Sq Ft Rate</span>
                 <strong>{money(estimate.perSqFt)}</strong>
               </div>
               {project.roof && (
@@ -630,7 +1002,7 @@ export function EstimateCalculator() {
             <p className="sr-only" aria-live="polite">Estimated total {money(estimate.total)}</p>
 
             <button className="ec-copy" type="button" onClick={handleCopy} disabled={!areaValid}>
-              <span aria-live="polite">{copyState === "copied" ? "Copied!" : "Copy Itemized Breakdown"}</span>
+              <span aria-live="polite">{copyState === "copied" ? "Copied!" : "Copy Detailed Estimate"}</span>
             </button>
             {copyState === "failed" && (
               <div className="ec-copy-fallback">
@@ -638,6 +1010,9 @@ export function EstimateCalculator() {
                 <textarea readOnly value={text} aria-label="Plain-text estimate" onFocus={(event) => event.target.select()} />
               </div>
             )}
+            <button className="ec-copy ec-print" type="button" onClick={handlePrint} disabled={!areaValid}>
+              Print / Save PDF
+            </button>
             <p className="ec-disclaimer">
               These figures are planning estimates and can be customized to local supplier and labor rates.
               Obtain an on-site quote before starting work.
@@ -660,4 +1035,23 @@ function addonLabel(id: AddonId, projectId: ProjectId) {
     case "permits":
       return "Permit & Inspection Package";
   }
+}
+
+function lineQty(label: string, area: number, waste: number, projectId: ProjectId) {
+  if (label === "Primary Materials") {
+    if (projectId === "gutters") return `${num((area / 12) * (1 + waste))} lin ft`;
+    return `${num(area * (1 + waste))} sq ft`;
+  }
+  if (label.startsWith("Permits")) return "1 job";
+  return `${num(area)} sq ft`;
+}
+
+function lineRate(label: string, amount: number, area: number, waste: number, projectId: ProjectId) {
+  if (label.startsWith("Permits")) return money(amount);
+  if (label === "Primary Materials" && projectId === "gutters") {
+    const qty = (area / 12) * (1 + waste);
+    return `${money(qty > 0 ? amount / qty : 0)}/lin ft`;
+  }
+  const qty = label === "Primary Materials" ? area * (1 + waste) : area;
+  return `${money(qty > 0 ? amount / qty : 0)}/sq ft`;
 }

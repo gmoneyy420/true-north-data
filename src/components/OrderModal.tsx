@@ -10,7 +10,7 @@ import {
   BROKER_LICENSE_TYPES,
   CATALOG_OFFERS,
   CONTACT_EMAIL,
-  METRO_OPTION,
+  AREA_OPTION,
   type PackId,
 } from "@/lib/packs";
 
@@ -244,13 +244,13 @@ export function OrderModal({ packId, counties, initialCounty = "", onClose }: Or
                     name="county"
                     required
                     defaultValue={
-                      initialCounty === METRO_OPTION || counties.includes(initialCounty) ? initialCounty : ""
+                      initialCounty === AREA_OPTION || counties.includes(initialCounty) ? initialCounty : ""
                     }
                   >
                     <option value="" disabled>
                       Select a county or city
                     </option>
-                    <option value={METRO_OPTION}>{METRO_OPTION}</option>
+                    <option value={AREA_OPTION}>{AREA_OPTION}</option>
                     {counties.map((county) => (
                       <option key={county} value={county}>
                         {county}

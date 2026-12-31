@@ -3,7 +3,7 @@ import { sql } from "@/lib/db";
 import { loadCountySummaries } from "@/lib/loadData";
 import {
   CONTACT_EMAIL,
-  METRO_OPTION,
+  AREA_OPTION,
   BROKER_LICENSE_LABELS,
   isBrokerDelivery,
   isBrokerFormat,
@@ -101,7 +101,7 @@ export async function POST(request: Request) {
 
   if (pack.id === "single-county") {
     const { counties } = await loadCountySummaries();
-    const allowed = new Set([...counties.map((row) => row.county), METRO_OPTION]);
+    const allowed = new Set([...counties.map((row) => row.county), AREA_OPTION]);
     if (!allowed.has(county)) {
       return Response.json(
         { ok: false, error: "Please choose a Wisconsin county or the Eau Claire–Chippewa metro." },

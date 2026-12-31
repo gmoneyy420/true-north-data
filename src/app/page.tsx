@@ -14,9 +14,23 @@ export default async function HomePage() {
       <section className="mp-hero">
         <div className="mp-hero-map" aria-hidden="true" />
         <div className="mp-hero-inner">
-          <h1>
-            Contractor Trigger Lists, Stacked and Ready to Work
+          <div className="mp-hero-brand">
+            <svg className="mp-hero-compass" viewBox="0 0 64 96" aria-hidden="true" focusable="false">
+              <path d="M32 2 L38 40 L62 48 L38 56 L32 94 L26 56 L2 48 L26 40 Z" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="miter" />
+              <path d="M32 16 L35.5 44.5 L50 48 L35.5 51.5 L32 80 L28.5 51.5 L14 48 L28.5 44.5 Z" fill="#ffffff" />
+            </svg>
+            <div className="mp-hero-brand-text">
+              <p className="mp-hero-wordmark">True North</p>
+              <p className="mp-hero-wordmark-sub">Contractor Intelligence</p>
+            </div>
+          </div>
+          <h1 className="mp-hero-title">
+            <span className="mp-hero-line">The All-In-One</span>
+            <span className="mp-hero-line">Data + Lead</span>
+            <span className="mp-hero-line">Platform For</span>
+            <span className="mp-hero-line mp-hero-gold">Contractors</span>
           </h1>
+          <p className="mp-hero-tagline">Built for roofers, exterior remodelers &amp; storm restoration pros.</p>
           <p className="mp-hero-sub">
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.
           </p>

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Michroma, Orbitron, Space_Grotesk } from "next/font/google";
+import { Barlow_Condensed, JetBrains_Mono, Michroma, Orbitron, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const condensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-condensed",
+  display: "swap",
+});
 
 const display = Orbitron({
   subsets: ["latin"],
@@ -82,7 +90,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={[display.variable, wide.variable, sans.variable, mono.variable].join(" ")}>
+    <html lang="en" className={[condensed.variable, display.variable, wide.variable, sans.variable, mono.variable].join(" ")}>
       <head>
         <meta name="theme-color" content="#000000" />
       </head>
