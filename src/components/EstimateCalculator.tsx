@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from "react";
+import { EstimatorIntro } from "@/components/EstimatorIntro";
 import { copyText } from "@/lib/inquiryMailto";
 import {
   DAMAGE_LEVELS,
@@ -157,7 +158,7 @@ const money = (value: number) => currency.format(value);
 const num = (value: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 
-export function EstimateCalculator() {
+export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNode }) {
   const [projectId, setProjectId] = useState<ProjectId>("roof");
   const [area, setArea] = useState(0);
   const [areaInput, setAreaInput] = useState("");
@@ -613,23 +614,8 @@ export function EstimateCalculator() {
     <section className="ec-section" id="estimate-calculator" aria-labelledby="estimate-calculator-title">
       <div className="ec-bg" aria-hidden="true" />
       <div className="ec-inner">
-        <div className="ec-heading">
-          <div>
-            <p className="ec-eyebrow">Contractor planning tools</p>
-            <h2 id="estimate-calculator-title">Estimate Calculator</h2>
-          </div>
-          <p className="ec-intro">
-            Build an exterior project estimate and see every material, labor, and overhead cost.
-            Adjust the scope to update your breakdown instantly.
-          </p>
-        </div>
-
-        <p className="claim-callout">Contractor Intelligence turns every roof into a claim-ready package. Upload jobsite photos, get instant square footage, and generate a clean, line-item estimate that separates storm damage from wear and tear, so adjusters see exactly what you see.</p>
-
-        <div className="aerial-callout aerial-callout-estimate">
-          <h3>Aerial Roof Imaging &amp; Overhead Satellite Measurement</h3>
-          <p>Look up any property by address or GPS coordinates, view the overhead satellite image, and trace the roof edges to measure square footage — built right into Contractor Intelligence's Estimates tab. Use it alongside the jobsite photo calculator below to prepare your roof estimate.</p>
-        </div>
+        <EstimatorIntro />
+        {tradeSelector}
 
         <div
           className={`ec-photo${dragging ? " is-dragging" : ""}`}
@@ -965,7 +951,7 @@ export function EstimateCalculator() {
 
             {area <= 0 && (
               <p className="ec-help" data-testid="estimate-empty-prompt">
-                Enter roof details above to calculate live line-item pricing
+                Enter job details above to calculate live line-item pricing
               </p>
             )}
 

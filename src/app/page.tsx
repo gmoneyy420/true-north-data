@@ -1,5 +1,5 @@
 import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
-import { EstimateCalculator } from "@/components/EstimateCalculator";
+import { MultiTradeEstimator } from "@/components/MultiTradeEstimator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { McpConnector } from "@/components/McpConnector";
@@ -138,7 +138,7 @@ export default async function HomePage() {
 
       <MediaPricing />
 
-      <EstimateCalculator />
+      <MultiTradeEstimator />
 
       <section className="section" id="how-it-works">
         <div className="section-heading">

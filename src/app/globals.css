@@ -5624,3 +5624,37 @@ main > .mp-hero > .mp-hero-inner {
     z-index: 1;
   }
 }
+
+/* Multi-trade construction estimator */
+.ec-trade-selector { margin-bottom: 24px; }
+.ec-trade-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ec-trade-help { margin-top: -12px; }
+.ec-custom-list { display: grid; gap: 12px; }
+.ec-custom-item {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+}
+.ec-custom-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ec-section input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  border-radius: 8px;
+  background: #03070d;
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.95rem;
+}
+@media (max-width: 380px) {
+  .ec-custom-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  #estimate-calculator .ec-trade-selector { display: none !important; }
+}
+.ec-trade-pair > .ec-field { display: flex; flex-direction: column; }
+.ec-trade-pair > .ec-field input { margin-top: auto; }
