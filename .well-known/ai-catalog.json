@@ -1,0 +1,42 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "True North Data Services",
+    "identifier": "did:web:truenorthdata.pro",
+    "documentationUrl": "https://tnds-connector.apps.grok.bot",
+    "logoUrl": "https://truenorthdata.pro/apple-touch-icon.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:truenorthdata.pro:true-north-data-services:mcp",
+      "displayName": "True North Data",
+      "type": "application/mcp-server-card+json",
+      "description": "Search contractor property and weather triggers across All 50 US states and export results to CSV. Monthly plans: All 50 States Weekly for $19.99/mo and Enterprise Weekly for $39.99/mo.",
+      "url": "https://truenorthdata.pro/.well-known/mcp-server-card.json",
+      "version": "1.1.0",
+      "tags": [
+        "mcp",
+        "contractors",
+        "property",
+        "real estate",
+        "weather"
+      ],
+      "extensions": {
+        "pro.truenorthdata/subscription": {
+          "plans": [
+            {
+              "name": "All 50 States Weekly",
+              "price": "$19.99/mo"
+            },
+            {
+              "name": "Enterprise Weekly",
+              "price": "$39.99/mo"
+            }
+          ],
+          "support": "sales@truenorthdata.pro",
+          "privacyPolicy": "https://truenorthdata.pro/privacy"
+        }
+      }
+    }
+  ]
+}

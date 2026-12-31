@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "pro.truenorthdata/true-north-data-services",
+  "title": "True North Data",
+  "description": "Search contractor property and weather triggers across All 50 US states. Weekly plans & CSV export.",
+  "version": "1.1.0",
+  "websiteUrl": "https://truenorthdata.pro",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tnds-connector.apps.grok.bot/mcp",
+      "supportedProtocolVersions": [
+        "2025-06-18"
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. Send 'Bearer <paid API key>', or use X-API-Key instead. Plans: All 50 States Weekly $19.99/mo; Enterprise Weekly $39.99/mo.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-API-Key",
+          "description": "Optional paid API key for monthly subscribers. Alternative to the Authorization header; provide only one.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
