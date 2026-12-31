@@ -45,7 +45,7 @@ export function McpConnector() {
             Connect it once, then ask in plain English for aging roofs, GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs, aging HVAC, code violations,
             long-tenure owners, tax-delinquent properties, and the rest of the nationwide trigger catalog.
           </p>
-          <p className="tn-lead">Contractor Intelligence's 8-trade bidding and estimator tool is 100% free for everyone. In its Estimates tab, Aerial Roof Imaging &amp; Satellite Roofline Measurement provides roof geometry, square footage, and pitch for faster bids and a 0–100 opportunity score.</p>
+          <p className="tn-lead">Contractor Intelligence's exterior construction bidding and estimator tool is 100% free for everyone. In its Estimates tab, Aerial Roof Imaging &amp; Satellite Roofline Measurement provides roof geometry, square footage, and pitch for faster bids and a 0–100 opportunity score.</p>
           <ul className="tn-mcp-clients" aria-label="Supported AI assistants">
             <li>Grok Bot</li>
             <li>Claude</li>

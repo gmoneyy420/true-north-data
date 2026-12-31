@@ -8,7 +8,7 @@ type Msg = { from: "bot" | "user"; text: string };
 type Status = "idle" | "sending" | "sent" | "error";
 
 const GREETING =
-  "Hi! I'm the True North AI Assistant. Ask me about the 100% free 8-trade bidding and estimator tool, aerial roof imaging, 1 free daily property preview, or our monthly data plans across all 50 US states.";
+  "Hi! I'm the True North AI Assistant. Ask me about the 100% free exterior construction bidding and estimator tool, aerial roof imaging, 1 free daily property preview, or our monthly data plans across all 50 US states.";
 
 const CHIPS = [
   "Is the estimator free?",
@@ -24,7 +24,7 @@ const CHIPS = [
 
 const ANSWERS = {
   estimator:
-    "The 8-trade construction bidding and estimator tool in Contractor Intelligence's Estimates tab is 100% free for everyone. Price construction bids, calculate totals, export, and print estimates with no subscription, credit card, or API key required. Open Contractor Intelligence at https://app.truenorthdata.pro.",
+    "The exterior construction bidding and estimator tool in Contractor Intelligence's Estimates tab is 100% free for everyone. The website Estimate Calculator covers roof replacement, storm hail/wind restoration, siding replacement, gutters and downspouts, and full exterior packages. Price construction bids, calculate totals, export, and print estimates with no subscription, credit card, or API key required. Open Contractor Intelligence at https://app.truenorthdata.pro.",
   aerial:
     "Aerial Roof Imaging & Satellite Roofline Measurement is included in both monthly plans. In Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates, view the overhead satellite image, and trace the roofline to measure roof geometry and square footage. These measurements and the roof pitch speed up bid prep and contribute to the 0–100 opportunity score.",
   previews:
@@ -32,7 +32,7 @@ const ANSWERS = {
   exclusive:
     "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
   pricing:
-    "Two nationwide monthly subscriptions: All 50 States Weekly $19.99/mo for all 50 US states with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Both include weekly CSV data and Aerial Roof Imaging & Satellite Roofline Measurement. The 8-trade bidding and estimator tool is 100% free for everyone, and signed-in users can try 1 free full property preview per day before subscribing. Each plan's data is refreshed every Monday.",
+    "Two nationwide monthly subscriptions: All 50 States Weekly $19.99/mo for all 50 US states with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Both include weekly CSV data and Aerial Roof Imaging & Satellite Roofline Measurement. The exterior construction bidding and estimator tool is 100% free for everyone, and signed-in users can try 1 free full property preview per day before subscribing. Each plan's data is refreshed every Monday.",
   coverage:
     "We cover all 50 US states: 33,642 US ZIP codes and 3,125 counties, alongside city parcel datasets. At checkout you enter the exact county, city, region, or state you want, and the file is filtered to that area. Current signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and Storm-Chaser tracking of 4,214 hail and wind events across 256 WI, MN & IA counties. Weekly feeds also carry stacked triggers including aging roofs, GPS & aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, aging HVAC and water heaters, code violations, and long-tenure owners.",
   delivery:
@@ -48,7 +48,7 @@ const ANSWERS = {
   contact:
     "You can reach our team at sales@truenorthdata.pro. Drop your info below and we'll reply by email.",
   fallback:
-    "I'm not sure about that one yet. I can help with the free 8-trade estimator, aerial roof imaging, 1 free daily preview, the $19.99/mo and $39.99/mo monthly data plans, Monday delivery, area filtering, coverage, Storm-Chaser, or the quote-request waitlist — or leave your details below and our team will reply by email.",
+    "I'm not sure about that one yet. I can help with the free exterior construction estimator, aerial roof imaging, 1 free daily preview, the $19.99/mo and $39.99/mo monthly data plans, Monday delivery, area filtering, coverage, Storm-Chaser, or the quote-request waitlist — or leave your details below and our team will reply by email.",
 };
 
 function answer(raw: string): { text: string; contact?: boolean } {
@@ -57,7 +57,7 @@ function answer(raw: string): { text: string; contact?: boolean } {
   if (/waitlist|early access|exclusiv|quote request|quote lead|lead pack/.test(q)) return { text: ANSWERS.exclusive };
   if (/preview|try|trial|test the app|unmasked|before (i )?(buy|buying|subscrib)|free daily/.test(q)) return { text: ANSWERS.previews };
   if (/aerial|satellite|roofline|roof line|pitch|opportunity score|square footage|measure/.test(q)) return { text: ANSWERS.aerial };
-  if (/estimat|\bbids?\b|bidding|calculator|\btrades?\b|(?:8|11|12).trade|print/.test(q)) return { text: ANSWERS.estimator };
+  if (/estimat|\bbids?\b|bidding|calculator|\btrades?\b|(?:8|11|12).trade|project type|exterior|print/.test(q)) return { text: ANSWERS.estimator };
   if (/free|api key|credit card|open (the )?app/.test(q) && !/\$|19\.99|39\.99/.test(q))
     return { text: ANSWERS.estimator + " " + ANSWERS.previews };
   if (/price|pricing|cost|how much|\$|plan|pack|subscription cost|buy|snapshot/.test(q)) return { text: ANSWERS.pricing };

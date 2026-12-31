@@ -5125,18 +5125,6 @@ body, html { background: #000000; }
   .mp-hero .mp-hero-sub { font-size: 0.9rem; }
 }
 
-.ec-action-btn {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(226, 232, 240, 0.35);
-  background: rgba(2, 6, 23, 0.8);
-  color: #f8fafc;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .ec-table th:nth-child(n + 2), .ec-table td { white-space: nowrap; }
 .ec-print { margin-top: 10px; }
 @media (max-width: 720px) {

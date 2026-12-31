@@ -1,7 +1,7 @@
 import { BiddingShowcase } from "@/components/BiddingShowcase";
 import { HomeFaq } from "@/components/HomeFaq";
 import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
-import { MultiTradeEstimator } from "@/components/MultiTradeEstimator";
+import { EstimateCalculator } from "@/components/EstimateCalculator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { McpConnector } from "@/components/McpConnector";
@@ -36,7 +36,7 @@ export default async function HomePage() {
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $19.99/mo.
           </p>
           <div className="aerial-callout aerial-callout-hero">
-            <h2>100% Free <span style={{ whiteSpace: "nowrap" }}>8-Trade</span> Construction Bidding &amp; Estimator Tool</h2>
+            <h2>100% Free Construction Bidding &amp; Estimator Tool</h2>
             <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. Signed-in users also get 1 free full property preview per day.</p>
           </div>
           <div className="mp-hero-actions">
@@ -122,7 +122,7 @@ export default async function HomePage() {
 
       <MediaPricing />
 
-      <MultiTradeEstimator />
+      <EstimateCalculator />
 
       <section className="section" id="how-it-works">
         <div className="section-heading">

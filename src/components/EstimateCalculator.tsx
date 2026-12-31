@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { EstimatorIntro } from "@/components/EstimatorIntro";
 import { DEFAULT_ESTIMATE_MARGIN, TRADES } from "@/lib/constructionTrades";
 import { copyText } from "@/lib/inquiryMailto";
@@ -90,7 +90,7 @@ const projects: Record<ProjectId, {
     ventilation: 0.06,
     underlaymentLabel: "Sealant, Hangers & Weatherproofing",
     ventilationLabel: "Drip Edge & Downspout Extensions",
-    note: "Enter the roof area served by the gutters. Gutter length is estimated at 1 linear ft per 12 sq ft.",
+    note: "Enter the total gutter length in linear feet.",
   },
   full: {
     label: "Full Exterior Package",
@@ -133,7 +133,7 @@ const money = (value: number) => currency.format(value);
 const num = (value: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 
-export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNode }) {
+export function EstimateCalculator() {
   const [projectId, setProjectId] = useState<ProjectId>("roof");
   const [area, setArea] = useState(0);
   const [areaInput, setAreaInput] = useState("");
@@ -366,7 +366,7 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
     if (area <= 0) {
       const zeroLines = lines.map((line) => ({
         ...line,
-        basis: "0 sq ft",
+        basis: projectId === "gutters" ? "0 linear ft" : "0 sq ft",
         amount: 0,
         details: line.details?.map((detail) => ({ ...detail, basis: "0", amount: 0 })),
       }));
@@ -394,7 +394,7 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
       "Contractor Estimate — Itemized Breakdown",
       "",
       `Project Type: ${project.label}`,
-      `Area: ${num(area)} sq ft${project.roof ? ` (${num(area / 100)} roofing squares)` : ""}`,
+      projectId === "gutters" ? `Gutter Length: ${num(area / 12)} linear ft` : `Area: ${num(area)} sq ft${project.roof ? ` (${num(area / 100)} roofing squares)` : ""}`,
       `Material Tier: ${project.tiers[tier]}`,
       `Roof Pitch / Job Complexity: ${pitches[pitch].label}`,
       `Stories: ${storiesOptions[stories].label}`,
@@ -419,7 +419,7 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
       `Overhead & Profit Margin (${margin}% of direct job cost): ${money(estimate.overhead)}`,
       `Estimated Total: ${money(estimate.total)}`,
       `Low–High Market Range (±8%): ${money(estimate.low)} – ${money(estimate.high)}`,
-      `Cost per Sq Ft: ${money(estimate.perSqFt)}`,
+      projectId === "gutters" ? `Cost per Linear Ft: ${money(estimate.perSqFt * 12)}` : `Cost per Sq Ft: ${money(estimate.perSqFt)}`,
     );
     if (project.roof) out.push(`Cost per Roofing Square: ${money(estimate.perSquare)}`);
     out.push("", "Planning estimates only. Customize to local supplier and labor rates. Not a binding quote.");
@@ -463,13 +463,14 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
   }
 
   function enterArea(value: string, multiplier = 1) {
-    const parsed = Number(value) * multiplier;
+    const isGutter = projectId === "gutters";
+    const entered = Number(value) * multiplier;
     const next =
-      value.trim() !== "" && Number.isFinite(parsed) && parsed > 0 && parsed <= MAX_AREA
-        ? parsed
+      value.trim() !== "" && Number.isFinite(entered) && entered > 0 && entered <= MAX_AREA
+        ? (isGutter ? entered * 12 : entered)
         : 0;
     setArea(next);
-    setAreaInput(value.trim() === "" ? "" : String(parsed));
+    setAreaInput(value.trim() === "" ? "" : String(entered));
   }
 
   return (
@@ -477,7 +478,6 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
       <div className="ec-bg" aria-hidden="true" />
       <div className="ec-inner">
         <EstimatorIntro />
-        {tradeSelector}
 
         <div className="ec-grid">
           <div className="ec-panel ec-controls">
@@ -501,12 +501,12 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
 
             <div className="ec-field">
               <div className="ec-field-top">
-                <label className="ec-label" htmlFor="ec-area">Area (sq ft)</label>
+                <label className="ec-label" htmlFor="ec-area">{projectId === "gutters" ? "Gutter Length (linear ft)" : "Area (sq ft)"}</label>
                 <output className="ec-area-equivalent" htmlFor="ec-area">
                   {project.roof
                     ? `${num(area / 100)} roofing squares`
                     : projectId === "gutters"
-                      ? `≈ ${num(area / 12)} linear ft of gutters`
+                      ? `${num(area / 12)} linear ft of gutters`
                       : `${num(area)} sq ft of wall`}
                 </output>
               </div>
@@ -515,10 +515,10 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
                   id="ec-area-range"
                   type="range"
                   min={0}
-                  max={MAX_AREA}
-                  step={50}
-                  value={area}
-                  aria-label="Area slider in square feet"
+                  max={projectId === "gutters" ? 1000 : MAX_AREA}
+                  step={projectId === "gutters" ? 5 : 50}
+                  value={projectId === "gutters" ? Math.min(area / 12, 1000) : area}
+                  aria-label={projectId === "gutters" ? "Gutter length slider in linear feet" : "Area slider in square feet"}
                   onChange={(event) => enterArea(event.target.value)}
                 />
                 <input
@@ -536,12 +536,14 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
                 />
               </div>
               <div className="ec-range-labels" aria-hidden="true">
-                <span>0 sq ft</span>
-                <span>6,000 sq ft</span>
+                <span>{projectId === "gutters" ? "0 linear ft" : "0 sq ft"}</span>
+                <span>{projectId === "gutters" ? "1,000 linear ft" : "6,000 sq ft"}</span>
               </div>
               <p id="ec-area-help" className={!areaValid && areaInput.trim() !== "" && parsedArea !== 0 ? "ec-help ec-error" : "ec-help"}>
                 {!areaValid && areaInput.trim() !== "" && parsedArea !== 0
-                  ? "Enter an area greater than 0 and up to 6,000 sq ft. The estimate is $0 until corrected."
+                  ? projectId === "gutters"
+                    ? "Enter a length greater than 0 and up to 6,000 linear ft. The estimate is $0 until corrected."
+                    : "Enter an area greater than 0 and up to 6,000 sq ft. The estimate is $0 until corrected."
                   : project.note}
               </p>
             </div>
@@ -656,7 +658,7 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
             </div>
 
             <p className="ec-summary">
-              {project.label} <span aria-hidden="true">·</span> {num(area)} sq ft
+              {project.label} <span aria-hidden="true">·</span> {projectId === "gutters" ? num(area / 12) + " linear ft" : num(area) + " sq ft"}
               {project.roof ? ` · ${num(area / 100)} roofing squares` : ""}
             </p>
 
@@ -732,8 +734,8 @@ export function EstimateCalculator({ tradeSelector }: { tradeSelector?: ReactNod
                 <strong>{money(estimate.low)} – {money(estimate.high)}</strong>
               </div>
               <div>
-                <span>Per Sq Ft Rate</span>
-                <strong>{money(estimate.perSqFt)}</strong>
+                <span>{projectId === "gutters" ? "Per Linear Ft Rate" : "Per Sq Ft Rate"}</span>
+                <strong>{money(projectId === "gutters" ? estimate.perSqFt * 12 : estimate.perSqFt)}</strong>
               </div>
               {project.roof && (
                 <div>

@@ -1,11 +1,11 @@
 export const HOME_FAQ = [
   {
     question: "Is the construction bidding and estimator tool free?",
-    answer: "Yes. The 8-trade construction bidding and estimator tool in Contractor Intelligence's Estimates tab is 100% free for everyone. Anyone can price construction bids, calculate totals, export, and print estimates with no subscription, credit card, or API key required. Open it at https://app.truenorthdata.pro.",
+    answer: "Yes. The exterior construction bidding and estimator tool in Contractor Intelligence's Estimates tab is 100% free for everyone. Anyone can price construction bids, calculate totals, export, and print estimates with no subscription, credit card, or API key required. Open it at https://app.truenorthdata.pro.",
   },
   {
-    question: "Which construction trades does the Estimate Calculator support?",
-    answer: "The free estimator supports 8 construction trades: roofing, siding and exteriors, gutters and drainage, windows and doors, decks and framing, kitchen and bath remodeling, fencing and landscaping, and general or custom construction. It starts at $0 and calculates a line-item estimate as you enter job details.",
+    question: "Which project types does the Estimate Calculator support?",
+    answer: "The website Estimate Calculator supports five project types: Roof Replacement, Storm Hail/Wind Restoration, Siding Replacement, Gutters & Downspouts, and Full Exterior Package. Gutters are entered in linear feet. It starts at $0 and calculates a line-item estimate as you enter job details.",
   },
   {
     question: "How does aerial roof measurement work?",
