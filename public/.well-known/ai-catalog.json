@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "True North Data Services",
+    "displayName": "True North Contractor Intelligence",
     "identifier": "did:web:truenorthdata.pro",
     "documentationUrl": "https://tnds-connector.apps.grok.bot",
     "logoUrl": "https://truenorthdata.pro/apple-touch-icon.png"

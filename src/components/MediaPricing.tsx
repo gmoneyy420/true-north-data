@@ -85,8 +85,8 @@ export function MediaPricing() {
       <span id="plans" aria-hidden="true" />
       <div className="mp-pricing-map" aria-hidden="true" />
       <header className="mp-pricing-head">
-        <a className="mp-pricing-brand" href="#top" aria-label="True North Data Services">
-          <img src="/images/true-north-logo-horizontal.png?v=20261230-logo2" alt="True North Data Services" width={849} height={216} />
+        <a className="mp-pricing-brand" href="#top" aria-label="True North Contractor Intelligence">
+          <img src="/images/true-north-logo-horizontal.png?v=20261231-ci" alt="True North Contractor Intelligence" width={849} height={216} />
         </a>
         <div className="mp-pricing-title">
           <h2 id="mp-pricing-title">Nationwide Weekly Data Subscription</h2>
@@ -119,6 +119,11 @@ export function MediaPricing() {
         {FEEDS.map((card) => (
           <Card card={card} key={card.id} />
         ))}
+      </div>
+
+      <div className="bidding-pricing-note">
+        <p>Need homeowner phone numbers and personal email addresses? Choose an optional one-time pack of 50 or 100 skip-trace credits.</p>
+        <a className="skip-trace-pricing-link" href="#skip-trace">View Skip Tracing Credit Packs →</a>
       </div>
 
       <aside className="mp-waitlist" id="quote-waitlist">

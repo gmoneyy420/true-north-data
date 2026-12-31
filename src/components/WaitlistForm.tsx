@@ -44,7 +44,7 @@ export function WaitlistForm() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: "County waitlist / early access — True North Data Services",
+          _subject: "County waitlist / early access — True North Contractor Intelligence",
           _template: "table",
           _captcha: "false",
           Name: name,

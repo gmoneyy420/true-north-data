@@ -4,14 +4,14 @@ import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
-export const metadata: Metadata = pageMetadata("/privacy/", "Read how True North Data Services collects, uses, and protects order and contact information for Contractor Intelligence across All 50 US States.");
+export const metadata: Metadata = pageMetadata("/privacy/", "Read how True North Contractor Intelligence collects, uses, and protects order and contact information for Contractor Intelligence across All 50 US States.");
 
 export default function PrivacyPage() {
   return (
     <SiteShell>
       <LegalArticle eyebrow="Legal" title="Privacy Policy">
         <p>
-          True North Data Services serves Wisconsin, including Eau Claire, WI. Questions about this policy
+          True North Contractor Intelligence serves Wisconsin, including Eau Claire, WI. Questions about this policy
           can be sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <h2>Information we collect</h2>
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           ZIP code or city, service needed, timeline, notes, and your consent choice, and sends them to
           sales@truenorthdata.pro through our form delivery provider. Other contact requests prepare an
           email to sales@truenorthdata.pro. Stripe processes payment details when you use Stripe
-          checkout. True North Data Services does not receive full card numbers.
+          checkout. True North Contractor Intelligence does not receive full card numbers.
         </p>
         <h2>How we use it</h2>
         <p>

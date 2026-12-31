@@ -11,7 +11,7 @@ const STEPS = [
   {
     kicker: "01 · Connect",
     title: "Add the MCP endpoint",
-    copy: "Paste the True North Data Services MCP endpoint into Grok Bot, Claude, Cursor, or ChatGPT as a custom connector.",
+    copy: "Paste the True North Contractor Intelligence MCP endpoint into Grok Bot, Claude, Cursor, or ChatGPT as a custom connector.",
   },
   {
     kicker: "02 · Ask",
@@ -41,7 +41,7 @@ export function McpConnector() {
           <p className="eyebrow">Live AI Connector (MCP)</p>
           <h2 id="tn-mcp-title">Ask your AI assistant for nationwide contractor triggers.</h2>
           <p className="tn-lead">
-            True North Data Services offers an AI Connector (MCP) for Grok Bot, Claude, Cursor, and ChatGPT.
+            True North Contractor Intelligence offers an AI Connector (MCP) for Grok Bot, Claude, Cursor, and ChatGPT.
             Connect it once, then ask in plain English for aging roofs, GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs, aging HVAC, code violations,
             long-tenure owners, tax-delinquent properties, and the rest of the nationwide trigger catalog.
           </p>

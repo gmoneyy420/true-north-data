@@ -1,6 +1,6 @@
-# True North Data Services
+# True North Contractor Intelligence
 
-Static storefront for True North Data Services, published on GitHub Pages at https://truenorthdata.pro.
+Static storefront for True North Contractor Intelligence, published on GitHub Pages at https://truenorthdata.pro.
 
 The three ready-to-buy packs link to the live Stripe Payment Links. Contact, invoice, custom-quote, and broker inquiries open a prefilled email to sales@truenorthdata.pro and offer a Copy Inquiry Details fallback. The static host has no server API or database.
 

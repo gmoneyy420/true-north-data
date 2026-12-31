@@ -64,7 +64,7 @@ export function ThankYouContent() {
           </p>
         ) : (
           <p>
-            We received your True North Data Services order. A CSV download link is emailed within 1
+            We received your True North Contractor Intelligence order. A CSV download link is emailed within 1
             business day, or immediately when automated fulfillment is available for that pack.
           </p>
         )}

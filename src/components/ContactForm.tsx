@@ -37,7 +37,7 @@ export function ContactForm() {
       return;
     }
 
-    const next = buildInquiry("True North Data Services inquiry", [
+    const next = buildInquiry("True North Contractor Intelligence inquiry", [
       `Name: ${name}`,
       `Email: ${email}`,
       company ? `Company: ${company}` : null,

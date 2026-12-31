@@ -37,7 +37,7 @@ export function CatalogJsonLd() {
       {
         "@type": "Organization",
         "@id": SITE + "/#organization",
-        name: "True North Data Services",
+        name: "True North Contractor Intelligence",
         url: SITE + "/",
         logo: SITE + "/images/true-north-icon.png",
         email: CONTACT_EMAIL,
@@ -47,7 +47,7 @@ export function CatalogJsonLd() {
         "@type": "WebSite",
         "@id": SITE + "/#website",
         name: "Contractor Intelligence",
-        alternateName: "True North Data Services",
+        alternateName: "True North Contractor Intelligence",
         url: SITE + "/",
         inLanguage: "en-US",
         publisher: { "@id": SITE + "/#organization" },

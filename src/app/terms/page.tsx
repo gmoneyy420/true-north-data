@@ -11,8 +11,7 @@ export default function TermsPage() {
     <SiteShell>
       <LegalArticle eyebrow="Legal" title="Terms of Service & Commercial Data License">
         <p>
-          These terms govern purchases and use of datasets and custom data work from True North Data
-          Services, serving Wisconsin, including Eau Claire, WI. Contact:{" "}
+          These terms govern purchases and use of datasets and custom data work from True North Contractor Intelligence, serving Wisconsin, including Eau Claire, WI. Contact:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <h2>Internal Business Use License</h2>
@@ -38,7 +37,7 @@ export default function TermsPage() {
         <p>
           The datasets are provided for informational
           purposes only. They are not a consumer report, credit report, or legal opinion. Source fields
-          may be blank, delayed, or incomplete, and True North Data Services does not guarantee that any
+          may be blank, delayed, or incomplete, and True North Contractor Intelligence does not guarantee that any
           record is current or error-free.
         </p>
         <h2>Orders and delivery</h2>

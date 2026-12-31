@@ -5,6 +5,7 @@ import { EstimateCalculator } from "@/components/EstimateCalculator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { McpConnector } from "@/components/McpConnector";
+import { SkipTraceCredits } from "@/components/SkipTraceCredits";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SiteShell } from "@/components/SiteShell";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -33,7 +34,7 @@ export default async function HomePage() {
           </h1>
           <p className="mp-hero-tagline">Built for contractors, estimators, remodelers, storm pros &amp; real estate investors—anyone pricing a construction bid or sourcing property leads.</p>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Pro Edition: $9.99/mo, supported by paid ads.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. Standard data feeds do not include consumer phone numbers; optional <a href="#skip-trace">Skip Tracing Credit Packs</a> add homeowner phones and personal emails. Pro Edition: $9.99/mo, supported by paid ads.
           </p>
           <div className="aerial-callout aerial-callout-hero">
             <h2>100% Free Construction Bidding &amp; Estimator Tool</h2>
@@ -121,6 +122,8 @@ export default async function HomePage() {
       <SponsoredBanner id="tnds-ad-slot-mid" />
 
       <MediaPricing />
+
+      <SkipTraceCredits />
 
       <EstimateCalculator />
 

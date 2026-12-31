@@ -11,7 +11,7 @@ export default function RefundsPage() {
     <SiteShell>
       <LegalArticle eyebrow="Legal" title="Refund & Cancellation Policy">
         <p>
-          True North Data Services serves Wisconsin, including Eau Claire, WI. Billing questions can be
+          True North Contractor Intelligence serves Wisconsin, including Eau Claire, WI. Billing questions can be
           sent to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <h2>Subscriptions</h2>
