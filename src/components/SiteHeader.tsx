@@ -7,7 +7,7 @@ const links = [
   { href: "/#lead-packs", label: "Data Feeds" },
   { href: "/#trigger-map", label: "Trigger Map" },
   { href: "/#mcp-connector", label: "AI Connector" },
-  { href: "/#trigger-lists", label: "Weekly Plans" },
+  { href: "/#trigger-lists", label: "Pricing" },
   { href: "/#estimate-calculator", label: "Estimate Calculator" },
 ];
 
@@ -37,7 +37,7 @@ export function SiteHeader() {
             </a>
           ))}
           <a className="btn btn-gold btn-compact" href="/#plans">
-            View Plans
+            View Pricing
           </a>
         </nav>
         <button
@@ -59,7 +59,7 @@ export function SiteHeader() {
           </a>
         ))}
         <a className="btn btn-gold" href="/#plans" onClick={() => setOpen(false)}>
-          View Plans
+          View Pricing
         </a>
       </div>
     </header>

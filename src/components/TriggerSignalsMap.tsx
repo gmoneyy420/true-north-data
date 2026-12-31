@@ -92,7 +92,7 @@ type CityCoverage = Pick<StateCoverage, "zips" | "housingUnits" | "ownerOccupied
   zipCodes: string[];
 };
 const CITY_COVERAGE: Record<string, Record<string, CityCoverage>> = cityCoverageData;
-const CITY_CHECKOUT = TRIGGER_PACKS.find((pack) => pack.id === "all-50-states-weekly")!.checkout;
+const CITY_CHECKOUT = TRIGGER_PACKS[0].checkout;
 
 const hasWord = (text: string, word: string) =>
   (" " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ").includes(
@@ -483,7 +483,7 @@ export function TriggerSignalsMap() {
                   </ul>
                 </div>
                 <a className="tsm-cta" href={CITY_CHECKOUT} target="_blank" rel="noopener noreferrer">
-                  Unlock {selectedCity} Live Feed — $19.99/mo All 50 States Weekly · 100 full previews
+                  Unlock {selectedCity} Live Feed — $9.99/mo Pro Edition
                 </a>
                 <a className="tsm-city-app-link" href={"https://app.truenorthdata.pro/?" + new URLSearchParams({ state: state.code, city: selectedCity }).toString()}>
                   Open {selectedCity} in the app

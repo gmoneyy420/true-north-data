@@ -41,7 +41,7 @@ export function ConsumerPackCards({ packs, layout = "grid" }: { packs: ConsumerP
     );
   }
   return (
-    <div className={packs.length === 2 ? "pricing-grid consumer-pricing-grid" : "pricing-grid"}>
+    <div className={packs.length <= 2 ? "pricing-grid consumer-pricing-grid" : "pricing-grid"}>
       {packs.map((pack) => (
         <PackCard pack={pack} key={pack.id} />
       ))}

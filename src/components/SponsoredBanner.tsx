@@ -66,8 +66,8 @@ export function SponsoredBanner({ id }: SponsoredBannerProps) {
           <a className="tnds-ad-sponsor" href="mailto:sales@truenorthdata.pro?subject=Sponsored%20Banner%20Inquiry%20-%20Contractor%20Intelligence">
             Sponsor This Slot
           </a>
-          <a className="tnds-ad-upgrade" href="https://buy.stripe.com/fZufZi1hwbXlgaE7X30000L">
-            Go Ad-Free ($39.99/mo Enterprise)
+          <a className="tnds-ad-upgrade" href="https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J">
+            Unlock Everything — Pro Edition ($9.99/mo)
           </a>
         </div>
       </div>

@@ -19,49 +19,27 @@ const AERIAL_POINT = "aerial-roof-measurement";
 
 const FEEDS: MediaCard[] = [
   {
-    id: "trigger-national-50-state",
-    name: "All 50 States Weekly",
-    price: "$19.99",
+    id: "trigger-pro-edition",
+    name: "Pro Edition",
+    price: "$9.99",
     unit: "/mo",
     line: "All 50 States · Monthly subscription",
-    copy: "Weekly contractor trigger CSVs across all 50 US states — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
-    triggers:
-      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
+    copy: "Unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads.",
+    triggers: "",
     points: [
-      "100 full previews",
+      "Full property trigger feeds across All 50 States",
       AERIAL_POINT,
-      "Weekly CSVs every Monday across all 50 US states",
-      "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
-      "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
+      "Weekly CSVs every Monday",
+      "Storm/hail, permit, and homeowner triggers",
+      "Bid tools and AI/MCP connector access",
+      "Supported by paid ads · Cancel anytime",
     ],
-    cta: "Subscribe — $19.99/mo",
-    checkout: "https://buy.stripe.com/14AcN6d0e6D14rWgtz0000K",
+    cta: "Subscribe — $9.99/mo",
+    checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
     tone: "amber",
     featured: true,
-    badge: "Most Popular / Best Value",
-  },
-  {
-    id: "trigger-enterprise",
-    name: "Enterprise Weekly",
-    price: "$39.99",
-    unit: "/mo",
-    line: "All 50 States · Enterprise · Monthly subscription",
-    copy: "All 50 US states nationwide feeds with priority custom area pulls, refreshed every Monday. Billed monthly.",
-    triggers:
-      "Nationwide feeds plus priority custom area pulls, multi-seat team access, and full API/MCP access, with GPS & Aerial Roof Imaging flags for bad, damaged, worn, or aging roofs, NOAA severe storms, winter weather events, FEMA risk scores, Census housing-age data, residential permits, and new-mover homeowner signals.",
-    points: [
-      "Unlimited full previews · 100% ad-free",
-      AERIAL_POINT,
-      "Nationwide Monday CSVs plus priority custom area pulls",
-      "GPS & aerial roof imaging flags, storm/hail, permits, and homeowner triggers",
-      "Multi-seat team and full API/MCP access · 100% ad-free",
-    ],
-    cta: "Subscribe — $39.99/mo",
-    checkout: "https://buy.stripe.com/fZufZi1hwbXlgaE7X30000L",
-    tone: "amber",
   },
 ];
-
 function Card({ card }: { card: MediaCard }) {
   return (
     <article
@@ -84,12 +62,13 @@ function Card({ card }: { card: MediaCard }) {
       </p>
       {card.compareAt ? <p className="sale-pill">ON SALE — 20% OFF</p> : null}
       <p className="mp-line">{card.line}</p>
+      <p className="mp-copy">{card.copy}</p>
       <ul className="mp-card-points">
         {card.points.map((point) =>
           point === AERIAL_POINT ? (
             <li key={point}>Aerial Roof Imaging &amp; Satellite Roofline Measurement — Roof geometry, square footage, and pitch for faster bids and 0–100 opportunity scoring</li>
           ) : (
-            <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
+            <li key={point} className={card.featured && point === "Full property trigger feeds across All 50 States" ? "mp-preview-highlight" : undefined}>{point}</li>
           )
         )}
       </ul>
@@ -110,7 +89,7 @@ export function MediaPricing() {
           <img src="/images/true-north-logo-horizontal.png?v=20261230-logo2" alt="True North Data Services" width={849} height={216} />
         </a>
         <div className="mp-pricing-title">
-          <h2 id="mp-pricing-title">Nationwide Weekly Data Subscriptions</h2>
+          <h2 id="mp-pricing-title">Nationwide Weekly Data Subscription</h2>
           <p>
             <span>44.81° N, 91.50° W</span>
             <span aria-hidden="true">·</span>
@@ -122,12 +101,12 @@ export function MediaPricing() {
       </header>
 
       <p className="mp-pricing-intro">
-        Weekly contractor trigger CSVs across all 50 US states, delivered every Monday and filtered to your checkout area.
-        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes Aerial Roof Imaging &amp; Satellite Roofline Measurement and AI MCP Connector access.
+        Weekly contractor trigger CSVs across All 50 States, delivered every Monday and filtered to your checkout area.
+        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — Pro Edition includes Aerial Roof Imaging &amp; Satellite Roofline Measurement and AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">
-        <i aria-hidden="true" /> Nationwide Monthly Data Plans
+        <i aria-hidden="true" /> Nationwide Monthly Data Plan
       </p>
       <div className="bidding-pricing-note">
         <p>

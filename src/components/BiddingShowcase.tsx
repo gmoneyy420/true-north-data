@@ -31,7 +31,7 @@ export function BiddingShowcase() {
 
       <div className="bidding-grid">
         <article className="glass info-card bidding-card" id="aerial-roof-imaging">
-          <p className="panel-kicker">Included in both monthly plans</p>
+          <p className="panel-kicker">Included in Pro Edition</p>
           <h3>Aerial Roof Imaging &amp; Satellite Roofline Measurement</h3>
           <p>
             Look up a property by address or GPS coordinates and view it from above across all 50 US states.
@@ -51,12 +51,11 @@ export function BiddingShowcase() {
             See the owner name and street address and export that preview to CSV, with no API key needed.
           </p>
           <p>
-            Ready for ongoing property trigger leads and CSV exports? Choose All 50 States Weekly at $19.99/mo with 100 full previews,
-            or Enterprise Weekly at $39.99/mo with unlimited full previews and CSV exports.
+            Ready for ongoing property trigger leads and CSV exports? Get Pro Edition for $9.99/mo. Unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads.
           </p>
           <div className="bidding-card-links">
             <a className="bidding-link" href="https://app.truenorthdata.pro">Try 1 free daily preview →</a>
-            <a className="bidding-link" href="#plans">Compare monthly plans →</a>
+            <a className="bidding-link" href="#plans">View Pro Edition →</a>
           </div>
         </article>
       </div>

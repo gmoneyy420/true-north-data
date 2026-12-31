@@ -9,15 +9,15 @@ export const HOME_FAQ = [
   },
   {
     question: "How does aerial roof measurement work?",
-    answer: "In Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates, view the overhead satellite image, and trace the roofline to measure roof geometry and square footage. Those measurements and the roof pitch help you prepare bids faster and contribute to the 0–100 opportunity score. Aerial Roof Imaging & Satellite Roofline Measurement is included in both monthly plans. Confirm overhead measurements on site.",
+    answer: "In Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates, view the overhead satellite image, and trace the roofline to measure roof geometry and square footage. Those measurements and the roof pitch help you prepare bids faster and contribute to the 0–100 opportunity score. Aerial Roof Imaging & Satellite Roofline Measurement is included in Pro Edition. Confirm overhead measurements on site.",
   },
   {
     question: "Can I try Contractor Intelligence before buying?",
-    answer: "Yes. Signed-in users get 1 free full property preview per day in an area of their choice, including unmasked owner names, street addresses, and CSV export. No API key is needed. For ongoing property trigger leads and CSV exports, upgrade to All 50 States Weekly at $19.99/mo with 100 full previews, or Enterprise Weekly at $39.99/mo with unlimited full previews and CSV exports.",
+    answer: "Yes. Signed-in users get 1 free full property preview per day in an area of their choice, including unmasked owner names, street addresses, and CSV export. No API key is needed. For ongoing property trigger leads and CSV exports, upgrade to Pro Edition at $9.99/mo. It unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads.",
   },
   {
     question: "How much does Contractor Intelligence cost?",
-    answer: "The Estimates tool is 100% free for everyone. For ongoing property data, there are two monthly subscriptions: All 50 States Weekly at $19.99/mo with 100 full previews, and Enterprise Weekly at $39.99/mo with unlimited full previews and a 100% ad-free experience. Both include aerial roof imaging and weekly CSV data. Subscriptions can be canceled anytime.",
+    answer: "The Estimates tool is 100% free for everyone. For ongoing property data, there is one monthly subscription: Pro Edition at $9.99/mo. It unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads. Includes aerial roof imaging. Subscriptions can be canceled anytime.",
   },
   {
     question: "What areas does Contractor Intelligence cover?",

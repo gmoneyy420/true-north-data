@@ -3253,7 +3253,7 @@ a {
   }
 }
 
-/* Four lead-pack cards: two-by-two on desktop so the $39.99 entry sits with the packs */
+/* Lead-pack cards */
 .pricing-grid:has(> :nth-child(4):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -5616,12 +5616,13 @@ main > .mp-hero > .mp-hero-inner {
 .tnds-faq-item summary:focus-visible { outline: 2px solid #f0c76e; outline-offset: 3px; }
 @media print { .tnds-faq { display: none !important; } }
 
-/* Two nationwide monthly subscription plans */
+/* Single nationwide monthly subscription plan */
 .mp-pricing > .mp-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  max-width: 1040px;
+  width: 100%;
+  max-width: 600px;
   margin-left: auto;
   margin-right: auto;
   gap: 22px;
@@ -5635,10 +5636,10 @@ main > .mp-hero > .mp-hero-inner {
   text-align: center;
 }
 .pricing-grid.consumer-pricing-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   width: 100%;
-  max-width: 1040px;
+  max-width: 600px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -6095,4 +6096,39 @@ main > .mp-hero > .mp-hero-inner {
 }
 @media (max-width: 420px) {
   .bid-builder .bid-field:has(#bid-job-bidNumber) { grid-column: 1 / -1; }
+}
+
+/* Center the single Pro Edition pricing card */
+#lead-packs.mp-pricing > .mp-grid {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+#lead-packs.mp-pricing > .mp-grid > .mp-card {
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+  margin: 0 auto;
+  border-color: rgba(229, 199, 126, 0.65);
+  background: linear-gradient(160deg, #0a1d39, #051124);
+}
+#lead-packs.mp-pricing > .mp-grid > .mp-card .mp-copy {
+  margin: 12px 0 18px;
+  color: #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  #lead-packs.mp-pricing > .mp-grid {
+    width: calc(100% - 28px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #lead-packs.mp-pricing > .mp-grid > .mp-card { padding: 22px 18px; }
 }

@@ -33,7 +33,7 @@ export default async function HomePage() {
           </h1>
           <p className="mp-hero-tagline">Built for contractors, estimators, remodelers, storm pros &amp; real estate investors—anyone pricing a construction bid or sourcing property leads.</p>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $19.99/mo.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Pro Edition: $9.99/mo, supported by paid ads.
           </p>
           <div className="aerial-callout aerial-callout-hero">
             <h2>100% Free Construction Bidding &amp; Estimator Tool</h2>
@@ -44,7 +44,7 @@ export default async function HomePage() {
               Open Free Estimator
             </a>
             <a className="mp-btn mp-btn-ghost" href="#plans">
-              View Data Plans
+              View Pricing
             </a>
             <a className="mp-btn mp-btn-ghost" href="#free-estimator">
               Explore App Features
@@ -132,9 +132,9 @@ export default async function HomePage() {
         <div className="card-grid three">
           <article className="glass info-card">
             <p className="panel-kicker">01 · Choose your plan</p>
-            <h3>Choose a monthly plan</h3>
+            <h3>Subscribe to Pro Edition</h3>
             <p>
-              Pick All 50 States Weekly at $19.99/mo with 100 full previews, or Enterprise Weekly at $39.99/mo with unlimited full previews and a 100% ad-free experience. Both are monthly subscriptions. Every plan carries the stacked contractor triggers —
+              Pro Edition is one monthly subscription at $9.99/mo. Unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads. Pro Edition carries the stacked contractor triggers —
               Aging-Roof, GPS &amp; Aerial Roof Imaging for Bad, Damaged, Worn &amp; Aging Roofs, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
               New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, city, or state you want.
