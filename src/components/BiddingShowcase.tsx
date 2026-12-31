@@ -5,7 +5,7 @@ export function BiddingShowcase() {
     <section className="section bidding-showcase" id="free-estimator" aria-labelledby="free-estimator-title">
       <div className="section-heading">
         <p className="eyebrow">Contractor Intelligence · Estimates tab</p>
-        <h2 id="free-estimator-title">100% Free <span style={{ whiteSpace: "nowrap" }}>12-Trade</span> Construction Bidding &amp; Estimator Tool</h2>
+        <h2 id="free-estimator-title">100% Free <span style={{ whiteSpace: "nowrap" }}>8-Trade</span> Construction Bidding &amp; Estimator Tool</h2>
         <p>
           Anyone can price construction bids, calculate totals, and export or print itemized estimates completely free.
           No subscription, credit card, or API key required.
@@ -21,7 +21,7 @@ export function BiddingShowcase() {
             Use it for contract bids or to price the renovation costs on a potential real estate investment.
           </p>
         </div>
-        <ul className="bidding-trades" aria-label="12 supported construction trades">
+        <ul className="bidding-trades" aria-label="8 supported construction trades">
           {Object.values(TRADES).map((trade) => <li key={trade.label}>{trade.label}</li>)}
         </ul>
         <div className="bidding-actions">

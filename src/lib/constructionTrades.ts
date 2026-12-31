@@ -1,6 +1,6 @@
 export type TradeId =
-  | "roofing" | "siding" | "gutters" | "windows" | "decks" | "concrete"
-  | "flooring" | "drywall" | "remodel" | "mechanical" | "landscaping" | "custom";
+  | "roofing" | "siding" | "gutters" | "windows" | "decks"
+  | "remodel" | "landscaping" | "custom";
 
 export type WorkOption = {
   label: string;
@@ -69,35 +69,6 @@ export const TRADES: Record<TradeId, Trade> = {
       w("Deck stairs", "steps", 100, 120, 15, 150, 100, 5, true),
     ],
   },
-  concrete: {
-    label: "Concrete & Flatwork",
-    options: [
-      w("Concrete driveway", "sq ft", 5, 5, 2, 400, 150, 5),
-      w("Concrete patio", "sq ft", 4.5, 5, 1.8, 300, 100, 5),
-      w("Concrete slab / foundation", "sq ft", 6, 5.5, 2.5, 450, 250, 5),
-      w("Stamped / decorative concrete", "sq ft", 8, 9, 2.2, 350, 100, 8),
-    ],
-    extras: [{ label: "Concrete reinforcement", rate: 1.25, unit: "sq ft" }, { label: "Concrete sealing", rate: 1.5, unit: "sq ft" }],
-  },
-  flooring: {
-    label: "Flooring & Interiors",
-    options: [
-      w("Luxury vinyl plank (LVP)", "sq ft", 3.5, 3, 1, 150, 0, 10),
-      w("Hardwood flooring", "sq ft", 8, 6, 1.2, 200, 0, 10),
-      w("Tile flooring", "sq ft", 6, 9, 2, 250, 0, 12),
-      w("Carpet", "sq ft", 3, 2, .6, 125, 0, 10),
-    ],
-    extras: [{ label: "Underlayment", rate: .8, unit: "sq ft" }, { label: "Baseboards & transitions", rate: 1.8, unit: "sq ft" }],
-  },
-  drywall: {
-    label: "Drywall & Painting",
-    options: [
-      w("Interior painting", "sq ft", .6, 2, .3, 50, 0, 10),
-      w("Exterior painting", "sq ft", 1, 3, .6, 100, 0, 10),
-      w("Drywall hang, tape & finish", "sq ft", 1.2, 2.8, .6, 200, 50, 10),
-      w("Drywall tape & finish only", "sq ft", .4, 1.5, .15, 75, 0, 5),
-    ],
-  },
   remodel: {
     label: "Kitchen & Bath Remodel",
     options: [
@@ -107,18 +78,6 @@ export const TRADES: Record<TradeId, Trade> = {
       w("Bathroom refresh", "sq ft", 40, 40, 5, 200, 0, 5),
       w("Bathroom mid-grade remodel", "sq ft", 130, 110, 20, 450, 300, 8),
       w("Bathroom full gut remodel", "sq ft", 250, 220, 35, 900, 700, 10),
-    ],
-  },
-  mechanical: {
-    label: "HVAC, Plumbing & Electrical",
-    options: [
-      w("HVAC — furnace replacement", "units", 2800, 1500, 250, 150, 200, 0, true),
-      w("HVAC — central AC replacement", "units", 3200, 1700, 250, 150, 200, 0, true),
-      w("HVAC — furnace & AC system", "units", 5500, 2800, 350, 250, 300, 0, true),
-      w("Plumbing — water heater replacement", "units", 1000, 650, 100, 100, 125, 0, true),
-      w("Plumbing — repiping", "sq ft", 2.5, 4.5, 1.5, 300, 300, 10),
-      w("Electrical — 200A panel upgrade", "units", 1500, 1800, 200, 100, 250, 0, true),
-      w("Electrical — rewiring", "sq ft", 3, 6, 1, 250, 350, 10),
     ],
   },
   landscaping: {

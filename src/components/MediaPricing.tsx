@@ -131,7 +131,7 @@ export function MediaPricing() {
       </p>
       <div className="bidding-pricing-note">
         <p>
-          Start free: Contractor Intelligence's 12-trade bidding and estimator tool is 100% free for everyone, with no subscription, credit card, or API key required.
+          Start free: Contractor Intelligence's 8-trade bidding and estimator tool is 100% free for everyone, with no subscription, credit card, or API key required.
           Sign in to test 1 free full property preview per day with owner names, addresses, and CSV export.
         </p>
         <a href="https://app.truenorthdata.pro">Open Contractor Intelligence →</a>
