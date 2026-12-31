@@ -8,8 +8,8 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:truenorthdata.pro:true-north-data-services:mcp",
-      "displayName": "True North Data",
+      "identifier": "urn:air:truenorthdata.pro:true-north-contractor-intelligence:mcp",
+      "displayName": "True North Contractor Intelligence",
       "type": "application/mcp-server-card+json",
       "description": "Search contractor property and weather triggers across All 50 US states and export results to CSV. Monthly plans: All 50 States Weekly for $19.99/mo and Enterprise Weekly for $39.99/mo.",
       "url": "https://truenorthdata.pro/.well-known/mcp-server-card.json",
