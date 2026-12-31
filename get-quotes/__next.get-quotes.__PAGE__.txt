@@ -2,43 +2,47 @@
 2:"/_next/static/chunks/12zzghlqdi8c5.js"
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
-5:"/_next/static/chunks/0a1pk-p-75uig.js"
+5:"/_next/static/chunks/2uqwocr79e78m.js"
 6:I[36852,["$2","$5"],"SiteHeader"]
-7:"FloatingAssistant"
-8:I[61536,["$2","$5"],"$7"]
-f:I[97367,["$2"],"OutletBoundary"]
-10:"$Sreact.suspense"
-13:"ViewportBoundary"
-14:I[97367,["$2"],"$13"]
-15:"MetadataBoundary"
+7:"/_next/static/chunks/0j3hefbc24-uh.js"
+8:I[39579,["$2","$7"],"SponsoredBanner"]
+9:"FloatingAssistant"
+a:I[61536,["$2","$5"],"$9"]
+11:I[97367,["$2"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
 16:I[97367,["$2"],"$15"]
-:HL["/_next/static/chunks/28g-h0eyxlsez.css?v=20261231c-557e7dda","style"]
-:HL["/_next/static/chunks/214pspknf09u0.css?v=20261231c-557e7dda","style"]
+17:"MetadataBoundary"
+18:I[97367,["$2"],"$17"]
+:HL["/_next/static/chunks/28g-h0eyxlsez.css?v=20261231c-1e42dd59","style"]
+:HL["/_next/static/chunks/1m97mv020o-16.css?v=20261231c-1e42dd59","style"]
 :HL["/images/true-north-logo-white.png?v=20261230-logo2","image"]
-a:X
-d:X
-d:C
-e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","meta",null,{"httpEquiv":"refresh","content":"0;url=https://www.truenorthpm.xyz/get-quotes/"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.location.replace(\"https://www.truenorthpm.xyz/get-quotes/\" + window.location.search + window.location.hash);"}}],["$","main",null,{"children":["$","p",null,{"children":["This page has moved. ",["$","a",null,{"href":"https://www.truenorthpm.xyz/get-quotes/","children":"Continue to the free local quote match"}],"."]}]}]],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
-b:[["children",{"s":"get-quotes","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/28g-h0eyxlsez.css?v=20261231c-557e7dda","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/214pspknf09u0.css?v=20261231c-557e7dda","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"AViPha_variable ndDZDG_variable Wcj2Hq_variable tZSrUW_variable D0raua_variable","children":[["$","head",null,{"children":["$","meta",null,{"name":"theme-color","content":"#000000"}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","div",null,{"className":"page","id":"top","children":[["$","div",null,{"className":"ambient","aria-hidden":"true","children":[["$","span",null,{"className":"orb orb-a"}],["$","span",null,{"className":"orb orb-b"}],["$","span",null,{"className":"orb orb-c"}],["$","span",null,{"className":"orb orb-d"}],["$","span",null,{"className":"grain"}]]}],["$","div",null,{"className":"page-storm-bg","aria-hidden":"true"}],["$","$L6",null,{}],["$","main",null,{"id":"main","children":["$","section",null,{"className":"section","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":["$","a",null,{"href":"/","children":"Return to Contractor Intelligence"}]}]]}]}],["$","footer",null,{"className":"site-footer glass","children":[["$","div",null,{"className":"footer-brand","children":[["$","img",null,{"className":"footer-mark","src":"/images/true-north-logo-white.png?v=20261230-logo2","alt":"True North Contractor Intelligence","width":763,"height":647}],["$","div",null,{"children":[["$","p",null,{"className":"sr-only","children":"True North Contractor Intelligence"}],["$","a",null,{"href":"mailto:sales@truenorthdata.pro","children":"sales@truenorthdata.pro"}]]}]]}],["$","nav",null,{"className":"footer-links","aria-label":"Footer","children":[["$","a",null,{"href":"/#lead-packs","children":"Data feeds"}],["$","a",null,{"href":"/#skip-trace","children":"Skip Tracing"}],["$","a",null,{"href":"/#mcp-connector","children":"AI Connector (MCP)"}],["$","a",null,{"href":"/#trigger-lists","children":"Pricing"}],["$","a",null,{"href":"/#contact","children":"County waitlist"}],["$","a",null,{"className":"footer-quiet","href":"/get-quotes/","children":"Homeowner quotes"}],["$","a",null,{"href":"/terms","children":"Terms"}],["$","a",null,{"href":"/privacy","children":"Privacy"}],["$","a",null,{"href":"/refunds","children":"Refunds"}]]}]]}],["$","$L8",null,{}]]}]],[]]}]}]]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Redirecting…"}],["$","meta","1",{"name":"description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 1 free full property preview per day when signed in. Coverage across All 50 US States."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","link","3",{"rel":"canonical","href":"https://www.truenorthpm.xyz/get-quotes/"}],["$","meta","4",{"property":"og:title","content":"Contractor Intelligence"}],["$","meta","5",{"property":"og:description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 1 free full property preview per day when signed in. Coverage across All 50 US States."}],["$","meta","6",{"property":"og:url","content":"https://truenorthdata.pro/"}],["$","meta","7",{"property":"og:site_name","content":"Contractor Intelligence"}],["$","meta","8",{"property":"og:locale","content":"en_US"}],["$","meta","9",{"property":"og:image","content":"https://truenorthdata.pro/og-image.png?v=20261231-ci"}],["$","meta","10",{"property":"og:image:type","content":"image/png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 US states"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],"$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21"]}]}],null]}],"$L22"]}],"p":"$@23","v":null,"s":"$a"}},"u":"$@24","b":"9jOZnUaZ4GfuiCbl192RR"}
-25:I[27201,["$2"],"IconMark"]
-11:null
-17:["$","meta","16",{"name":"twitter:title","content":"Contractor Intelligence"}]
-18:["$","meta","17",{"name":"twitter:description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 1 free full property preview per day when signed in. Coverage across All 50 US States."}]
-19:["$","meta","18",{"name":"twitter:image","content":"https://truenorthdata.pro/og-image.png?v=20261231-ci"}]
-1a:["$","meta","19",{"name":"twitter:image:alt","content":"True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 US states"}]
-1b:["$","meta","20",{"name":"twitter:image:type","content":"image/png"}]
-1c:["$","meta","21",{"name":"twitter:image:width","content":"1200"}]
-1d:["$","meta","22",{"name":"twitter:image:height","content":"630"}]
-1e:["$","link","23",{"rel":"icon","href":"/favicon.ico?v=20261230-logo","sizes":"48x48"}]
-1f:["$","link","24",{"rel":"icon","href":"/images/true-north-icon.png?v=20261230-logo","type":"image/png","sizes":"256x256"}]
-20:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=20261230-logo","sizes":"180x180"}]
-21:["$","$L25","26",{}]
-22:["$","meta",null,{"name":"next-size-adjust","content":""}]
-a:300
-24:true
-a:C
-c:"$undefined"
-9:"$undefined"
-23:"$undefined"
-12:"$undefined"
+c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","meta",null,{"httpEquiv":"refresh","content":"0;url=https://www.truenorthpm.xyz/get-quotes/"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.location.replace(\"https://www.truenorthpm.xyz/get-quotes/\" + window.location.search + window.location.hash);"}}],["$","main",null,{"children":["$","p",null,{"children":["This page has moved. ",["$","a",null,{"href":"https://www.truenorthpm.xyz/get-quotes/","children":"Continue to the free local quote match"}],"."]}]}],["$","$L8",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/0j3hefbc24-uh.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$c"}}]]
+d:[["children",{"s":"get-quotes","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/28g-h0eyxlsez.css?v=20261231c-1e42dd59","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/1m97mv020o-16.css?v=20261231c-1e42dd59","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"AViPha_variable ndDZDG_variable Wcj2Hq_variable tZSrUW_variable D0raua_variable","children":[["$","head",null,{"children":["$","meta",null,{"name":"theme-color","content":"#000000"}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","div",null,{"className":"page","id":"top","children":[["$","div",null,{"className":"ambient","aria-hidden":"true","children":[["$","span",null,{"className":"orb orb-a"}],["$","span",null,{"className":"orb orb-b"}],["$","span",null,{"className":"orb orb-c"}],["$","span",null,{"className":"orb orb-d"}],["$","span",null,{"className":"grain"}]]}],["$","div",null,{"className":"page-storm-bg","aria-hidden":"true"}],["$","$L6",null,{}],["$","main",null,{"id":"main","children":["$","section",null,{"className":"section","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":["$","a",null,{"href":"/","children":"Return to Contractor Intelligence"}]}]]}]}],["$","$L8",null,{}],["$","footer",null,{"className":"site-footer glass","children":[["$","div",null,{"className":"footer-brand","children":[["$","img",null,{"className":"footer-mark","src":"/images/true-north-logo-white.png?v=20261230-logo2","alt":"True North Contractor Intelligence","width":763,"height":647}],["$","div",null,{"children":[["$","p",null,{"className":"sr-only","children":"True North Contractor Intelligence"}],["$","a",null,{"href":"mailto:sales@truenorthdata.pro","children":"sales@truenorthdata.pro"}]]}]]}],["$","nav",null,{"className":"footer-links","aria-label":"Footer","children":[["$","a",null,{"href":"/#lead-packs","children":"Data feeds"}],["$","a",null,{"href":"/#skip-trace","children":"Skip Tracing"}],["$","a",null,{"href":"/#mcp-connector","children":"AI Connector (MCP)"}],["$","a",null,{"href":"/#trigger-lists","children":"Pricing"}],["$","a",null,{"href":"/#contact","children":"County waitlist"}],["$","a",null,{"className":"footer-quiet","href":"/get-quotes/","children":"Homeowner quotes"}],["$","a",null,{"href":"/terms","children":"Terms"}],["$","a",null,{"href":"/privacy","children":"Privacy"}],["$","a",null,{"href":"/refunds","children":"Refunds"}]]}]]}],["$","$La",null,{}]]}]],[]]}]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Redirecting…"}],["$","meta","1",{"name":"description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 3 free lookups per day (customer name & address only — no phone number or email; sign-in required). Coverage across All 50 US States."}],["$","meta","2",{"name":"robots","content":"noindex, follow"}],["$","link","3",{"rel":"canonical","href":"https://www.truenorthpm.xyz/get-quotes/"}],["$","meta","4",{"property":"og:title","content":"Contractor Intelligence"}],["$","meta","5",{"property":"og:description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 3 free lookups per day (customer name & address only — no phone number or email; sign-in required). Coverage across All 50 US States."}],["$","meta","6",{"property":"og:url","content":"https://truenorthdata.pro/"}],["$","meta","7",{"property":"og:site_name","content":"Contractor Intelligence"}],["$","meta","8",{"property":"og:locale","content":"en_US"}],["$","meta","9",{"property":"og:image","content":"https://truenorthdata.pro/og-image.png?v=20261231-ci"}],["$","meta","10",{"property":"og:image:type","content":"image/png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 US states"}],"$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]}],null]}],"$L26"]}],"p":"$@27","v":null,"s":"$c"}},"u":"$@28","b":"3-BPnOQSLM-yALvGuTtFP"}
+29:I[27201,["$2"],"IconMark"]
+13:null
+19:["$","meta","14",{"property":"og:type","content":"website"}]
+1a:["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}]
+1b:["$","meta","16",{"name":"twitter:title","content":"Contractor Intelligence"}]
+1c:["$","meta","17",{"name":"twitter:description","content":"Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 3 free lookups per day (customer name & address only — no phone number or email; sign-in required). Coverage across All 50 US States."}]
+1d:["$","meta","18",{"name":"twitter:image","content":"https://truenorthdata.pro/og-image.png?v=20261231-ci"}]
+1e:["$","meta","19",{"name":"twitter:image:alt","content":"True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 US states"}]
+1f:["$","meta","20",{"name":"twitter:image:type","content":"image/png"}]
+20:["$","meta","21",{"name":"twitter:image:width","content":"1200"}]
+21:["$","meta","22",{"name":"twitter:image:height","content":"630"}]
+22:["$","link","23",{"rel":"icon","href":"/favicon.ico?v=20261230-logo","sizes":"48x48"}]
+23:["$","link","24",{"rel":"icon","href":"/images/true-north-icon.png?v=20261230-logo","type":"image/png","sizes":"256x256"}]
+24:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=20261230-logo","sizes":"180x180"}]
+25:["$","$L29","26",{}]
+26:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+28:true
+c:C
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+14:"$undefined"
