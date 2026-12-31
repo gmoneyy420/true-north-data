@@ -32,7 +32,6 @@ export default async function HomePage() {
             <span className="mp-hero-line mp-hero-gold">Contractors</span>
           </h1>
           <p className="mp-hero-tagline">Built for contractors, estimators, remodelers, storm pros &amp; real estate investors—anyone pricing a construction bid or sourcing property leads.</p>
-          <p className="claim-callout claim-callout-hero">Contractor Intelligence turns every roof into a claim-ready package. Upload jobsite photos, get instant square footage, and generate a clean, line-item estimate that separates storm damage from wear and tear, so adjusters see exactly what you see.</p>
           <p className="mp-hero-sub">
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $19.99/mo.
           </p>

@@ -5125,42 +5125,7 @@ body, html { background: #000000; }
   .mp-hero .mp-hero-sub { font-size: 0.9rem; }
 }
 
-/* ===== Photo-based estimate calculator ===== */
-.ec-photo {
-  margin: 0 0 22px;
-  padding: 22px;
-  border-radius: 18px;
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  background: rgba(3, 8, 18, 0.82);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
-  color: #f8fafc;
-}
-.ec-photo.is-dragging { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45); }
-.ec-photo-intro { margin: 8px 0 16px; color: #cbd5e1; line-height: 1.5; max-width: 62rem; }
-.ec-dropzone {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 20px;
-  border-radius: 14px;
-  border: 2px dashed rgba(56, 189, 248, 0.55);
-  background: rgba(8, 20, 38, 0.7);
-}
-.ec-photo-input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-.ec-dropzone-copy { display: grid; gap: 4px; }
-.ec-dropzone-copy strong { font-size: 1.05rem; }
-.ec-dropzone-copy span { color: #94a3b8; font-size: 0.9rem; }
-.ec-dropzone-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.ec-photo-btn {
+.ec-action-btn {
   min-height: 44px;
   padding: 0 18px;
   border-radius: 10px;
@@ -5171,124 +5136,10 @@ body, html { background: #000000; }
   font-weight: 600;
   cursor: pointer;
 }
-.ec-photo-btn-primary {
-  background: #38bdf8;
-  border-color: #7dd3fc;
-  color: #020617;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-}
-.ec-photo-settings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 18px;
-  margin-top: 16px;
-}
-.ec-photo-settings .ec-help { grid-column: 1 / -1; margin: 0; }
-.ec-photo-list {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 12px;
-}
-.ec-photo-chip {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(2, 6, 23, 0.75);
-}
-.ec-photo-chip img {
-  width: 76px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #0f172a;
-}
-.ec-photo-chip-body { display: grid; gap: 6px; min-width: 0; }
-.ec-photo-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ec-photo-view { display: grid; gap: 3px; font-size: 0.75rem; color: #94a3b8; }
-.ec-photo-view select { min-height: 36px; }
-.ec-photo-status { font-size: 0.82rem; color: #7dd3fc; }
-.ec-photo-chip.is-error .ec-photo-status { color: #fca5a5; }
-.ec-photo-remove {
-  min-height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(248, 113, 113, 0.5);
-  background: transparent;
-  color: #fecaca;
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-.ec-analyzing {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 0 0;
-  color: #fde68a;
-  font-weight: 600;
-}
-.ec-spinner {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid rgba(253, 230, 138, 0.3);
-  border-top-color: #fde68a;
-  animation: ec-spin 0.8s linear infinite;
-}
-@keyframes ec-spin { to { transform: rotate(360deg); } }
-.ec-photo-results { margin-top: 16px; display: grid; gap: 14px; }
-.ec-photo-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.ec-photo-metrics > div {
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(8, 20, 38, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  display: grid;
-  gap: 4px;
-}
-.ec-photo-metrics span { color: #94a3b8; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.ec-photo-metrics strong { font-size: 1.35rem; color: #fef08a; }
-.ec-tune { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ec-tune button {
-  min-height: 40px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.5);
-  background: rgba(2, 6, 23, 0.8);
-  color: #e0f2fe;
-  font: inherit;
-  cursor: pointer;
-}
-.ec-notes {
-  padding: 14px 16px;
-  border-radius: 12px;
-  border-left: 4px solid #f59e0b;
-  background: rgba(8, 20, 38, 0.7);
-}
-.ec-notes ul { margin: 8px 0 0; padding-left: 18px; color: #e2e8f0; line-height: 1.5; }
+
 .ec-table th:nth-child(n + 2), .ec-table td { white-space: nowrap; }
 .ec-print { margin-top: 10px; }
 @media (max-width: 720px) {
-  .ec-photo { padding: 16px; }
-  .ec-photo-settings { grid-template-columns: 1fr; }
-  .ec-photo-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ec-photo-chip { grid-template-columns: 64px minmax(0, 1fr); }
-  .ec-photo-chip img { width: 64px; height: 52px; }
-  .ec-photo-remove { grid-column: 2; justify-self: start; }
-  .ec-dropzone { padding: 16px; }
-  .ec-dropzone-actions, .ec-dropzone-actions .ec-photo-btn { width: 100%; }
-}
 
 /* ===== Wisconsin regional live data feeds ===== */
 .tsm-wi-regions { display: grid; gap: 12px; margin-top: 10px; }
@@ -5329,7 +5180,6 @@ body, html { background: #000000; }
     color: #000000 !important;
   }
   #estimate-calculator .ec-bg,
-  #estimate-calculator .ec-photo,
   #estimate-calculator .ec-controls,
   #estimate-calculator .ec-copy,
   #estimate-calculator .ec-print { display: none !important; }

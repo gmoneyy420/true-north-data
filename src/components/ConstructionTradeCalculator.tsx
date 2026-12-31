@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { copyText } from "@/lib/inquiryMailto";
-import { TRADES, type TradeId } from "@/lib/constructionTrades";
+import { DEFAULT_ESTIMATE_MARGIN, TRADES, type TradeId } from "@/lib/constructionTrades";
 
 type CustomItem = { id: number; label: string; quantity: string; unit: string; rate: string };
 type Row = { label: string; basis: string; quantity: number; unit: string; rate: number; amount: number };
@@ -59,7 +59,7 @@ export function ConstructionTradeCalculator({
   const [extras, setExtras] = useState<Record<number, string>>({});
   const [items, setItems] = useState<CustomItem[]>([]);
   const [nextId, setNextId] = useState(1);
-  const [margin, setMargin] = useState("");
+  const [margin, setMargin] = useState(String(DEFAULT_ESTIMATE_MARGIN));
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   const unit = custom ? customUnit.trim() || "units" : option.unit;
@@ -74,6 +74,7 @@ export function ConstructionTradeCalculator({
   let valid = qtyValid && [materialOverride, laborOverride, customPrep, customDisposal, customPermit].every((v) => validNumber(v)) && validNumber(margin, 500);
   const extraRows: Row[] = [];
   (config.extras ?? []).forEach((extra, index) => {
+    if (trade === "siding" && /underlayment|ice.{0,5}(water|shield)|ridge|roofing/i.test(extra.label)) return;
     const value = extras[index];
     if (value === undefined) return;
     const ok = validNumber(value);
@@ -177,11 +178,8 @@ export function ConstructionTradeCalculator({
                 <label className="ec-label" htmlFor="ct-work">Work / Material Type</label>
                 <select id="ct-work" value={optionIndex} onChange={(e) => {
                   const index = Number(e.target.value);
-                  const next = config.options[index];
-                  if (next.unit !== option.unit) {
-                    setQuantity("");
-                    setExtras({});
-                  }
+                  setQuantity("");
+                  setExtras({});
                   setOptionIndex(index);
                   setMaterialOverride("");
                   setLaborOverride("");
@@ -214,7 +212,7 @@ export function ConstructionTradeCalculator({
               {numberField("ct-labor", "Labor rate per " + unit, laborOverride, setLaborOverride, custom ? "0.00" : option.labor.toFixed(2))}
             </div>
             <p className="ec-help ec-trade-help">
-              {custom ? "Enter your own material and labor rates, or add custom line items below." : "Leave rate fields blank to use the planning rates shown, or enter your own rates."}
+              {custom ? "Enter your own direct material and labor costs, or add custom line items below. Overhead and profit is added once below; set it to 0 if your rates already include it." : "Leave rate fields blank to use the planning rates shown, or enter your own rates."}
             </p>
 
             <fieldset className="ec-field ec-fieldset">
@@ -230,7 +228,7 @@ export function ConstructionTradeCalculator({
                     <span>{a.label}</span>
                   </label>
                 ))}
-                {(config.extras ?? []).filter((extra) => extra.unit === unit || extra.unit === "unit").map((extra) => {
+                {(config.extras ?? []).filter((extra) => (extra.unit === unit || extra.unit === "unit") && !(trade === "siding" && /underlayment|ice.{0,5}(water|shield)|ridge|roofing/i.test(extra.label))).map((extra) => {
                   const index = (config.extras ?? []).indexOf(extra);
                   const checked = extras[index] !== undefined;
                   return (
@@ -289,19 +287,19 @@ export function ConstructionTradeCalculator({
                       </div>
                       {numberField("ct-item-rate-" + item.id, "Rate ($)", item.rate, (v) => updateItem(item.id, { rate: v }))}
                     </div>
-                    <button type="button" className="ec-photo-btn" onClick={() => setItems((current) => current.filter((x) => x.id !== item.id))}>
+                    <button type="button" className="ec-action-btn" onClick={() => setItems((current) => current.filter((x) => x.id !== item.id))}>
                       Remove custom item {index + 1}
                     </button>
                   </div>
                 ))}
-                <button type="button" className="ec-photo-btn" onClick={() => {
+                <button type="button" className="ec-action-btn" onClick={() => {
                   setItems((current) => [...current, { id: nextId, label: "", quantity: "", unit: "", rate: "" }]);
                   setNextId((id) => id + 1);
                 }}>Add Custom Line Item</button>
               </div>
             </fieldset>
 
-            {numberField("ct-margin", "Overhead & Profit Margin (%)", margin, setMargin, "0", 500)}
+            {numberField("ct-margin", "Overhead & Profit Margin (%)", margin, setMargin, "20", 500)}
 
             {!valid && (
               <p className="ec-help ec-error" role="alert">
