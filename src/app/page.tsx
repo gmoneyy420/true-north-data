@@ -9,7 +9,6 @@ import { SkipTraceCredits } from "@/components/SkipTraceCredits";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SiteShell } from "@/components/SiteShell";
 import { WaitlistForm } from "@/components/WaitlistForm";
-import { SponsoredBanner } from "@/components/SponsoredBanner";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
 export default async function HomePage() {
@@ -38,7 +37,7 @@ export default async function HomePage() {
           </p>
           <div className="aerial-callout aerial-callout-hero">
             <h2>100% Free Construction Bidding &amp; Estimator Tool</h2>
-            <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. Signed-in users also get 1 free full property preview per day.</p>
+            <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. You also get 3 free lookups per day (customer name & address only — no phone number or email; sign-in required).</p>
           </div>
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="https://app.truenorthdata.pro">
@@ -119,8 +118,6 @@ export default async function HomePage() {
 
       <TriggerSignalsMap />
 
-      <SponsoredBanner id="tnds-ad-slot-mid" />
-
       <MediaPricing />
 
       <SkipTraceCredits />
@@ -178,8 +175,6 @@ export default async function HomePage() {
         <WaitlistForm />
       </section>
       <HomeFaq />
-
-      <SponsoredBanner id="tnds-ad-slot-footer" />
     </SiteShell>
   );
 }

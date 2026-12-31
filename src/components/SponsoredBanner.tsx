@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 type SponsoredBannerProps = {
-  id: "tnds-ad-slot-mid" | "tnds-ad-slot-footer";
+  id?: "tnds-ad-slot-footer";
 };
 
-export function SponsoredBanner({ id }: SponsoredBannerProps) {
+export function SponsoredBanner({ id = "tnds-ad-slot-footer" }: SponsoredBannerProps) {
+  const pathname = usePathname();
+  const pricingHref = pathname === "/" ? "#pricing" : "/#pricing";
   useEffect(() => {
     // Sponsored slot: replace the contents of [data-tnds-ad-content] with a
     // Google AdSense unit or a direct sponsor banner image when available.
-    if (id !== "tnds-ad-slot-mid") return;
-
-    // Keep the floating assistant from covering either sponsored banner.
+    // Keep the floating assistant from covering the sponsored banner.
     let frame = 0;
     const toggle = () => document.querySelector<HTMLButtonElement>(".tna-toggle");
 
@@ -55,19 +56,16 @@ export function SponsoredBanner({ id }: SponsoredBannerProps) {
   }, [id]);
 
   return (
-    <aside className="tnds-ad-banner" id={id} aria-label="Sponsored advertising" data-ad-placement={id === "tnds-ad-slot-mid" ? "mid" : "footer"}>
+    <aside className="tnds-ad-banner" id={id} aria-label="Sponsored advertising" data-ad-placement="footer">
       {/* Ad placement: Google AdSense <ins class="adsbygoogle"> or direct sponsor image */}
       <div className="tnds-ad-content" id={id + "-content"} data-tnds-ad-content="">
         <div className="tnds-ad-copy">
           <p className="tnds-ad-label">SPONSORED · ADVERTISING</p>
-          <p className="tnds-ad-text">Roofing, exterior &amp; construction supplier slot — ready for AdSense or a direct sponsor.</p>
+          <p className="tnds-ad-text">Roofing and exterior supplier slot, ready for AdSense or a direct sponsor</p>
         </div>
         <div className="tnds-ad-actions">
-          <a className="tnds-ad-sponsor" href="mailto:sales@truenorthdata.pro?subject=Sponsored%20Banner%20Inquiry%20-%20Contractor%20Intelligence">
-            Sponsor This Slot
-          </a>
-          <a className="tnds-ad-upgrade" href="https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J">
-            Unlock Everything — Pro Edition ($9.99/mo)
+          <a className="tnds-ad-upgrade" href={pricingHref}>
+            Upgrade to Pro
           </a>
         </div>
       </div>

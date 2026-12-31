@@ -83,6 +83,7 @@ export function MediaPricing() {
   return (
     <section className="mp-pricing" id="lead-packs" aria-labelledby="mp-pricing-title">
       <span id="plans" aria-hidden="true" />
+      <span id="pricing" aria-hidden="true" />
       <div className="mp-pricing-map" aria-hidden="true" />
       <header className="mp-pricing-head">
         <a className="mp-pricing-brand" href="#top" aria-label="True North Contractor Intelligence">
@@ -111,7 +112,7 @@ export function MediaPricing() {
       <div className="bidding-pricing-note">
         <p>
           Start free: Contractor Intelligence's exterior construction bidding and estimator tool is 100% free for everyone, with no subscription, credit card, or API key required.
-          Sign in to test 1 free full property preview per day with owner names, addresses, and CSV export.
+          Get 3 free lookups per day (customer name &amp; address only — no phone number or email; sign-in required).
         </p>
         <a href="https://app.truenorthdata.pro">Open Contractor Intelligence →</a>
       </div>

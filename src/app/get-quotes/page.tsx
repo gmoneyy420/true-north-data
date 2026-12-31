@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SponsoredBanner } from "@/components/SponsoredBanner";
 
 const DESTINATION = "https://www.truenorthpm.xyz/get-quotes/";
 
@@ -22,6 +23,7 @@ export default function GetQuotesPage() {
           This page has moved. <a href={DESTINATION}>Continue to the free local quote match</a>.
         </p>
       </main>
+      <SponsoredBanner />
     </>
   );
 }

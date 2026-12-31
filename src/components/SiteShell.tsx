@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { FloatingAssistant } from "./FloatingAssistant";
 import { SiteHeader } from "./SiteHeader";
+import { SponsoredBanner } from "./SponsoredBanner";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="page-storm-bg" aria-hidden="true" />
         <SiteHeader />
         <main id="main">{children}</main>
+        <SponsoredBanner />
         <SiteFooter />
         <FloatingAssistant />
       </div>

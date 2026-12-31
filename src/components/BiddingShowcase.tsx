@@ -45,16 +45,15 @@ export function BiddingShowcase() {
 
         <article className="glass info-card bidding-card" id="free-previews">
           <p className="panel-kicker">Free · Sign-in required</p>
-          <h3>1 Free Daily Full Preview</h3>
+          <h3>3 Free Lookups per Day</h3>
           <p>
-            Sign in to test 1 real, unmasked property preview per day in an area of your choice.
-            See the owner name and street address and export that preview to CSV, with no API key needed.
+            Get 3 free lookups per day (customer name &amp; address only — no phone number or email; sign-in required) in an area of your choice, with no API key needed.
           </p>
           <p>
             Ready for ongoing property trigger leads and CSV exports? Get Pro Edition for $9.99/mo. Unlocks everything across All 50 States — full property trigger feeds, weekly CSVs, bid tools, and AI/MCP connector access. Supported by paid ads.
           </p>
           <div className="bidding-card-links">
-            <a className="bidding-link" href="https://app.truenorthdata.pro">Try 1 free daily preview →</a>
+            <a className="bidding-link" href="https://app.truenorthdata.pro">Sign in for 3 free lookups per day →</a>
             <a className="bidding-link" href="#plans">View Pro Edition →</a>
           </div>
         </article>

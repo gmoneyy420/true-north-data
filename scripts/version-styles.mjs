@@ -23,7 +23,7 @@ function walk(dir) {
 }
 const homePath = path.join(out, "index.html");
 let home = fs.readFileSync(homePath, "utf8");
-for (const id of ["tnds-ad-slot-mid", "tnds-ad-slot-footer"]) {
+for (const id of ["tnds-ad-slot-footer"]) {
   const opening = '<aside class="tnds-ad-banner" id="' + id + '"';
   const start = home.indexOf(opening);
   if (start === -1) throw new Error("Missing sponsored banner: " + id);
