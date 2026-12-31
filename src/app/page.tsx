@@ -6,6 +6,7 @@ import { McpConnector } from "@/components/McpConnector";
 import { MediaPricing } from "@/components/MediaPricing";
 import { SiteShell } from "@/components/SiteShell";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { SponsoredBanner } from "@/components/SponsoredBanner";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
 export default async function HomePage() {
@@ -136,6 +137,8 @@ export default async function HomePage() {
 
       <TriggerSignalsMap />
 
+      <SponsoredBanner id="tnds-ad-slot-mid" />
+
       <MediaPricing />
 
       <MultiTradeEstimator />
@@ -190,6 +193,7 @@ export default async function HomePage() {
         </div>
         <WaitlistForm />
       </section>
+      <SponsoredBanner id="tnds-ad-slot-footer" />
     </SiteShell>
   );
 }

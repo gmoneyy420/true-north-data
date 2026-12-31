@@ -21,5 +21,20 @@ function walk(dir) {
     }
   }
 }
+const homePath = path.join(out, "index.html");
+let home = fs.readFileSync(homePath, "utf8");
+for (const id of ["tnds-ad-slot-mid", "tnds-ad-slot-footer"]) {
+  const opening = '<aside class="tnds-ad-banner" id="' + id + '"';
+  const start = home.indexOf(opening);
+  if (start === -1) throw new Error("Missing sponsored banner: " + id);
+  const inner = home.indexOf('<div class="tnds-ad-content"', start);
+  if (inner === -1) throw new Error("Missing sponsored banner content: " + id);
+  const marker = "<!-- " + id + ": insert Google AdSense unit or direct sponsor banner into #" + id + "-content -->";
+  if (!home.includes(marker)) {
+    home = home.slice(0, start) + marker + home.slice(start);
+  }
+}
+fs.writeFileSync(homePath, home);
+
 walk(out);
 console.log("Stylesheet cache version:", version);
