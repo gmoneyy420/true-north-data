@@ -107,10 +107,7 @@ function Card({ card }: { card: MediaCard }) {
       <ul className="mp-card-points">
         {card.points.map((point) =>
           point === AERIAL_POINT ? (
-            <li key={point} className="mp-aerial-highlight">
-              <strong>Aerial Roof Imaging &amp; Overhead Satellite Measurement</strong>
-              <span>Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</span>
-            </li>
+            <li key={point}>Aerial Roof Imaging &amp; Overhead Satellite Measurement — Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</li>
           ) : (
             <li key={point} className={(card.featured && point === "100 full previews") || (card.id === "trigger-5-regions" && point === "50 full previews") ? "mp-preview-highlight" : undefined}>{point}</li>
           )
