@@ -20,8 +20,9 @@ export const TRIGGER_PACKS: ConsumerPack[] = [
     badge: "5 regions · monthly",
     featured: false,
     summary:
-      "Monthly subscription to weekly contractor trigger CSVs across 5 regions anywhere in the US. Includes AI MCP Connector access.",
+      "Monthly subscription to weekly contractor trigger CSVs across 5 regions anywhere in the US. Includes 50 full previews and AI MCP Connector access.",
     bullets: [
+      "50 full previews",
       "5 regions, refreshed every Monday · Aerial Roof Imaging & Overhead Satellite Measurement",
       "Stacked NOAA severe storms, winter weather, FEMA risk scores, and Census housing-age data · Ad-supported",
       "Cancel anytime",

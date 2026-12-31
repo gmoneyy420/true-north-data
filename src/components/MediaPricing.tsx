@@ -28,6 +28,7 @@ const FEEDS: MediaCard[] = [
     triggers:
       "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
     points: [
+      "50 full previews",
       AERIAL_POINT,
       "Weekly CSVs every Monday for your 5 regions",
       "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
@@ -111,7 +112,7 @@ function Card({ card }: { card: MediaCard }) {
               <span>Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</span>
             </li>
           ) : (
-            <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
+            <li key={point} className={(card.featured && point === "100 full previews") || (card.id === "trigger-5-regions" && point === "50 full previews") ? "mp-preview-highlight" : undefined}>{point}</li>
           )
         )}
       </ul>

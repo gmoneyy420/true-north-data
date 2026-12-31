@@ -483,7 +483,7 @@ export function TriggerSignalsMap() {
                   </ul>
                 </div>
                 <a className="tsm-cta" href={CITY_CHECKOUT} target="_blank" rel="noopener noreferrer">
-                  Unlock {selectedCity} Live Feed — $9.99/mo 5-Region Weekly
+                  Unlock {selectedCity} Live Feed — $9.99/mo 5-Region Weekly · 50 full previews
                 </a>
                 <a className="tsm-city-app-link" href={"https://app.truenorthdata.pro/?" + new URLSearchParams({ state: state.code, city: selectedCity }).toString()}>
                   Open {selectedCity} in the app
