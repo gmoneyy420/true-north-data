@@ -87,7 +87,7 @@ function Card({ card }: { card: MediaCard }) {
       <ul className="mp-card-points">
         {card.points.map((point) =>
           point === AERIAL_POINT ? (
-            <li key={point}>Aerial Roof Imaging &amp; Overhead Satellite Measurement — Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</li>
+            <li key={point}>Aerial Roof Imaging &amp; Satellite Roofline Measurement — Roof geometry, square footage, and pitch for faster bids and 0–100 opportunity scoring</li>
           ) : (
             <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
           )
@@ -123,12 +123,19 @@ export function MediaPricing() {
 
       <p className="mp-pricing-intro">
         Weekly contractor trigger CSVs across all 50 US states, delivered every Monday and filtered to your checkout area.
-        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes Aerial Roof Imaging &amp; Overhead Satellite Measurement in the Estimates tab and AI MCP Connector access.
+        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes Aerial Roof Imaging &amp; Satellite Roofline Measurement and AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">
         <i aria-hidden="true" /> Nationwide Monthly Data Plans
       </p>
+      <div className="bidding-pricing-note">
+        <p>
+          Start free: Contractor Intelligence's 12-trade bidding and estimator tool is 100% free for everyone, with no subscription, credit card, or API key required.
+          Sign in to test 3 free full property previews per day with owner names, addresses, and CSV export.
+        </p>
+        <a href="https://app.truenorthdata.pro">Open Contractor Intelligence →</a>
+      </div>
       <div className="mp-grid">
         {FEEDS.map((card) => (
           <Card card={card} key={card.id} />

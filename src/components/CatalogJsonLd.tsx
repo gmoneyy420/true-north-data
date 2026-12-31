@@ -4,7 +4,7 @@ import { HOME_FAQ } from "@/lib/faq";
 import { SITE_URL as SITE, SEO_IMAGE } from "@/lib/seo";
 
 const description =
-  "Find roofing storm leads, measure roofs with aerial imagery, and build 12-trade construction estimates across All 50 US States with Contractor Intelligence.";
+  "Use the 100% free 12-trade construction bidding and estimator tool, measure roofs with aerial imagery, and find property leads across All 50 US States with Contractor Intelligence.";
 
 export function CatalogJsonLd() {
   const offers = TRIGGER_PACKS.map((pack) => {
@@ -67,8 +67,9 @@ export function CatalogJsonLd() {
         publisher: { "@id": SITE + "/#organization" },
         featureList: [
           "Roofing storm leads and weekly contractor data feeds",
-          "Aerial Roof Imaging & Overhead Satellite Measurement",
-          "12-trade construction Estimate Calculator",
+          "100% free 12-trade construction bidding and estimator tool",
+          "Aerial Roof Imaging & Satellite Roofline Measurement",
+          "3 free daily full property previews for signed-in users",
           "AI Connector (MCP)",
         ],
         offers,

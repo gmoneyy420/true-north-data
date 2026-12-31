@@ -1,3 +1,4 @@
+import { BiddingShowcase } from "@/components/BiddingShowcase";
 import { HomeFaq } from "@/components/HomeFaq";
 import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
 import { MultiTradeEstimator } from "@/components/MultiTradeEstimator";
@@ -36,15 +37,18 @@ export default async function HomePage() {
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 US states — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $19.99/mo.
           </p>
           <div className="aerial-callout aerial-callout-hero">
-            <h2>Aerial Roof Imaging &amp; Overhead Satellite Measurement</h2>
-            <p>Look up any property by address or GPS coordinates, view the overhead satellite image, and trace the roof edges to measure square footage — built right into Contractor Intelligence's Estimates tab.</p>
+            <h2>100% Free <span style={{ whiteSpace: "nowrap" }}>12-Trade</span> Construction Bidding &amp; Estimator Tool</h2>
+            <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. Signed-in users also get 3 free full property previews per day.</p>
           </div>
           <div className="mp-hero-actions">
-            <a className="mp-btn mp-btn-primary" href="#plans">
+            <a className="mp-btn mp-btn-primary" href="https://app.truenorthdata.pro">
+              Open Free Estimator
+            </a>
+            <a className="mp-btn mp-btn-ghost" href="#plans">
               View Data Plans
             </a>
-            <a className="mp-btn mp-btn-ghost" href="#aerial-roof-imaging">
-              Explore Aerial Measurement
+            <a className="mp-btn mp-btn-ghost" href="#free-estimator">
+              Explore App Features
             </a>
           </div>
         </div>
@@ -55,6 +59,8 @@ export default async function HomePage() {
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       </section>
+
+      <BiddingShowcase />
 
       <section className="mp-signals" id="signals" aria-label="Nationwide storm-chaser and homeowner signals">
         <div className="mp-signals-map" aria-hidden="true" />
@@ -106,31 +112,6 @@ export default async function HomePage() {
             <span>Nationwide Coverage</span>
             All 50 States · 33,642 US ZIP codes · 3,125 counties
           </p>
-        </div>
-      </section>
-
-      <section className="section aerial-feature-section" id="aerial-roof-imaging" aria-labelledby="aerial-roof-title">
-        <div className="section-heading">
-          <p className="eyebrow">Key feature · Included in both monthly plans</p>
-          <h2 id="aerial-roof-title">Aerial Roof Imaging &amp; Overhead Satellite Measurement</h2>
-          <p>Look up any property by address or GPS coordinates, view the overhead satellite image, and trace the roof edges to measure square footage — built right into Contractor Intelligence's Estimates tab.</p>
-        </div>
-        <div className="card-grid three">
-          <article className="glass info-card">
-            <p className="panel-kicker">01 · Find the property</p>
-            <h3>Address or GPS lookup</h3>
-            <p>Enter a street address or GPS coordinates in Contractor Intelligence's Estimates tab to find the property.</p>
-          </article>
-          <article className="glass info-card">
-            <p className="panel-kicker">02 · See the roof</p>
-            <h3>Overhead satellite view</h3>
-            <p>View the roof from above with aerial roof imaging across all 50 US states.</p>
-          </article>
-          <article className="glass info-card">
-            <p className="panel-kicker">03 · Measure the roof</p>
-            <h3>Trace to measure square footage</h3>
-            <p>Trace the roof edges on the image to measure roof square footage, then pair your measurement with jobsite photos for a line-item estimate.</p>
-          </article>
         </div>
       </section>
 

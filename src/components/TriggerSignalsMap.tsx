@@ -248,7 +248,7 @@ export function TriggerSignalsMap() {
             street addresses shown before checkout.
           </p>
           <p className="tsm-intro">
-            Also included: Aerial Roof Imaging &amp; Overhead Satellite Measurement. In the Estimates tab, look up a property by address or GPS coordinates and trace its roof on the overhead satellite image to measure square footage.
+            Also included: Aerial Roof Imaging &amp; Satellite Roofline Measurement. In the 100% free Estimates tab, look up a property by address or GPS coordinates and trace its roof on the overhead satellite image. Roof geometry, square footage, and pitch help you prepare bids faster and contribute to the 0–100 opportunity score.
           </p>
         </header>
 

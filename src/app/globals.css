@@ -5818,3 +5818,190 @@ main > .mp-hero > .mp-hero-inner {
 .mp-pricing > .mp-grid > .mp-card .mp-card-points {
   margin-bottom: 18px;
 }
+
+
+/* Free bidding and estimator showcase */
+.bidding-showcase .section-heading,
+.bidding-showcase .section-heading > p:last-child {
+  max-width: 54rem;
+}
+.bidding-showcase .section-heading > p:last-child {
+  color: #d5dbe3;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+.bidding-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  align-items: center;
+  padding: 30px;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(12, 25, 44, 0.96), rgba(4, 10, 20, 0.96));
+  margin-bottom: 18px;
+}
+.bidding-main *,
+.bidding-card,
+.bidding-card * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.bidding-showcase h3 {
+  overflow-wrap: normal;
+}
+.bidding-main h3 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+.bidding-main p:not(.panel-kicker) {
+  margin: 0;
+}
+.bidding-main-copy > p:last-child,
+.bidding-showcase .bidding-card > p:not(.panel-kicker) {
+  color: #d5dbe3;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.bidding-trades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bidding-trades li {
+  padding: 7px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f1f5f9;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.bidding-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bidding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.bidding-showcase .bidding-card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.bidding-card h3 {
+  margin-top: 8px;
+}
+.bidding-card > .bidding-link,
+.bidding-card > .bidding-card-links {
+  margin-top: auto;
+}
+.bidding-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+.bidding-showcase a.bidding-link,
+.bidding-pricing-note a,
+.ec-section a.estimator-app-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #7dd3fc;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+.bidding-showcase a.bidding-link {
+  padding-top: 12px;
+  align-self: flex-start;
+}
+.mp-hero .mp-hero-actions .mp-btn,
+.bidding-showcase .mp-btn {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  text-align: center;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+.mp-pricing .bidding-pricing-note {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto 22px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 12px;
+  background: rgba(3, 10, 22, 0.88);
+  color: #e2e8f0;
+  line-height: 1.6;
+  text-align: center;
+}
+.mp-pricing .bidding-pricing-note p {
+  margin: 0;
+}
+.ec-section .aerial-callout a.estimator-app-link {
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .bidding-main,
+  .bidding-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bidding-main {
+    padding: 18px;
+    gap: 18px;
+  }
+  .bidding-actions .mp-btn {
+    width: 100%;
+  }
+  .bidding-showcase .bidding-card {
+    padding: 18px;
+  }
+  .mp-hero .mp-hero-actions > .mp-btn {
+    width: 100%;
+  }
+  .mp-pricing .bidding-pricing-note {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .bidding-showcase .section-heading h2 {
+    font-size: clamp(1.5rem, 6.8vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .bidding-showcase .bidding-main h3,
+  .bidding-showcase .bidding-card h3 {
+    font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+  }
+  .bidding-showcase .section-heading > p:last-child {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .bidding-showcase .section-heading h2 {
+    font-size: 1.45rem;
+  }
+}
