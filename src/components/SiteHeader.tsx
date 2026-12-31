@@ -30,15 +30,6 @@ export function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="nav-shell">
-        <a className="brand" href="/" onClick={() => setOpen(false)}>
-          <img
-            className="brand-logo"
-            src="/images/true-north-logo-horizontal.png?v=20261230-logo2"
-            alt="True North Data Services"
-            width={849}
-            height={216}
-          />
-        </a>
         <nav className="nav-desktop" aria-label="Primary">
           {links.map((link) => (
             <a key={link.href} href={link.href}>

@@ -5558,3 +5558,36 @@ body, html { background: #000000; }
 @media (max-width: 600px) {
   .aerial-callout { padding: 14px 16px; }
 }
+
+/* Right-aligned navigation and hero flush beneath the navbar */
+.site-header .nav-shell {
+  justify-content: flex-end;
+}
+.site-header {
+  margin-bottom: 0;
+}
+main:has(> .mp-hero) {
+  margin-top: 0;
+  padding-top: 0;
+}
+main > .mp-hero {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  justify-content: flex-start;
+}
+main > .mp-hero > .mp-hero-map {
+  margin-top: 0;
+}
+main > .mp-hero > .mp-hero-inner {
+  margin-top: 0;
+  padding-top: 12px;
+}
+@media (max-width: 980px) {
+  main > .mp-hero > .mp-hero-map {
+    background-position: right top;
+  }
+  main > .mp-hero > .mp-hero-inner {
+    padding-top: 8px;
+  }
+}
