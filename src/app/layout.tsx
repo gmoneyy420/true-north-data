@@ -38,11 +38,11 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Nationwide Contractor Trigger Lists | True North Data Services";
+const title = "Contractor Intelligence";
 const description =
   "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS & aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-image.png?v=20261230-logo2",
+  url: "https://truenorthdata.pro/og-image.png?v=20261231-ci",
   width: 1200,
   height: 630,
   type: "image/png",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://truenorthdata.pro/",
-    siteName: "True North Data Services",
+    siteName: "Contractor Intelligence",
     type: "website",
     locale: "en_US",
     images: [previewImage],
