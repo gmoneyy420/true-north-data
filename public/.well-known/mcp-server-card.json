@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-  "name": "pro.truenorthdata/true-north-data-services",
-  "title": "True North Data",
+  "name": "pro.truenorthdata/true-north-contractor-intelligence",
+  "title": "True North Contractor Intelligence",
   "description": "Search contractor property and weather triggers across All 50 US states. Weekly plans & CSV export.",
   "version": "1.1.0",
   "websiteUrl": "https://truenorthdata.pro",
