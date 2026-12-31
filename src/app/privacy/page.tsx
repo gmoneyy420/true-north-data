@@ -43,6 +43,22 @@ export default function PrivacyPage() {
           details by emailing{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
+        <h2 id="privacy-opt-out">Opt Out — Remove Your Personal Information (Free)</h2>
+        <p>
+          Anyone may request permanent removal of their personal information from True North Contractor
+          Intelligence, including both the website and the app, at no cost ($0). No account or sign-in is
+          required. Once we receive your request, we will immediately suppress your information and complete
+          full processing within 5–10 business days, honoring all state privacy and takedown laws.
+        </p>
+        <p>
+          The opt-out form collects your full name, property address, city, state, ZIP code, confirmation
+          email, and any optional note. These details are sent to our app to process your request. We use
+          them only to process and confirm your removal and to keep a suppression record that prevents your
+          information from being added again.
+        </p>
+        <p>
+          <a className="privacy-opt-out" href="/#opt-out">Opt Out / Remove My Info</a>
+        </p>
       </LegalArticle>
     </SiteShell>
   );

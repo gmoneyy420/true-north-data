@@ -45,6 +45,7 @@ export function ThankYouContent() {
         </main>
         <footer className="hq-footer">
           <p>True North Local Quote Match · Wisconsin, Minnesota &amp; Iowa</p>
+          <a className="footer-opt-out" href="/#opt-out">Opt Out / Remove My Info</a>
         </footer>
       </div>
     );

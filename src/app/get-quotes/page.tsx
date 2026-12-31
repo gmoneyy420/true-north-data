@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SponsoredBanner } from "@/components/SponsoredBanner";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const DESTINATION = "https://www.truenorthpm.xyz/get-quotes/";
 
@@ -24,6 +25,7 @@ export default function GetQuotesPage() {
         </p>
       </main>
       <SponsoredBanner />
+      <SiteFooter />
     </>
   );
 }

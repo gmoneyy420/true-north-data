@@ -1,5 +1,6 @@
 import { BiddingShowcase } from "@/components/BiddingShowcase";
 import { HomeFaq } from "@/components/HomeFaq";
+import { OptOutSection } from "@/components/OptOutSection";
 import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
 import { EstimateCalculator } from "@/components/EstimateCalculator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
@@ -175,6 +176,8 @@ export default async function HomePage() {
         <WaitlistForm />
       </section>
       <HomeFaq />
+
+      <OptOutSection />
     </SiteShell>
   );
 }

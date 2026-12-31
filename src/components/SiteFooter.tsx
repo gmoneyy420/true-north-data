@@ -20,6 +20,7 @@ export function SiteFooter() {
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="/refunds">Refunds</a>
+        <a className="footer-opt-out" href="/#opt-out">Opt Out / Remove My Info</a>
       </nav>
     </footer>
   );
