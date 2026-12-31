@@ -104,9 +104,10 @@ export function OptOutSection() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
-    const payload = Object.fromEntries(
+    const { note, ...requiredFields } = Object.fromEntries(
       Object.entries(fields).map(([key, value]) => [key, value.trim()]),
     ) as Fields;
+    const payload = { ...requiredFields, notes: note };
 
     if (!payload.fullName || !payload.propertyAddress || !payload.city || !payload.state || !payload.zip || !payload.email) {
       setError("Please complete all required fields. The note is optional.");
@@ -263,7 +264,7 @@ export function OptOutSection() {
                   <span>Optional Note</span>
                   <textarea
                     id="opt-out-note"
-                    name="note"
+                    name="notes"
                     rows={3}
                     maxLength={1000}
                     value={fields.note}

@@ -4,24 +4,44 @@ import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
 import { CONTACT_EMAIL } from "@/lib/packs";
 
-export const metadata: Metadata = pageMetadata("/terms/", "Read the Terms of Service and commercial data license for Contractor Intelligence roofing storm leads, aerial roof measurement, and construction estimating.");
+export const metadata: Metadata = pageMetadata("/terms/", "Read the Terms of Service and commercial data license for True North Contractor Intelligence roofing storm leads, aerial roof measurement, and construction estimating.");
 
 export default function TermsPage() {
   return (
     <SiteShell>
       <LegalArticle eyebrow="Legal" title="Terms of Service & Commercial Data License">
         <p>
-          These terms govern purchases and use of datasets and custom data work from True North Contractor Intelligence, serving Wisconsin, including Eau Claire, WI. Contact:{" "}
+          These terms govern purchases and use of the services, datasets, and custom data work from True North Contractor Intelligence, serving customers across All 50 States, based in Eau Claire, WI. Contact:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
+        <h2>Current Plans and Services</h2>
+        <ul>
+          <li>
+            <strong>Pro Edition — $9.99/mo.</strong> Our monthly subscription unlocks everything across
+            All 50 States. The service is supported by paid/sponsored ads.
+          </li>
+          <li>
+            <strong>Skip-Trace Credit Packs.</strong> These are optional one-time purchases, separate
+            from the Pro Edition subscription: 50 matched leads for $9.99 or 100 matched leads for
+            $14.99. Misses are free — no credit is deducted when no match is found. Credits never expire.
+          </li>
+          <li>
+            <strong>Bid &amp; Proposal Estimator.</strong> The Bid &amp; Proposal Estimator is 100% free.
+            No paid plan or API key is required.
+          </li>
+          <li>
+            <strong>Free daily lookups.</strong> Signed-in free users get 3 free lookups per day. These
+            lookups show the customer/owner name and address only; no phone number or email is included.
+          </li>
+        </ul>
         <h2>Internal Business Use License</h2>
         <p>
-          The $49 Single County / City pack, the $159 Statewide Monthly pack, and the $109 Statewide
-          Commercial Parcels Snapshot are licensed for the buyer&apos;s internal business use. You may use
+          Data accessed through Pro Edition, Skip-Trace Credit Packs, and free daily lookups is licensed
+          for your internal business use. You may use
           those records to research markets, qualify opportunities, and support your own outreach and
           analysis.
         </p>
-        <h2>No resale or redistribution on internal-use packs</h2>
+        <h2>No resale or redistribution under the internal-use license</h2>
         <p>
           Under the Internal Business Use License, you may not resell, republish, sublicense, or
           redistribute the files, extracts, or a substantial portion of the records, whether raw or
@@ -30,8 +50,8 @@ export default function TermsPage() {
         <h2>Broker / Enterprise OEM License</h2>
         <p>
           Commercial Redistribution / OEM Resale Rights are granted exclusively under a separate signed
-          Broker / Enterprise OEM License Agreement. Those rights are not included with the internal-use
-          packs.
+          Broker / Enterprise OEM License Agreement. Those rights are not included with Pro Edition,
+          Skip-Trace Credit Packs, or free daily lookups.
         </p>
         <h2>Informational disclaimer</h2>
         <p>
@@ -42,8 +62,8 @@ export default function TermsPage() {
         </p>
         <h2>Orders and delivery</h2>
         <p>
-          Ready-to-buy packs may be purchased by Stripe checkout when a payment link is published, or by
-          invoice or access request. Custom pulls are quoted before work begins. Delivery timing is
+          Pro Edition and Skip-Trace Credit Packs may be purchased through their published Stripe
+          checkout links. Custom data work is quoted before work begins. Delivery timing is
           described on the thank-you page and in the order confirmation.
         </p>
         <h2>Acceptable use</h2>
