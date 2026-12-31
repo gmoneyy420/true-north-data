@@ -24,7 +24,6 @@ type PitchId = "low" | "standard" | "steep";
 type StoriesId = "1" | "2" | "3";
 type AddonId = "tearoff" | "underlayment" | "ventilation" | "permits";
 
-const MIN_AREA = 600;
 const MAX_AREA = 6000;
 
 const roofMaterials = [
@@ -160,8 +159,9 @@ const num = (value: number) =>
 
 export function EstimateCalculator() {
   const [projectId, setProjectId] = useState<ProjectId>("roof");
-  const [area, setArea] = useState(2000);
-  const [areaInput, setAreaInput] = useState("2000");
+  const [area, setArea] = useState(0);
+  const [areaInput, setAreaInput] = useState("");
+  const [squaresInput, setSquaresInput] = useState<string | null>(null);
   const [tier, setTier] = useState<Tier>(0);
   const [pitch, setPitch] = useState<PitchId>("standard");
   const [stories, setStories] = useState<StoriesId>("1");
@@ -194,7 +194,7 @@ export function EstimateCalculator() {
   const complexity = analyzed.length
     ? analyzed.reduce((sum, photo) => sum + (photo.estimate?.features.roofEdgeDensity ?? 0), 0) / analyzed.length
     : 0;
-  const wastePct = analyzed.length ? wasteFactor(pitch, damage, complexity) : 10;
+  const wastePct = area > 0 ? wasteFactor(pitch, damage, complexity) : 0;
   const waste = wastePct / 100;
 
   const project = projects[projectId];
@@ -202,7 +202,7 @@ export function EstimateCalculator() {
   const areaValid =
     areaInput.trim() !== "" &&
     Number.isFinite(parsedArea) &&
-    parsedArea >= MIN_AREA &&
+    parsedArea > 0 &&
     parsedArea <= MAX_AREA;
 
   const estimate = useMemo(() => {
@@ -349,6 +349,16 @@ export function EstimateCalculator() {
       });
     }
 
+    if (area <= 0) {
+      const zeroLines = lines.map((line) => ({
+        ...line,
+        basis: "0 sq ft",
+        amount: 0,
+        details: line.details?.map((detail) => ({ ...detail, basis: "0", amount: 0 })),
+      }));
+      return { lines: zeroLines, subtotal: 0, overhead: 0, total: 0, low: 0, high: 0, perSqFt: 0, perSquare: 0 };
+    }
+
     const subtotal = cents(lines.reduce((sum, line) => sum + line.amount, 0));
     const overhead = cents(subtotal * margin / 100);
     const total = cents(subtotal + overhead);
@@ -445,7 +455,7 @@ export function EstimateCalculator() {
 
 
   function applyArea(value: number, source: "manual" | "photo") {
-    const next = Math.min(MAX_AREA, Math.max(MIN_AREA, Math.round(value)));
+    const next = Math.min(MAX_AREA, Math.max(0, Math.round(value)));
     setArea(next);
     setAreaInput(String(next));
     setAreaSource(source);
@@ -560,7 +570,13 @@ export function EstimateCalculator() {
   useEffect(() => {
     const next = combinedPhotoArea(photos, projectId);
     setPhotoArea(next);
-    if (next !== null) applyArea(next, "photo");
+    if (next !== null) {
+      applyArea(next, "photo");
+    } else if (areaSource === "photo") {
+      setArea(0);
+      setAreaInput("");
+      setAreaSource("manual");
+    }
     if (!damageTouched) {
       const done = photos.filter((photo) => photo.status === "done" && photo.estimate);
       if (done.length) setDamage(suggestedDamage(done.map((photo) => (photo.estimate as PhotoEstimate).features)));
@@ -582,13 +598,15 @@ export function EstimateCalculator() {
     window.print();
   }
 
-  function syncAreaBlur() {
-    let next = area;
-    if (areaInput.trim() !== "" && Number.isFinite(parsedArea)) {
-      next = Math.min(MAX_AREA, Math.max(MIN_AREA, parsedArea));
-    }
+  function enterArea(value: string, multiplier = 1) {
+    const parsed = Number(value) * multiplier;
+    const next =
+      value.trim() !== "" && Number.isFinite(parsed) && parsed > 0 && parsed <= MAX_AREA
+        ? parsed
+        : 0;
     setArea(next);
-    setAreaInput(String(next));
+    setAreaInput(value.trim() === "" ? "" : String(parsed));
+    setAreaSource("manual");
   }
 
   return (
@@ -799,50 +817,66 @@ export function EstimateCalculator() {
                 <input
                   id="ec-area-range"
                   type="range"
-                  min={MIN_AREA}
+                  min={0}
                   max={MAX_AREA}
                   step={50}
                   value={area}
                   aria-label="Area slider in square feet"
-                  onChange={(event) => {
-                    const value = Number(event.target.value);
-                    setArea(value);
-                    setAreaInput(String(value));
-                    setAreaSource("manual");
-                  }}
+                  onChange={(event) => enterArea(event.target.value)}
                 />
                 <input
                   id="ec-area"
                   type="number"
                   inputMode="decimal"
-                  min={MIN_AREA}
+                  min={0}
                   max={MAX_AREA}
                   step="any"
                   value={areaInput}
-                  aria-invalid={!areaValid}
+                  placeholder="0"
+                  aria-invalid={!areaValid && areaInput.trim() !== "" && parsedArea !== 0}
                   aria-describedby="ec-area-help"
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    setAreaInput(value);
-                    const parsed = Number(value);
-                    if (value.trim() !== "" && Number.isFinite(parsed) && parsed >= MIN_AREA && parsed <= MAX_AREA) {
-                      setArea(parsed);
-                      setAreaSource("manual");
-                    }
-                  }}
-                  onBlur={syncAreaBlur}
+                  onChange={(event) => enterArea(event.target.value)}
                 />
               </div>
               <div className="ec-range-labels" aria-hidden="true">
-                <span>600 sq ft</span>
+                <span>0 sq ft</span>
                 <span>6,000 sq ft</span>
               </div>
-              <p id="ec-area-help" className={areaValid ? "ec-help" : "ec-help ec-error"}>
-                {areaValid
-                  ? project.note
-                  : `Enter an area from 600 to 6,000 sq ft. Showing the estimate for ${num(area)} sq ft until corrected.`}
+              <p id="ec-area-help" className={!areaValid && areaInput.trim() !== "" && parsedArea !== 0 ? "ec-help ec-error" : "ec-help"}>
+                {!areaValid && areaInput.trim() !== "" && parsedArea !== 0
+                  ? "Enter an area greater than 0 and up to 6,000 sq ft. The estimate is $0 until corrected."
+                  : project.note}
               </p>
             </div>
+
+            {project.roof && (
+              <div className="ec-field">
+                <label className="ec-label" htmlFor="ec-squares">Or enter roofing squares</label>
+                <input
+                  id="ec-squares"
+                  className="ec-squares-input"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={MAX_AREA / 100}
+                  step="any"
+                  placeholder="0"
+                  value={
+                    squaresInput !== null && (squaresInput === "" ? areaInput === "" : Number(squaresInput) * 100 === Number(areaInput))
+                      ? squaresInput
+                      : areaInput === ""
+                        ? ""
+                        : String(Number(areaInput) / 100)
+                  }
+                  aria-describedby="ec-squares-help"
+                  onChange={(event) => {
+                    setSquaresInput(event.target.value);
+                    enterArea(event.target.value, 100);
+                  }}
+                />
+                <p id="ec-squares-help" className="ec-help">1 roofing square = 100 sq ft.</p>
+              </div>
+            )}
 
             <div className="ec-field">
               <label className="ec-label" htmlFor="ec-tier">Material Tier</label>
@@ -929,6 +963,12 @@ export function EstimateCalculator() {
               {project.roof ? ` · ${num(area / 100)} roofing squares` : ""}
             </p>
 
+            {area <= 0 && (
+              <p className="ec-help" data-testid="estimate-empty-prompt">
+                Enter roof details above to calculate live line-item pricing
+              </p>
+            )}
+
             <table className="ec-table">
               <caption className="sr-only">Itemized estimate for {project.label}</caption>
               <thead>
@@ -974,11 +1014,11 @@ export function EstimateCalculator() {
                 </tr>
                 <tr>
                   <th scope="row">
-                    <span className="ec-line-label">Overhead &amp; Profit Margin ({margin}%)</span>
+                    <span className="ec-line-label">Overhead &amp; Profit Margin ({area > 0 ? margin : 0}%)</span>
                     <span className="ec-basis">{margin}% × {money(estimate.subtotal)} direct job cost</span>
                   </th>
-                  <td data-label="Qty">1</td>
-                  <td data-label="Unit rate">{margin}%</td>
+                  <td data-label="Qty">{area > 0 ? 1 : 0}</td>
+                  <td data-label="Unit rate">{area > 0 ? margin : 0}%</td>
                   <td data-label="Subtotal">{money(estimate.overhead)}</td>
                 </tr>
               </tfoot>
@@ -1049,7 +1089,7 @@ function lineQty(label: string, area: number, waste: number, projectId: ProjectI
     if (projectId === "gutters") return `${num((area / 12) * (1 + waste))} lin ft`;
     return `${num(area * (1 + waste))} sq ft`;
   }
-  if (label.startsWith("Permits")) return "1 job";
+  if (label.startsWith("Permits")) return area > 0 ? "1 job" : "0";
   return `${num(area)} sq ft`;
 }
 
