@@ -83,8 +83,8 @@ const projects: Record<ProjectId, {
       "Upgraded / Oversized Seamless Gutters",
       "Premium / Copper Gutters",
     ],
-    materials: [3.432 / 12, 5.4911 / 12, 17.1598 / 12],
-    labor: 0.3432,
+    materials: [5 / 12, 6.9564 / 12, 21.7389 / 12],
+    labor: 4.5 / 12,
     tearoff: 0.05,
     underlayment: 0.04,
     ventilation: 0.06,
@@ -124,6 +124,12 @@ const storiesOptions: Record<StoriesId, { label: string; factor: number }> = {
 };
 
 const tierLabor = [1, 1.1, 1.35];
+
+// Keep the Full Exterior Package at its existing gutter rates.
+const fullPackageGutters = {
+  materials: [3.432, 5.4911, 17.1598],
+  labor: [4.1184, 4.8048, 10.2959],
+};
 
 type Line = { label: string; basis: string; amount: number; qty?: string; rate?: string; details?: Line[] };
 
@@ -171,7 +177,7 @@ export function EstimateCalculator() {
     const squares = area / 100;
     const orderedArea = area * (1 + waste);
     const gutterLength = area / 12;
-    const gutterCost = projects.gutters.materials[tier] * 12;
+    const gutterCost = projectId === "full" ? fullPackageGutters.materials[tier] : projects.gutters.materials[tier] * 12;
     const lines: Line[] = [];
 
     let materialBasis = `${p.tiers[tier]} · ${num(area)} sq ft`;
@@ -354,7 +360,7 @@ export function EstimateCalculator() {
       lines.splice(0, lines.length, ...exterior);
     } else if (projectId === "full") {
       const sidingOption = TRADES.siding.options[[0, 1, 4][tier]];
-      const gutterOption = TRADES.gutters.options[tier];
+      const gutterOption = { labor: fullPackageGutters.labor[tier] };
       const laborAdjustment = 1 + pitches[pitch].factor + storiesOptions[stories].factor;
       lines.push({
         label: "Siding & Gutter Installation Labor",

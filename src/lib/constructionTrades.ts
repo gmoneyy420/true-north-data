@@ -41,9 +41,9 @@ export const TRADES: Record<TradeId, Trade> = {
   gutters: {
     label: "Gutters & Drainage",
     options: [
-      w("Seamless aluminum gutters", "linear ft", 3.432, 4.1184, 0.65, 70, 0, 10),
-      w("Heavy-gauge gutters", "linear ft", 5.4911, 4.8048, 0.65, 70, 0, 10),
-      w("Copper gutters", "linear ft", 17.1598, 10.2959, 0.98, 70, 0, 10),
+      w("Seamless aluminum gutters", "linear ft", 5, 4.5, 0.65, 70, 0, 10),
+      w("Heavy-gauge gutters", "linear ft", 6.9564, 6.087, 0.65, 70, 0, 10),
+      w("Copper gutters", "linear ft", 21.7389, 13.0434, 0.98, 70, 0, 10),
       w("French drain / yard drainage", "linear ft", 8.2367, 12.3551, 3.25, 175, 70, 5),
     ],
     extras: [{ label: "Leaf guards", rate: 8, unit: "linear ft" }, { label: "Downspout extensions", rate: 2, unit: "linear ft" }],
