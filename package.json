@@ -21,6 +21,9 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.1.2"
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "typescript": "^7.1.2",
+    "us-atlas": "^3.0.1"
   }
 }

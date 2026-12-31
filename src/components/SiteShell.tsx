@@ -17,6 +17,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <span className="orb orb-d" />
           <span className="grain" />
         </div>
+        <div className="page-storm-bg" aria-hidden="true" />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

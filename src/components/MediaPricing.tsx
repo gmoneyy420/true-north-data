@@ -9,6 +9,7 @@ type MediaCard = {
   cta: string;
   checkout: string;
   triggers: string;
+  points: string[];
   tone: "cyan" | "amber";
   featured?: boolean;
   badge?: string;
@@ -16,47 +17,59 @@ type MediaCard = {
 
 const FEEDS: MediaCard[] = [
   {
-    id: "trigger-single-metro",
-    name: "Single Metro Weekly",
-    price: "$31.20",
-    compareAt: "$39",
-    unit: "/mo",
-    line: "1 Metro or County · Monthly subscription",
-    copy: "Weekly contractor triggers for 1 metro or county anywhere in the US, refreshed every Monday. Billed monthly.",
-    triggers:
-      "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
-    cta: "Subscribe — $31.20/mo",
-    checkout: "https://buy.stripe.com/4gMcN64tI2mL6A44KR0000G",
-    tone: "amber",
-  },
-  {
     id: "trigger-5-regions",
-    name: "5 Regions Weekly",
-    price: "$119.20",
-    compareAt: "$149",
+    name: "5-Region Weekly",
+    price: "$9.99",
     unit: "/mo",
     line: "5 Regions · Monthly subscription",
-    copy: "Weekly contractor triggers across 5 regions, refreshed every Monday. Billed monthly.",
+    copy: "Weekly contractor trigger CSVs across 5 regions, refreshed every Monday. Billed monthly.",
     triggers:
-      "Includes every stacked trigger: Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
-    cta: "Subscribe — $119.20/mo",
-    checkout: "https://buy.stripe.com/3cI6oI5xM7H5bUoelr0000H",
+      "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
+    points: [
+      "Weekly CSVs every Monday for your 5 regions",
+      "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
+      "Storm/hail, permit, and homeowner triggers + AI MCP access · 100% ad-free",
+    ],
+    cta: "Subscribe — $9.99/mo",
+    checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
+    tone: "cyan",
+  },
+  {
+    id: "trigger-national-50-state",
+    name: "All 50 States Weekly",
+    price: "$19.99",
+    unit: "/mo",
+    line: "All 50 States + DC · Monthly subscription",
+    copy: "Weekly contractor trigger CSVs across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
+    triggers:
+      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
+    points: [
+      "Weekly CSVs every Monday across all 50 states + DC",
+      "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
+      "Storm/hail, permit, and homeowner triggers + AI MCP access · 100% ad-free",
+    ],
+    cta: "Subscribe — $19.99/mo",
+    checkout: "https://buy.stripe.com/14AcN6d0e6D14rWgtz0000K",
     tone: "amber",
     featured: true,
     badge: "Most Popular / Best Value",
   },
   {
-    id: "trigger-national-50-state",
-    name: "National 50-State Weekly",
-    price: "$239.20",
-    compareAt: "$299",
+    id: "trigger-enterprise",
+    name: "Enterprise Weekly",
+    price: "$39.99",
     unit: "/mo",
-    line: "All 50 States + DC · Monthly subscription",
-    copy: "Weekly contractor triggers across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
+    line: "All 50 States + DC · Enterprise · Monthly subscription",
+    copy: "All 50 states + DC nationwide feeds with priority custom area pulls, refreshed every Monday. Billed monthly.",
     triggers:
-      "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
-    cta: "Subscribe — $239.20/mo",
-    checkout: "https://buy.stripe.com/7sYcN65xMf9xe2w1yF0000I",
+      "Nationwide feeds plus priority custom area pulls, multi-seat team access, and full API/MCP access, with GPS & Aerial Roof Imaging flags for bad, damaged, worn, or aging roofs, NOAA severe storms, winter weather events, FEMA risk scores, Census housing-age data, residential permits, and new-mover homeowner signals.",
+    points: [
+      "Nationwide Monday CSVs plus priority custom area pulls",
+      "GPS & aerial roof imaging flags, storm/hail, permits, and homeowner triggers",
+      "Multi-seat team and full API/MCP access · 100% ad-free",
+    ],
+    cta: "Subscribe — $39.99/mo",
+    checkout: "https://buy.stripe.com/fZufZi1hwbXlgaE7X30000L",
     tone: "amber",
   },
 ];
@@ -83,8 +96,11 @@ function Card({ card }: { card: MediaCard }) {
       </p>
       {card.compareAt ? <p className="sale-pill">ON SALE — 20% OFF</p> : null}
       <p className="mp-line">{card.line}</p>
-      <p className="mp-copy">{card.copy}</p>
-      <p className="mp-triggers">{card.triggers}</p>
+      <ul className="mp-card-points">
+        {card.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
       <a className="mp-card-cta" href={card.checkout} target="_blank" rel="noopener noreferrer">
         {card.cta}
       </a>
@@ -95,6 +111,7 @@ function Card({ card }: { card: MediaCard }) {
 export function MediaPricing() {
   return (
     <section className="mp-pricing" id="lead-packs" aria-labelledby="mp-pricing-title">
+      <span id="plans" aria-hidden="true" />
       <div className="mp-pricing-map" aria-hidden="true" />
       <header className="mp-pricing-head">
         <a className="mp-pricing-brand" href="#top" aria-label="True North Data Services">
@@ -113,12 +130,8 @@ export function MediaPricing() {
       </header>
 
       <p className="mp-pricing-intro">
-        Nationwide contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125
-        counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census
-        housing-age data, plus GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to
-        exact GPS property coordinates, alongside metro parcel datasets. Delivered every Monday morning and filtered to
-        the exact county, metro, region, or state you enter at checkout. Every plan is a monthly
-        subscription and includes AI MCP Connector access.
+        Weekly contractor trigger CSVs across all 50 states and DC, delivered every Monday and filtered to your checkout area.
+        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">

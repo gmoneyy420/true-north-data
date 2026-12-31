@@ -1,3 +1,5 @@
+import { EstimateCalculator } from "@/components/EstimateCalculator";
+import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
 import { McpConnector } from "@/components/McpConnector";
 import { MediaPricing } from "@/components/MediaPricing";
@@ -16,10 +18,10 @@ export default async function HomePage() {
             Contractor Trigger Lists, Stacked and Ready to Work
           </h1>
           <p className="mp-hero-sub">
-            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $31.20/mo.
+            Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.
           </p>
           <div className="mp-hero-actions">
-            <a className="mp-btn mp-btn-primary" href="#lead-packs">
+            <a className="mp-btn mp-btn-primary" href="#plans">
               View Data Plans
             </a>
           </div>
@@ -87,7 +89,11 @@ export default async function HomePage() {
 
       <McpConnector />
 
+      <TriggerSignalsMap />
+
       <MediaPricing />
+
+      <EstimateCalculator />
 
       <section className="section" id="how-it-works">
         <div className="section-heading">
@@ -99,17 +105,17 @@ export default async function HomePage() {
             <p className="panel-kicker">01 · Choose your plan</p>
             <h3>Choose a monthly plan</h3>
             <p>
-              Pick Single Metro Weekly at $31.20/mo, 5 Regions Weekly at $119.20/mo, or National 50-State Weekly at $239.20/mo. All three are monthly subscriptions, on sale at 20% off. Every plan carries the stacked contractor triggers —
+              Pick 5-Region Weekly at $9.99/mo, All 50 States Weekly at $19.99/mo, or Enterprise Weekly at $39.99/mo. All three are monthly subscriptions. Every plan carries the stacked contractor triggers —
               Aging-Roof, GPS &amp; Aerial Roof Imaging for Bad, Damaged, Worn &amp; Aging Roofs, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
-              New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, metro, or state you want.
+              New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, city, or state you want.
             </p>
           </article>
           <article className="glass info-card">
             <p className="panel-kicker">02 · Exact area filter</p>
             <h3>Only the area entered at checkout</h3>
             <p>
-              Each CSV is filtered to the exact county, metro, or state named at checkout, so you receive
+              Each CSV is filtered to the exact county, city, or state named at checkout, so you receive
               the area you paid for.
             </p>
           </article>

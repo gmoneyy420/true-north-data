@@ -18,7 +18,7 @@ export default function RefundsPage() {
         </p>
         <h2>Subscriptions</h2>
         <p>
-          Monthly packs, including Single County / Metro and Statewide Monthly, can be canceled anytime.
+          Monthly packs, including Single County / City and Statewide Monthly, can be canceled anytime.
           Cancel through the Stripe billing portal linked from your receipt, or email{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will cancel the subscription.
           Cancellation stops future renewals. Access already delivered for the current paid period remains

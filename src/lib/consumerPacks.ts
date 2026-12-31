@@ -54,10 +54,10 @@ export const LEAD_PACKS: ConsumerPack[] = [
     badge: "10 exclusive leads · $34.90/lead",
     featured: true,
     summary:
-      "Ten exclusive, consented homeowner quote requests with priority routing and a territory lock for your chosen ZIPs or counties.",
+      "Ten exclusive, consented homeowner quote requests with priority routing for your selected ZIPs or counties.",
     bullets: [
       "Priority routing ahead of standard packs",
-      "Territory lock: your ZIPs/counties are reserved for your trade while your pack is active",
+      "Leads filtered to your selected ZIPs/counties and trade while your pack is active",
       "Same consented fields: name, phone, email, address/ZIP, project scope, timeline",
     ],
     buyLabel: "Buy Pro Pack — $349",
@@ -84,55 +84,55 @@ export const LEAD_PACKS: ConsumerPack[] = [
 
 export const TRIGGER_PACKS: ConsumerPack[] = [
   {
-    id: "nationwide-single-metro",
-    name: "Single Metro Weekly",
-    price: "$31.20",
+    id: "5-region-weekly",
+    name: "5-Region Weekly",
+    price: "$9.99",
     cadence: "/ mo",
-    badge: "Single metro · monthly",
+    badge: "5 regions · monthly",
     featured: false,
     summary:
-      "Monthly subscription to the weekly contractor trigger data for one metro or county anywhere in the US, on sale at 20% off the regular $39/mo. Includes AI MCP Connector access.",
-    bullets: [
-      "1 metro or county, refreshed every Monday",
-      "Stacked NOAA severe storms, winter weather, FEMA risk scores, and Census housing-age data",
-      "Cancel anytime",
-    ],
-    buyLabel: "Subscribe — $31.20/mo",
-    checkout: "https://buy.stripe.com/4gMcN64tI2mL6A44KR0000G",
-  },
-  {
-    id: "nationwide-multi-region",
-    name: "5 Regions Weekly",
-    price: "$119.20",
-    cadence: "/ mo",
-    badge: "5 Regions · monthly",
-    featured: true,
-    summary:
-      "Monthly subscription to the weekly contractor trigger data across 5 regions, on sale at 20% off the regular $149/mo. Includes AI MCP Connector access.",
+      "Monthly subscription to weekly contractor trigger CSVs across 5 regions anywhere in the US. Includes AI MCP Connector access.",
     bullets: [
       "5 regions, refreshed every Monday",
       "Stacked NOAA severe storms, winter weather, FEMA risk scores, and Census housing-age data",
       "Cancel anytime",
     ],
-    buyLabel: "Subscribe — $119.20/mo",
-    checkout: "https://buy.stripe.com/3cI6oI5xM7H5bUoelr0000H",
+    buyLabel: "Subscribe — $9.99/mo",
+    checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
   },
   {
-    id: "nationwide-national-50-state",
-    name: "National 50-State Weekly",
-    price: "$239.20",
+    id: "all-50-states-weekly",
+    name: "All 50 States Weekly",
+    price: "$19.99",
     cadence: "/ mo",
     badge: "All 50 states + DC · monthly",
-    featured: false,
+    featured: true,
     summary:
-      "Monthly subscription to the weekly contractor trigger data for all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — on sale at 20% off the regular $299/mo. Includes AI MCP Connector access.",
+      "Monthly subscription to weekly contractor trigger CSVs across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties. Includes AI MCP Connector access.",
     bullets: [
       "All 50 states + DC, refreshed every Monday",
       "33,642 US ZIP codes and 3,125 counties",
       "Cancel anytime",
     ],
-    buyLabel: "Subscribe — $239.20/mo",
-    checkout: "https://buy.stripe.com/7sYcN65xMf9xe2w1yF0000I",
+    buyLabel: "Subscribe — $19.99/mo",
+    checkout: "https://buy.stripe.com/14AcN6d0e6D14rWgtz0000K",
+  },
+  {
+    id: "enterprise-weekly",
+    name: "Enterprise Weekly",
+    price: "$39.99",
+    cadence: "/ mo",
+    badge: "Enterprise · all 50 states + DC · monthly",
+    featured: false,
+    summary:
+      "Monthly subscription to all 50 states + DC nationwide feeds, with priority custom area pulls, multi-seat team and full API/MCP access, and GPS & aerial roof imaging flags.",
+    bullets: [
+      "All 50 states + DC nationwide feeds, refreshed every Monday",
+      "Priority custom area pulls and multi-seat team access",
+      "Full API/MCP access and GPS & aerial roof imaging flags",
+    ],
+    buyLabel: "Subscribe — $39.99/mo",
+    checkout: "https://buy.stripe.com/fZufZi1hwbXlgaE7X30000L",
   },
 ];
 

@@ -5,8 +5,10 @@ import { useEffect, useState } from "react";
 
 const links = [
   { href: "/#lead-packs", label: "Data Feeds" },
+  { href: "/#trigger-map", label: "Trigger Map" },
   { href: "/#mcp-connector", label: "AI Connector" },
   { href: "/#trigger-lists", label: "Weekly Plans" },
+  { href: "/#estimate-calculator", label: "Estimate Calculator" },
 ];
 
 export function SiteHeader() {
@@ -43,7 +45,7 @@ export function SiteHeader() {
               {link.label}
             </a>
           ))}
-          <a className="btn btn-gold btn-compact" href="/#lead-packs">
+          <a className="btn btn-gold btn-compact" href="/#plans">
             View Plans
           </a>
         </nav>
@@ -65,7 +67,7 @@ export function SiteHeader() {
             {link.label}
           </a>
         ))}
-        <a className="btn btn-gold" href="/#lead-packs" onClick={() => setOpen(false)}>
+        <a className="btn btn-gold" href="/#plans" onClick={() => setOpen(false)}>
           View Plans
         </a>
       </div>

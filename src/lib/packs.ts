@@ -6,12 +6,12 @@ export const SINGLE_COUNTY_SCOPE =
 export const PACKS = [
   {
     id: "single-county",
-    name: "Single County / Metro Monthly (WI)",
+    name: "Single County / City Monthly (WI)",
     price: "$49",
     cadence: "/ mo",
     featured: false,
     summary:
-      "Monthly CSV pack for one Wisconsin county or the Eau Claire–Chippewa metro. Commercial parcels and recorded property sales are available for any Wisconsin county. Building permits currently cover Eau Claire County, with additional counties added on request.",
+      "Monthly CSV pack for one Wisconsin county or the Eau Claire–Chippewa area. Commercial parcels and recorded property sales are available for any Wisconsin county. Building permits currently cover Eau Claire County, with additional counties added on request.",
     refresh: "Refreshed on the 5th of each month. Cancel anytime.",
     deliverables: [
       "CSV files ready for Excel or Google Sheets",
@@ -212,7 +212,7 @@ export type DeliveryCadence = (typeof DELIVERY_CADENCES)[number];
 export const ORDER_STATUSES = ["new", "invoiced", "paid", "delivered"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-export const METRO_OPTION = "Eau Claire–Chippewa Metro";
+export const METRO_OPTION = "Eau Claire–Chippewa Area";
 
 export const BROKER_LICENSE_TYPES = [
   "internal-enterprise",
@@ -269,10 +269,10 @@ const STRIPE_LINKS: Record<PaidPackId, string> = {
 
 export const THANK_YOU_PACKS = {
   "single-county": {
-    name: "Single County / Metro Monthly (WI)",
+    name: "Single County / City Monthly (WI)",
     price: "$49/mo",
     delivery:
-      `After checkout, email the Wisconsin county or Eau Claire–Chippewa metro you need to ${CONTACT_EMAIL} with your Stripe receipt. The monthly CSV pack is emailed within 1 business day, or immediately when automated fulfillment is available.`,
+      `After checkout, email the Wisconsin county or Eau Claire–Chippewa area you need to ${CONTACT_EMAIL} with your Stripe receipt. The monthly CSV pack is emailed within 1 business day, or immediately when automated fulfillment is available.`,
   },
   statewide: {
     name: "Wisconsin Statewide Monthly",
@@ -339,7 +339,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   "pro-lead-pack": {
     name: "Pro Lead Pack (10 Exclusive Homeowner Quote Leads)",
     price: "$349 one-time",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your 10 exclusive, consented homeowner quote leads are priority-routed and delivered by email/CSV as homeowners submit quote requests in your locked territory.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your target ZIP codes or counties and trades. Your 10 exclusive, consented homeowner quote leads are priority-routed and delivered by email/CSV as homeowners submit quote requests in your selected ZIPs or counties.`,
     kind: "lead",
   },
   "lead-subscription": {
@@ -349,9 +349,9 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     kind: "lead",
   },
   "trigger-single-metro": {
-    name: "Residential Permits & Recent Homebuyers — Single Metro (Weekly)",
+    name: "Residential Permits & Recent Homebuyers — Single Region (Weekly)",
     price: "$39/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the metro you want (Eau Claire County WI residential permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits). Your weekly CSV is emailed within 1 business day.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the region you want (Eau Claire County WI residential permits, Eau Claire–Chippewa WI recent homebuyers, or Minneapolis MN residential permits). Your weekly CSV is emailed within 1 business day.`,
     kind: "trigger",
   },
   "trigger-upper-midwest": {
@@ -361,9 +361,9 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     kind: "trigger",
   },
   "nationwide-single-metro": {
-    name: "Single Metro Weekly",
+    name: "Single Region Weekly",
     price: "$31.20/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the metro or county you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the region or county you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",
   },
   "nationwide-multi-region": {
@@ -376,6 +376,30 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     name: "National 50-State Weekly",
     price: "$239.20/mo",
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "5-region-metro-weekly": {
+    name: "5-Region Weekly",
+    price: "$9.99/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the 5 regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "5-region-weekly": {
+    name: "5-Region Weekly",
+    price: "$9.99/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the 5 regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "all-50-states-weekly": {
+    name: "All 50 States Weekly",
+    price: "$19.99/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    kind: "trigger",
+  },
+  "enterprise-weekly": {
+    name: "Enterprise Weekly",
+    price: "$39.99/mo",
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your priority service areas and team seats. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday, with full API/MCP access. This is a monthly subscription.`,
     kind: "trigger",
   },
   "trigger-30day-snapshot": {

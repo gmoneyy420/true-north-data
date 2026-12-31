@@ -33,7 +33,7 @@ export function WaitlistForm() {
     }
     if (!county) {
       setStatus("error");
-      setError("Please enter the county, metro, or state you want.");
+      setError("Please enter the county, city, or state you want.");
       return;
     }
 
@@ -49,7 +49,7 @@ export function WaitlistForm() {
           _captcha: "false",
           Name: name,
           Email: email,
-          "County, metro, or state": county,
+          "County, city, or state": county,
           Trade: trade || "Not provided",
           Note: note || "Join the county waitlist for exclusive 1-to-1 homeowner quote requests.",
           "Page URL": window.location.href,
@@ -92,7 +92,7 @@ export function WaitlistForm() {
       </div>
       <div className="form-grid">
         <label>
-          <span>County, metro, or state</span>
+          <span>County, city, or state</span>
           <input name="county" type="text" required maxLength={160} placeholder="Eau Claire County, WI" />
         </label>
         <label>

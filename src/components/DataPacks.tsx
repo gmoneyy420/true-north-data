@@ -40,12 +40,12 @@ const COPY: Record<string, { summary: string; bullets: string[] }> = {
     ],
   },
   "single-county": {
-    summary: "One Wisconsin county or the Eau Claire–Chippewa metro, monthly.",
+    summary: "One Wisconsin county or the Eau Claire–Chippewa area, monthly.",
     bullets: [
       "Commercial parcels for your county",
       "Recorded property sales",
       "Eau Claire County WI building permits",
-      "New triggers for your county or metro, including Milwaukee WI and Madison / Dane County WI",
+      "New triggers for your county or city, including Milwaukee WI and Madison / Dane County WI",
       "Reflects the new Upper Midwest triggers: Aging-Roof, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, Commercial New-Business & Occupancy Permits, and the Milwaukee WI, Madison / Dane County WI & Cedar Rapids IA expansions",
       "Upcoming: Vacant/New-Construction Lots, NWS 6\"+ Snowfall Alerts, Commercial Lot Sizing",
       "Includes AI MCP Connector access",

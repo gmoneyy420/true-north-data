@@ -15,7 +15,7 @@ type City = {
   align: CanvasTextAlign;
 };
 
-// Upper Midwest coverage nodes plus major US metros the trails reach.
+// Upper Midwest coverage nodes plus major US cities the trails reach.
 const CITIES: City[] = [
   { name: "EAU CLAIRE", lat: 44.8113, lon: -91.4985, core: true, dx: -10, dy: -8, align: "right" },
   { name: "MILWAUKEE", lat: 43.0389, lon: -87.9065, core: true, dx: 10, dy: 4, align: "left" },
@@ -549,7 +549,7 @@ export function OrbitalGlobe() {
         ref={canvasRef}
         className="globe-canvas"
         role="img"
-        aria-label="Animated orbital globe with glowing geolocation points across Wisconsin, Minnesota, Iowa, and major US metros, connected by data trails"
+        aria-label="Animated orbital globe with glowing geolocation points across Wisconsin, Minnesota, Iowa, and major US cities, connected by data trails"
       />
       <div className="globe-hud globe-hud-bottom" aria-hidden="true">
         <span>44.81° N · 91.50° W // EAU CLAIRE</span>

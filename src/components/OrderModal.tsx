@@ -81,7 +81,7 @@ export function OrderModal({ packId, counties, initialCounty = "", onClose }: Or
 
     if (selectedPack.id === "single-county" && !county) {
       setStatus("error");
-      setMessage("Please choose a Wisconsin county or the Eau Claire–Chippewa metro.");
+      setMessage("Please choose a Wisconsin county or the Eau Claire–Chippewa area.");
       return;
     }
     if (isCustom && industryGeography.length < 3) {
@@ -133,7 +133,7 @@ export function OrderModal({ packId, counties, initialCounty = "", onClose }: Or
     const next = buildInquiry(subject, [
       `Request: ${selectedPack.name}`,
       `Price: ${selectedPack.price} ${selectedPack.cadence}`.trim(),
-      county ? `County or metro: ${county}` : null,
+      county ? `County or city: ${county}` : null,
       industryGeography ? `Target industry or geography: ${industryGeography}` : null,
       desiredFields ? `Desired fields or sources: ${desiredFields}` : null,
       deliveryCadence ? `Delivery cadence: ${deliveryCadence}` : null,
@@ -238,7 +238,7 @@ export function OrderModal({ packId, counties, initialCounty = "", onClose }: Or
             {pack.id === "single-county" ? (
               <>
                 <label>
-                  <span>Wisconsin county or metro</span>
+                  <span>Wisconsin county or city</span>
                   <select
                     key={`${pack.id}-${initialCounty}`}
                     name="county"
@@ -248,7 +248,7 @@ export function OrderModal({ packId, counties, initialCounty = "", onClose }: Or
                     }
                   >
                     <option value="" disabled>
-                      Select a county or metro
+                      Select a county or city
                     </option>
                     <option value={METRO_OPTION}>{METRO_OPTION}</option>
                     {counties.map((county) => (
