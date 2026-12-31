@@ -13,7 +13,7 @@ export const HOME_FAQ = [
   },
   {
     question: "Can I try Contractor Intelligence before buying?",
-    answer: "Yes. Signed-in users get 3 free full property previews per day in an area of their choice, including unmasked owner names, street addresses, and CSV export. No API key is needed. For ongoing property trigger leads and CSV exports, upgrade to All 50 States Weekly at $19.99/mo with 100 full previews, or Enterprise Weekly at $39.99/mo with unlimited full previews and CSV exports.",
+    answer: "Yes. Signed-in users get 1 free full property preview per day in an area of their choice, including unmasked owner names, street addresses, and CSV export. No API key is needed. For ongoing property trigger leads and CSV exports, upgrade to All 50 States Weekly at $19.99/mo with 100 full previews, or Enterprise Weekly at $39.99/mo with unlimited full previews and CSV exports.",
   },
   {
     question: "How much does Contractor Intelligence cost?",

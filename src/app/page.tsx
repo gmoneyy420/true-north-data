@@ -38,7 +38,7 @@ export default async function HomePage() {
           </p>
           <div className="aerial-callout aerial-callout-hero">
             <h2>100% Free <span style={{ whiteSpace: "nowrap" }}>12-Trade</span> Construction Bidding &amp; Estimator Tool</h2>
-            <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. Signed-in users also get 3 free full property previews per day.</p>
+            <p>Price construction bids, calculate totals, and export or print estimates in Contractor Intelligence. No subscription, credit card, or API key required. Aerial roof imaging and satellite roofline measurements help you prepare bids faster. Signed-in users also get 1 free full property preview per day.</p>
           </div>
           <div className="mp-hero-actions">
             <a className="mp-btn mp-btn-primary" href="https://app.truenorthdata.pro">

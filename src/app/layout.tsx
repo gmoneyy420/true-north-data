@@ -39,7 +39,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = "Contractor Intelligence";
-const description = "Use the 100% free 12-trade construction bidding and estimator tool, measure roofs with aerial imagery, and get 3 free full property previews daily when signed in. Coverage across All 50 US States.";
+const description = "Use the 100% free 12-trade construction bidding and estimator tool, measure roofs with aerial imagery, and get 1 free full property preview per day when signed in. Coverage across All 50 US States.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png?v=20261231-ci",
   width: 1200,

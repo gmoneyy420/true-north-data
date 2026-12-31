@@ -69,7 +69,7 @@ export function CatalogJsonLd() {
           "Roofing storm leads and weekly contractor data feeds",
           "100% free 12-trade construction bidding and estimator tool",
           "Aerial Roof Imaging & Satellite Roofline Measurement",
-          "3 free daily full property previews for signed-in users",
+          "1 free daily full property preview for signed-in users",
           "AI Connector (MCP)",
         ],
         offers,
