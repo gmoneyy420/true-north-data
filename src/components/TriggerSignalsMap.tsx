@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState, type KeyboardEvent } from "react";
-import { STATE_COVERAGE, type StateCoverage } from "@/data/stateCoverage";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { STATE_COVERAGE, type LocalSignal, type StateCoverage } from "@/data/stateCoverage";
+import cityCoverageData from "@/data/cityCoverage.json";
+import { TRIGGER_PACKS } from "@/lib/consumerPacks";
 import { US_STATE_PATHS } from "@/data/usStatePaths";
 
 type SignalId = "all" | "storm" | "roof" | "permits" | "movers";
@@ -85,6 +87,18 @@ const WI_REGIONS: {
   },
 ];
 
+type CityCoverage = Pick<StateCoverage, "zips" | "housingUnits" | "ownerOccupiedUnits" | "stormZips" | "hailZips" | "winterZips" | "housingBuiltBefore2000"> & {
+  counties: string[];
+  zipCodes: string[];
+};
+const CITY_COVERAGE: Record<string, Record<string, CityCoverage>> = cityCoverageData;
+const CITY_CHECKOUT = TRIGGER_PACKS.find((pack) => pack.id === "5-region-weekly")!.checkout;
+
+const hasWord = (text: string, word: string) =>
+  (" " + text.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ").includes(
+    " " + word.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ",
+  );
+
 const VIEW_W = 975;
 const VIEW_H = 610;
 
@@ -119,8 +133,77 @@ function tint(state: StateCoverage, signal: SignalId): string {
 export function TriggerSignalsMap() {
   const [signal, setSignal] = useState<SignalId>("all");
   const [selected, setSelected] = useState("WI");
+  const [selectedCity, setSelectedCity] = useState<string | null>(null);
+  const cityCardRef = useRef<HTMLElement>(null);
   const byCode = useMemo(() => new Map(STATE_COVERAGE.map((s) => [s.code, s])), []);
   const state = byCode.get(selected) ?? STATE_COVERAGE[0];
+  const cityData = selectedCity ? CITY_COVERAGE[state.code]?.[selectedCity] : undefined;
+  const cityCounties = cityData?.counties ?? (state.code === "WI" && selectedCity === "Weston" ? ["Marathon County"] : []);
+  const selectedRegion =
+    selectedCity && state.code === "WI"
+      ? WI_REGIONS.find((region) => region.cities.includes(selectedCity))
+      : undefined;
+  const visibleRegions = selectedCity ? WI_REGIONS.filter((region) => region.id === selectedRegion?.id) : WI_REGIONS;
+  const viewStats = selectedCity ? cityData : state;
+
+  const selectState = (code: string) => {
+    if (code !== selected) {
+      setSelected(code);
+      setSelectedCity(null);
+    }
+  };
+
+  const selectCity = (city: string, fromRegion = false) => {
+    setSelectedCity(city);
+    if (fromRegion) {
+      requestAnimationFrame(() => {
+        cityCardRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+    }
+  };
+
+  const localForCity = (items: LocalSignal[]) => {
+    if (!selectedCity) return items;
+    return items.filter((item) => {
+      if (item.area.startsWith("Statewide")) return true;
+      if (hasWord(item.area, selectedCity)) return true;
+      return cityCounties.some((county) => {
+        if (hasWord(item.area, county)) return true;
+        const shortCounty = county.replace(/ County$/, "");
+        return state.code === "WI" && item.area.includes("homeowner trigger datasets")
+          ? hasWord(item.area, shortCounty)
+          : false;
+      });
+    });
+  };
+
+  const cityButtons = (cities: string[], regional = false) => (
+    <ul className={regional ? "tsm-cities tsm-wi-cities" : "tsm-cities"}>
+      {cities.map((city) => (
+        <li key={city}>
+          <button
+            type="button"
+            className={selectedCity === city ? "tsm-city-button is-active" : "tsm-city-button"}
+            aria-pressed={selectedCity === city}
+            aria-controls={selectedCity ? "tsm-city-extraction" : undefined}
+            onClick={() => selectCity(city, regional)}
+          >
+            {city}
+          </button>
+        </li>
+      ))}
+      {selectedCity && (
+        <li>
+          <button type="button" className="tsm-city-button tsm-city-reset" onClick={() => setSelectedCity(null)}>
+            All cities
+          </button>
+        </li>
+      )}
+    </ul>
+  );
 
   const totals = useMemo(
     () => ({
@@ -223,7 +306,7 @@ export function TriggerSignalsMap() {
                         aria-pressed={isSel}
                         aria-label={`${item.name}: ${fmt(item.zips)} ZIP codes, ${fmt(item.counties)} counties`}
                         data-state={shape.code}
-                        onClick={() => setSelected(shape.code)}
+                        onClick={() => selectState(shape.code)}
                         onKeyDown={onKey(shape.code)}
                       >
                         <title>{item.name}</title>
@@ -269,7 +352,7 @@ export function TriggerSignalsMap() {
                         aria-pressed={isSel}
                         aria-label={`${item.name}: ${fmt(item.zips)} ZIP codes, ${fmt(item.counties)} counties`}
                         data-callout={c.code}
-                        onClick={() => setSelected(c.code)}
+                        onClick={() => selectState(c.code)}
                         onKeyDown={onKey(c.code)}
                       >
                         <polyline className="tsm-callout-line" points={`${c.x},${c.y} ${c.tx - 26},${c.ty}`} />
@@ -296,7 +379,7 @@ export function TriggerSignalsMap() {
                     className={`tsm-small-pill${selected === c.code ? " is-selected" : ""}`}
                     aria-pressed={selected === c.code}
                     aria-label={`${item.name}: ${fmt(item.zips)} ZIP codes, ${fmt(item.counties)} counties`}
-                    onClick={() => setSelected(c.code)}
+                    onClick={() => selectState(c.code)}
                   >
                     {c.code}
                   </button>
@@ -313,37 +396,111 @@ export function TriggerSignalsMap() {
           </div>
 
           <aside className="tsm-panel" aria-live="polite" aria-labelledby="tsm-panel-title">
-            <p className="tsm-panel-kicker">State intelligence · {state.code}</p>
-            <h3 id="tsm-panel-title">{state.name}</h3>
-            <dl className="tsm-stats">
-              <div><dt>Active ZIP codes</dt><dd>{fmt(state.zips)}</dd></div>
-              <div><dt>Counties</dt><dd>{fmt(state.counties)}</dd></div>
-              <div><dt>Housing units</dt><dd>{fmt(state.housingUnits)}</dd></div>
-              <div><dt>Owner-occupied units</dt><dd>{fmt(state.ownerOccupiedUnits)}</dd></div>
-            </dl>
+            <p className="tsm-panel-kicker">{selectedCity ? "City intelligence" : "State intelligence"} · {state.code}</p>
+            <h3 id="tsm-panel-title">{selectedCity ? selectedCity + ", " + state.code : state.name}</h3>
+            {viewStats ? (
+              <dl className="tsm-stats">
+                <div><dt>Active ZIP codes</dt><dd>{fmt(viewStats.zips)}</dd></div>
+                <div><dt>Counties</dt><dd>{fmt(selectedCity ? cityCounties.length : state.counties)}</dd></div>
+                <div><dt>Housing units</dt><dd>{fmt(viewStats.housingUnits)}</dd></div>
+                <div><dt>Owner-occupied units</dt><dd>{fmt(viewStats.ownerOccupiedUnits)}</dd></div>
+              </dl>
+            ) : null}
 
             <div className="tsm-block">
               <p className="tsm-block-label">Top covered cities</p>
-              <ul className="tsm-cities">
-                {state.topCities.map((city) => (
-                  <li key={city}>{city}</li>
-                ))}
-              </ul>
+              {cityButtons(state.topCities)}
             </div>
+
+            {selectedCity && (
+              <article className="tsm-city-extraction" id="tsm-city-extraction" ref={cityCardRef} aria-labelledby="tsm-city-title" data-city={selectedCity} data-state={state.code}>
+                <p className="tsm-block-label">City data extraction</p>
+                <h4 id="tsm-city-title">{selectedCity}, {state.name}</h4>
+                <dl className="tsm-city-details">
+                  <div><dt>State</dt><dd>{state.name} ({state.code})</dd></div>
+                  <div><dt>Region</dt><dd>{selectedRegion?.title ?? (state.code === "WI" && cityCounties.length ? cityCounties[0] + " area" : state.name)}</dd></div>
+                  <div><dt>{cityCounties.length > 1 ? "Counties" : "County"}</dt><dd>{cityCounties.join(", ") || state.name}</dd></div>
+                  {cityData && <div><dt>ZIP codes</dt><dd>{cityData.zipCodes.join(", ")}</dd></div>}
+                </dl>
+                {!cityData && (
+                  <p className="tsm-wi-note">
+                    No separate ZIP aggregate is listed for {selectedCity}. The matching regional card shows the combined area data.
+                  </p>
+                )}
+                <div className="tsm-block">
+                  <p className="tsm-block-label">{selectedCity} active trigger signals</p>
+                  <ul className="tsm-signals">
+                    <li className={signal === "storm" ? "is-focus" : ""}>
+                      <span className="tsm-dot tsm-dot-cyan" aria-hidden="true" />
+                      <div>
+                        <strong>Storm &amp; Hail (NOAA 2025-2026)</strong>
+                        <span>
+                          {cityData
+                            ? fmt(cityData.stormZips) + " of " + fmt(cityData.zips) + " ZIP codes with severe storm events (" + pct(cityData.stormZips, cityData.zips) + "%) · " + fmt(cityData.hailZips) + " ZIP codes with hail · " + fmt(cityData.winterZips) + " ZIP codes with winter weather events"
+                            : selectedCity + " is included in the " + (selectedRegion?.title ?? state.name) + " storm & hail feed."}
+                        </span>
+                      </div>
+                    </li>
+                    <li className={signal === "roof" ? "is-focus" : ""}>
+                      <span className="tsm-dot tsm-dot-amber" aria-hidden="true" />
+                      <div>
+                        <strong>GPS &amp; Aerial Roof Imaging</strong>
+                        <span>
+                          GPS &amp; aerial roof imaging for {selectedCity}.{" "}
+                          {cityData
+                            ? fmt(cityData.housingBuiltBefore2000) + " housing units built before 2000 (" + pct(cityData.housingBuiltBefore2000, cityData.housingUnits) + "% of " + fmt(cityData.housingUnits) + ")."
+                            : "See the regional card below for housing coverage."}
+                        </span>
+                      </div>
+                    </li>
+                    <li className={signal === "permits" ? "is-focus" : ""}>
+                      <span className="tsm-dot tsm-dot-amber" aria-hidden="true" />
+                      <div>
+                        <strong>Residential Permits</strong>
+                        <span>
+                          {localForCity(state.localPermits).length
+                            ? localForCity(state.localPermits).map((item) => item.area + ": " + fmt(item.count) + " verified residential permits").join(" · ") + ". These figures cover the named area and are not a separate count for " + selectedCity + "."
+                            : "No separate verified permit count is listed for " + selectedCity + ". " + selectedCity + " is included in the paid trigger feed."}
+                        </span>
+                      </div>
+                    </li>
+                    <li className={signal === "movers" ? "is-focus" : ""}>
+                      <span className="tsm-dot tsm-dot-cyan" aria-hidden="true" />
+                      <div>
+                        <strong>Homeowner &amp; New-Mover Signals</strong>
+                        <span>
+                          {cityData && fmt(cityData.ownerOccupiedUnits) + " owner-occupied housing units in " + selectedCity + " ZIP codes. "}
+                          {selectedRegion
+                            ? "Broader regional coverage: " + selectedRegion.stats.filter((item) => item.label.startsWith("New movers") || item.label.startsWith("Foreclosure")).map((item) => item.label + ": " + fmt(item.value)).join(" · ") + "."
+                            : localForCity(state.localMovers).map((item) => " Broader-area coverage: " + fmt(item.count) + " " + item.area + ".").join("")}
+                          {localForCity(state.localHomeowners).length > 0 && " " + selectedCity + " is included in a combined homeowner trigger dataset."}
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <a className="tsm-cta" href={CITY_CHECKOUT} target="_blank" rel="noopener noreferrer">
+                  Unlock {selectedCity} Live Feed — $9.99/mo 5-Region Weekly
+                </a>
+                <a className="tsm-city-app-link" href={"https://app.truenorthdata.pro/?" + new URLSearchParams({ state: state.code, city: selectedCity }).toString()}>
+                  Open {selectedCity} in the app
+                </a>
+                <p className="tsm-wi-note">Aggregate coverage only. Property records require a paid subscription and sign-in.</p>
+              </article>
+            )}
 
             {state.code === "WI" && (
               <div className="tsm-block tsm-wi-feeds" id="wisconsin-live-feeds">
                 <p className="tsm-block-label">Wisconsin live data feeds by region</p>
+                {selectedCity && !selectedRegion && (
+                  <p className="tsm-wi-note">{selectedCity} is covered through the statewide Wisconsin new-mover feed and the ZIP trigger feed for {cityCounties.join(", ") || state.name}.</p>
+                )}
                 <div className="tsm-wi-regions">
-                  {WI_REGIONS.map((region) => (
-                    <article className="tsm-wi-region" key={region.id} data-region={region.id}>
+                  {visibleRegions.map((region) => (
+                    <article className={selectedRegion?.id === region.id ? "tsm-wi-region is-active" : "tsm-wi-region"} key={region.id} data-region={region.id}>
                       <h4>{region.title}</h4>
                       <p className="tsm-wi-counties">{region.counties}</p>
-                      <ul className="tsm-cities tsm-wi-cities">
-                        {region.cities.map((city) => (
-                          <li key={city}>{city}</li>
-                        ))}
-                      </ul>
+                      {cityButtons(region.cities, true)}
                       <dl className="tsm-wi-stats">
                         {region.stats.map((item) => (
                           <div key={item.label}>
@@ -356,13 +513,16 @@ export function TriggerSignalsMap() {
                     </article>
                   ))}
                 </div>
+{!selectedCity && (
                 <p className="tsm-wi-note">
                   Statewide Wisconsin feeds: 15,292 new movers (Oct-Nov 2026, all 72 counties) and 175,865 commercial parcels.
                   Aggregate coverage only.
                 </p>
+)}
               </div>
             )}
 
+{!selectedCity && (
             <div className="tsm-block">
               <p className="tsm-block-label">Active trigger signals</p>
               <ul className="tsm-signals">
@@ -414,8 +574,10 @@ export function TriggerSignalsMap() {
               </ul>
             </div>
 
+
+)}
             <a className="tsm-cta" href="#plans">
-              Get {state.name} Trigger Data — View Plans
+              Get {selectedCity ?? state.name} Trigger Data — View Plans
             </a>
           </aside>
         </div>

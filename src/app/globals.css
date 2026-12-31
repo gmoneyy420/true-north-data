@@ -5380,3 +5380,79 @@ body, html { background: #000000; }
   .ec-section .ec-table td:empty { display: none; }
   .ec-section .ec-table tfoot th[scope="row"] { color: #ffffff; }
 }
+
+/* ===== Clickable city filters ===== */
+.tsm-cities li {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100%;
+}
+.tsm-city-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.08);
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+.tsm-city-button:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+}
+.tsm-city-button:hover.is-active, .tsm-city-button.is-active {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #0b1120;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+}
+.tsm-city-reset { border-style: dashed; color: #f8fafc; }
+.tsm-city-button:focus-visible, .tsm-city-app-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+.tsm-city-extraction {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.78);
+  scroll-margin-top: 100px;
+  overflow-wrap: anywhere;
+}
+.tsm-city-extraction h4 { margin: 0 0 12px; color: #ffffff; font-size: 1.25rem; }
+.tsm-city-details { display: grid; gap: 8px; margin: 0; }
+.tsm-city-details > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 8px; font-size: 0.86rem; line-height: 1.45; }
+.tsm-city-details dt { color: #94a3b8; }
+.tsm-city-details dd { margin: 0; color: #f8fafc; }
+.tsm-wi-region.is-active {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 0 18px rgba(251, 191, 36, 0.12);
+}
+.tsm-city-extraction .tsm-cta { padding: 10px 14px; line-height: 1.35; }
+.tsm-city-app-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 12px;
+  color: #e0f2fe;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
