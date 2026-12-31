@@ -59,8 +59,8 @@ const WI_REGIONS: {
     cities: ["Eau Claire", "Altoona", "Chippewa Falls", "Menomonie"],
     stats: [
       { label: "Eau Claire County residential permits", value: 930 },
-      { label: "Eau Claire & Chippewa residential homeowner records", value: 64201 },
-      { label: "Eau Claire & Chippewa storm-hit homeowner records", value: 47048 },
+      { label: "Eau Claire & Chippewa residential homeowner records", value: 64197 },
+      { label: "Eau Claire & Chippewa storm-hit homeowner records", value: 47044 },
       { label: "New movers, Oct-Nov 2026 (3 counties)", value: 548 },
       { label: "Foreclosure & estate transfer triggers (3 counties)", value: 71 },
       { label: "NOAA hail & wind events 2025-2026 (3 counties)", value: 33 },

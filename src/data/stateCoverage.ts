@@ -1127,7 +1127,7 @@ export const STATE_COVERAGE: StateCoverage[] = [
     "localHomeowners": [
       {
         "area": "Milwaukee, Madison/Dane, Green Bay/Brown, Eau Claire & Chippewa homeowner trigger datasets",
-        "count": 348744
+        "count": 348740
       }
     ]
   },

@@ -90,14 +90,14 @@ export default async function HomePage() {
                   4,214 WI, MN &amp; IA storm events · 256 counties · 3-mi radius, Eau Claire &amp; Chippewa homeowners
                 </p>
               </div>
-              <p className="mp-signal-value">47,048</p>
+              <p className="mp-signal-value">47,044</p>
             </article>
             <article className="mp-signal mp-signal-cyan">
               <div>
                 <p className="mp-signal-label">Residential Homeowner Records</p>
                 <p className="mp-signal-detail">Clean CSV &amp; Parquet exports · Instant Stripe checkout</p>
               </div>
-              <p className="mp-signal-value">64,201</p>
+              <p className="mp-signal-value">64,197</p>
             </article>
           </div>
           <p className="mp-footprint">
