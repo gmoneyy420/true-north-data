@@ -248,12 +248,13 @@ export function FloatingAssistant() {
         ref={toggleRef}
         type="button"
         className="tna-toggle"
+        aria-label={open ? "Close AI assistant" : "Ask AI Assistant"}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
         <span className="tna-dot" aria-hidden="true" />
-        {open ? "Close" : "Ask AI Assistant"}
+        {open ? "Close" : "Ask AI"}
       </button>
     </div>
   );
