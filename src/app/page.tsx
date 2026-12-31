@@ -29,6 +29,7 @@ export default async function HomePage() {
             <span className="mp-hero-line mp-hero-gold">Contractors</span>
           </h1>
           <p className="mp-hero-tagline">Built for roofers, exterior remodelers &amp; storm restoration pros.</p>
+          <p className="claim-callout claim-callout-hero">Contractor Intelligence turns every roof into a claim-ready package. Upload jobsite photos, get instant square footage, and generate a clean, line-item estimate that separates storm damage from wear and tear, so adjusters see exactly what you see.</p>
           <p className="mp-hero-sub">
             Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS &amp; aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.
           </p>
@@ -117,7 +118,7 @@ export default async function HomePage() {
             <p className="panel-kicker">01 · Choose your plan</p>
             <h3>Choose a monthly plan</h3>
             <p>
-              Pick 5-Region Weekly at $9.99/mo, All 50 States Weekly at $19.99/mo, or Enterprise Weekly at $39.99/mo. All three are monthly subscriptions. Every plan carries the stacked contractor triggers —
+              Pick 5-Region Weekly at $9.99/mo, All 50 States Weekly at $19.99/mo with 100 full previews, or Enterprise Weekly at $39.99/mo with unlimited full previews and a 100% ad-free experience. All three are monthly subscriptions. Every plan carries the stacked contractor triggers —
               Aging-Roof, GPS &amp; Aerial Roof Imaging for Bad, Damaged, Worn &amp; Aging Roofs, Aging HVAC &amp; Water Heater, City Code Violations &amp; Citations, Long-Tenure
               20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale &amp; Estate Transfers, and Commercial
               New-Business &amp; Occupancy Permits — plus AI MCP Connector access. Checkout asks for the county, city, or state you want.

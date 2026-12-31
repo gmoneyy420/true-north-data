@@ -28,7 +28,7 @@ const FEEDS: MediaCard[] = [
     points: [
       "Weekly CSVs every Monday for your 5 regions",
       "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
-      "Storm/hail, permit, and homeowner triggers + AI MCP access · 100% ad-free",
+      "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
     ],
     cta: "Subscribe — $9.99/mo",
     checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
@@ -44,9 +44,10 @@ const FEEDS: MediaCard[] = [
     triggers:
       "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
     points: [
+      "100 full previews",
       "Weekly CSVs every Monday across all 50 states + DC",
       "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
-      "Storm/hail, permit, and homeowner triggers + AI MCP access · 100% ad-free",
+      "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
     ],
     cta: "Subscribe — $19.99/mo",
     checkout: "https://buy.stripe.com/14AcN6d0e6D14rWgtz0000K",
@@ -64,6 +65,7 @@ const FEEDS: MediaCard[] = [
     triggers:
       "Nationwide feeds plus priority custom area pulls, multi-seat team access, and full API/MCP access, with GPS & Aerial Roof Imaging flags for bad, damaged, worn, or aging roofs, NOAA severe storms, winter weather events, FEMA risk scores, Census housing-age data, residential permits, and new-mover homeowner signals.",
     points: [
+      "Unlimited full previews · 100% ad-free",
       "Nationwide Monday CSVs plus priority custom area pulls",
       "GPS & aerial roof imaging flags, storm/hail, permits, and homeowner triggers",
       "Multi-seat team and full API/MCP access · 100% ad-free",
@@ -98,7 +100,7 @@ function Card({ card }: { card: MediaCard }) {
       <p className="mp-line">{card.line}</p>
       <ul className="mp-card-points">
         {card.points.map((point) => (
-          <li key={point}>{point}</li>
+          <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
         ))}
       </ul>
       <a className="mp-card-cta" href={card.checkout} target="_blank" rel="noopener noreferrer">

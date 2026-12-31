@@ -606,6 +606,8 @@ export function EstimateCalculator() {
           </p>
         </div>
 
+        <p className="claim-callout">Contractor Intelligence turns every roof into a claim-ready package. Upload jobsite photos, get instant square footage, and generate a clean, line-item estimate that separates storm damage from wear and tear, so adjusters see exactly what you see.</p>
+
         <div
           className={`ec-photo${dragging ? " is-dragging" : ""}`}
           onDragOver={(event) => {

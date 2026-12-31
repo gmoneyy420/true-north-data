@@ -5464,3 +5464,44 @@ body, html { background: #000000; }
   .mp-hero .mp-hero-wordmark { font-size: calc((100vw - 98px) / 9.5); }
   .mp-hero .mp-hero-wordmark-sub { font-size: calc((100vw - 98px) / 23.2); }
 }
+
+/* Insurance claim value copy and plan preview highlight */
+.mp-hero .claim-callout,
+.ec-section .claim-callout {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  border-left: 4px solid #fbbf24;
+  border-radius: 12px;
+  background: rgba(3, 10, 22, 0.88);
+  color: #ffffff;
+  font-family: var(--font-sans), "Space Grotesk", sans-serif;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.mp-hero .claim-callout-hero {
+  max-width: 52rem;
+  margin: 22px 0 0;
+}
+.mp-card-points li.mp-preview-highlight {
+  padding: 10px 12px 10px 30px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.mp-card-points li.mp-preview-highlight::before {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (max-width: 600px) {
+  .mp-hero .claim-callout,
+  .ec-section .claim-callout {
+    padding: 14px 16px;
+  }
+}
