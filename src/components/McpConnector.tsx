@@ -45,6 +45,7 @@ export function McpConnector() {
             Connect it once, then ask in plain English for aging roofs, GPS &amp; aerial roof imaging that detects bad, damaged, worn, or aging roofs, aging HVAC, code violations,
             long-tenure owners, tax-delinquent properties, and the rest of the nationwide trigger catalog.
           </p>
+          <p className="tn-lead">In Contractor Intelligence's Estimates tab, Aerial Roof Imaging &amp; Overhead Satellite Measurement lets you look up a property by address or GPS coordinates and trace the roof to measure square footage.</p>
           <ul className="tn-mcp-clients" aria-label="Supported AI assistants">
             <li>Grok Bot</li>
             <li>Claude</li>

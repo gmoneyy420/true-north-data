@@ -351,7 +351,7 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   "nationwide-national-50-state": {
     name: "National 50-State Weekly",
     price: "$239.20/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 US states, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",
   },
   "5-region-weekly-legacy": {
@@ -369,13 +369,13 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
   "all-50-states-weekly": {
     name: "All 50 States Weekly",
     price: "$19.99/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 US states, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",
   },
   "enterprise-weekly": {
     name: "Enterprise Weekly",
     price: "$39.99/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your priority service areas and team seats. Your weekly nationwide CSV, covering all 50 states and DC, is emailed within 1 business day, then every Monday, with full API/MCP access. This is a monthly subscription.`,
+    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with your priority service areas and team seats. Your weekly nationwide CSV, covering all 50 US states, is emailed within 1 business day, then every Monday, with full API/MCP access. This is a monthly subscription.`,
     kind: "trigger",
   },
   "trigger-30day-snapshot": {

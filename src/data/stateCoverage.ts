@@ -1,5 +1,5 @@
 // Generated from /workspace/consumer-property-datasets/us_50state_zip_contractor_triggers.csv
-// (33,642 US ZIP codes, 3,125 counties, 50 states + DC; Census ACS 2024, NOAA Storm Events 2025-2026)
+// (33,642 US ZIP codes, 3,125 counties, All 50 States; Census ACS 2024, NOAA Storm Events 2025-2026)
 // plus verified local permit / new-mover / homeowner dataset counts from /workspace/tnds-ops/datasets.json.
 // Aggregate coverage only - no owner names or street addresses.
 

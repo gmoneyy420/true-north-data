@@ -58,7 +58,7 @@ export function CatalogJsonLd() {
         "@id": `${SITE}/#dataset`,
         name: "Nationwide Contractor Trigger Data Feeds",
         description:
-          "Ready-to-deliver weekly contractor trigger data covering all 50 states and DC: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus GPS and aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, alongside city parcel datasets. Delivered every Monday morning and filtered to the county, city, or state entered at checkout. Delivered as CSV.",
+          "Ready-to-deliver weekly contractor trigger data covering all 50 US states: 33,642 US ZIP codes and 3,125 counties, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus GPS and aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, alongside city parcel datasets. Delivered every Monday morning and filtered to the county, city, or state entered at checkout. Delivered as CSV.",
         url: `${SITE}/`,
         creator: { "@id": `${SITE}/#organization` },
         publisher: { "@id": `${SITE}/#organization` },
@@ -72,6 +72,7 @@ export function CatalogJsonLd() {
           "new movers",
           "building permits",
           "GPS aerial roof imaging",
+          "Aerial Roof Imaging & Overhead Satellite Measurement with address and GPS lookup",
           "damaged roof detection",
         ],
       },

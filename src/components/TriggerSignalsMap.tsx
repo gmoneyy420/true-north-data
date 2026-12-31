@@ -16,7 +16,7 @@ const SIGNALS: { id: SignalId; label: string }[] = [
   { id: "movers", label: "New Movers" },
 ];
 
-// Small Northeast states + DC get callout pills to the right of the Atlantic coast (their real paths stay clickable too).
+// Selected map callouts get callout pills to the right of the Atlantic coast (their real paths stay clickable too).
 const CALLOUTS: { code: string; x: number; y: number; tx: number; ty: number }[] = [
   { code: "CT", x: 885.9, y: 190.5, tx: 944, ty: 118 },
   { code: "RI", x: 904.7, y: 184.3, tx: 944, ty: 150 },
@@ -240,12 +240,15 @@ export function TriggerSignalsMap() {
       <div className="tsm-inner">
         <header className="tsm-heading">
           <p className="tsm-eyebrow">Trigger Data &amp; Homeowner Signals Map</p>
-          <h2 id="tsm-title">Explore Trigger Coverage in All 50 States + DC</h2>
+          <h2 id="tsm-title">Explore Trigger Coverage in All 50 States</h2>
           <p className="tsm-intro">
             Tap any state to see its active ZIP codes, counties, top covered cities, and trigger signals: NOAA storm
             &amp; hail events, winter weather, GPS &amp; aerial roof imaging for bad, damaged, worn, or aging roofs,
             residential permits, and new-mover homeowner signals. Aggregate coverage only, with no homeowner names or
             street addresses shown before checkout.
+          </p>
+          <p className="tsm-intro">
+            Also included: Aerial Roof Imaging &amp; Overhead Satellite Measurement. In the Estimates tab, look up a property by address or GPS coordinates and trace its roof on the overhead satellite image to measure square footage.
           </p>
         </header>
 
@@ -265,7 +268,7 @@ export function TriggerSignalsMap() {
 
         <div className="tsm-layout">
           <div className="tsm-map-wrap">
-            <div className="tsm-geo" role="group" aria-label="United States coverage map, 50 states and DC">
+            <div className="tsm-geo" role="group" aria-label="United States coverage map, All 50 States">
               <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="tsm-geo-svg" aria-label="Clickable map of the United States">
                 <defs>
                   <pattern id="tsm-terrain" patternUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}>
@@ -367,8 +370,8 @@ export function TriggerSignalsMap() {
                 </g>
               </svg>
             </div>
-            <div className="tsm-small-states" role="group" aria-label="Hawaii, small Northeast states, and DC">
-              <span className="tsm-small-label">Small states &amp; DC</span>
+            <div className="tsm-small-states" role="group" aria-label="Hawaii and other map callouts">
+              <span className="tsm-small-label">Map callouts</span>
               {[{ code: "HI" }, ...CALLOUTS].map((c) => {
                 const item = byCode.get(c.code);
                 if (!item) return null;
@@ -390,7 +393,7 @@ export function TriggerSignalsMap() {
             <dl className="tsm-totals">
               <div><dt>US ZIP codes</dt><dd>{fmt(totals.zips)}</dd></div>
               <div><dt>Counties</dt><dd>{fmt(totals.counties)}</dd></div>
-              <div><dt>States + DC</dt><dd>{STATE_COVERAGE.length}</dd></div>
+              <div><dt>US states</dt><dd>{STATE_COVERAGE.filter((item) => item.code !== "DC").length}</dd></div>
               <div><dt>ZIPs with severe storms</dt><dd>{fmt(totals.stormZips)}</dd></div>
             </dl>
           </div>

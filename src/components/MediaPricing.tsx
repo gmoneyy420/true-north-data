@@ -15,6 +15,8 @@ type MediaCard = {
   badge?: string;
 };
 
+const AERIAL_POINT = "aerial-roof-measurement";
+
 const FEEDS: MediaCard[] = [
   {
     id: "trigger-5-regions",
@@ -26,6 +28,7 @@ const FEEDS: MediaCard[] = [
     triggers:
       "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
     points: [
+      AERIAL_POINT,
       "Weekly CSVs every Monday for your 5 regions",
       "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
       "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
@@ -39,13 +42,14 @@ const FEEDS: MediaCard[] = [
     name: "All 50 States Weekly",
     price: "$19.99",
     unit: "/mo",
-    line: "All 50 States + DC · Monthly subscription",
-    copy: "Weekly contractor trigger CSVs across all 50 states and DC — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
+    line: "All 50 States · Monthly subscription",
+    copy: "Weekly contractor trigger CSVs across all 50 US states — 33,642 US ZIP codes and 3,125 counties — refreshed every Monday. Billed monthly.",
     triggers:
       "Nationwide coverage stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data, plus Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits. Includes AI MCP Connector access.",
     points: [
       "100 full previews",
-      "Weekly CSVs every Monday across all 50 states + DC",
+      AERIAL_POINT,
+      "Weekly CSVs every Monday across all 50 US states",
       "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
       "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
     ],
@@ -60,12 +64,13 @@ const FEEDS: MediaCard[] = [
     name: "Enterprise Weekly",
     price: "$39.99",
     unit: "/mo",
-    line: "All 50 States + DC · Enterprise · Monthly subscription",
-    copy: "All 50 states + DC nationwide feeds with priority custom area pulls, refreshed every Monday. Billed monthly.",
+    line: "All 50 States · Enterprise · Monthly subscription",
+    copy: "All 50 US states nationwide feeds with priority custom area pulls, refreshed every Monday. Billed monthly.",
     triggers:
       "Nationwide feeds plus priority custom area pulls, multi-seat team access, and full API/MCP access, with GPS & Aerial Roof Imaging flags for bad, damaged, worn, or aging roofs, NOAA severe storms, winter weather events, FEMA risk scores, Census housing-age data, residential permits, and new-mover homeowner signals.",
     points: [
       "Unlimited full previews · 100% ad-free",
+      AERIAL_POINT,
       "Nationwide Monday CSVs plus priority custom area pulls",
       "GPS & aerial roof imaging flags, storm/hail, permits, and homeowner triggers",
       "Multi-seat team and full API/MCP access · 100% ad-free",
@@ -99,9 +104,16 @@ function Card({ card }: { card: MediaCard }) {
       {card.compareAt ? <p className="sale-pill">ON SALE — 20% OFF</p> : null}
       <p className="mp-line">{card.line}</p>
       <ul className="mp-card-points">
-        {card.points.map((point) => (
-          <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
-        ))}
+        {card.points.map((point) =>
+          point === AERIAL_POINT ? (
+            <li key={point} className="mp-aerial-highlight">
+              <strong>Aerial Roof Imaging &amp; Overhead Satellite Measurement</strong>
+              <span>Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</span>
+            </li>
+          ) : (
+            <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
+          )
+        )}
       </ul>
       <a className="mp-card-cta" href={card.checkout} target="_blank" rel="noopener noreferrer">
         {card.cta}
@@ -124,7 +136,7 @@ export function MediaPricing() {
           <p>
             <span>44.81° N, 91.50° W</span>
             <span aria-hidden="true">·</span>
-            <span>All 50 States + DC</span>
+            <span>All 50 States</span>
             <span aria-hidden="true">·</span>
             <span>Monday Delivery</span>
           </p>
@@ -132,8 +144,8 @@ export function MediaPricing() {
       </header>
 
       <p className="mp-pricing-intro">
-        Weekly contractor trigger CSVs across all 50 states and DC, delivered every Monday and filtered to your checkout area.
-        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes AI MCP Connector access.
+        Weekly contractor trigger CSVs across all 50 US states, delivered every Monday and filtered to your checkout area.
+        Storm &amp; hail, residential permits, homeowner signals, and GPS &amp; aerial roof imaging — every plan includes Aerial Roof Imaging &amp; Overhead Satellite Measurement in the Estimates tab and AI MCP Connector access.
       </p>
 
       <p className="mp-row-label mp-row-amber" id="trigger-lists">
