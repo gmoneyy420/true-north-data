@@ -39,7 +39,7 @@ const mono = JetBrains_Mono({
 });
 
 const title = "Contractor Intelligence";
-const description = "Find roofing storm leads, measure roofs with aerial imagery, and create 12-trade construction estimates across All 50 US States. Monthly plans from $9.99.";
+const description = "Find roofing storm leads, measure roofs with aerial imagery, and create 12-trade construction estimates across All 50 US States. Monthly plans from $19.99.";
 const previewImage = {
   url: "https://truenorthdata.pro/og-image.png?v=20261231-ci",
   width: 1200,

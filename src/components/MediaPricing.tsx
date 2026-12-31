@@ -19,26 +19,6 @@ const AERIAL_POINT = "aerial-roof-measurement";
 
 const FEEDS: MediaCard[] = [
   {
-    id: "trigger-5-regions",
-    name: "5-Region Weekly",
-    price: "$9.99",
-    unit: "/mo",
-    line: "5 Regions · Monthly subscription",
-    copy: "Weekly contractor trigger CSVs across 5 regions, refreshed every Monday. Billed monthly.",
-    triggers:
-      "Includes Aging-Roof, GPS & Aerial Roof Imaging for Bad, Damaged, Worn & Aging Roofs, Aging HVAC & Water Heater, City Code Violations & Citations, Long-Tenure 20+ Years, Tax-Delinquent, Foreclosure/Sheriff Sale & Estate Transfers, and Commercial New-Business & Occupancy Permits, stacked with NOAA severe storms, winter weather events, FEMA risk scores, and Census housing-age data. Includes AI MCP Connector access.",
-    points: [
-      "50 full previews",
-      AERIAL_POINT,
-      "Weekly CSVs every Monday for your 5 regions",
-      "GPS & aerial roof imaging for bad, damaged, worn, or aging roofs",
-      "Storm/hail, permit, and homeowner triggers + AI MCP access · Ad-supported",
-    ],
-    cta: "Subscribe — $9.99/mo",
-    checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
-    tone: "cyan",
-  },
-  {
     id: "trigger-national-50-state",
     name: "All 50 States Weekly",
     price: "$19.99",
@@ -109,7 +89,7 @@ function Card({ card }: { card: MediaCard }) {
           point === AERIAL_POINT ? (
             <li key={point}>Aerial Roof Imaging &amp; Overhead Satellite Measurement — Address/GPS lookup and trace-to-measure roof square footage in the Estimates tab</li>
           ) : (
-            <li key={point} className={(card.featured && point === "100 full previews") || (card.id === "trigger-5-regions" && point === "50 full previews") ? "mp-preview-highlight" : undefined}>{point}</li>
+            <li key={point} className={card.featured && point === "100 full previews" ? "mp-preview-highlight" : undefined}>{point}</li>
           )
         )}
       </ul>

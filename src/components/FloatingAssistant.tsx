@@ -23,7 +23,7 @@ const ANSWERS = {
   exclusive:
     "Exclusive 1-to-1 homeowner quote requests are coming soon and are early access only. They are not sold on the homepage right now. Join the county waitlist on the contact form and we will follow up when quote requests are ready in your area.",
   pricing:
-    "Three nationwide monthly subscriptions: 5-Region Weekly $9.99/mo for 5 regions with 50 full previews, All 50 States Weekly $19.99/mo for all 50 US states with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Aerial Roof Imaging & Overhead Satellite Measurement is included in all three plans: in Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates and trace the roof to measure square footage. Each plan's data is refreshed every Monday.",
+    "Two nationwide monthly subscriptions: All 50 States Weekly $19.99/mo for all 50 US states with 100 full previews, and Enterprise Weekly $39.99/mo with unlimited full previews and a 100% ad-free experience for nationwide feeds, priority custom area pulls, multi-seat team and full API/MCP access. Aerial Roof Imaging & Overhead Satellite Measurement is included in both plans: in Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates and trace the roof to measure square footage. Each plan's data is refreshed every Monday.",
   coverage:
     "We cover all 50 US states: 33,642 US ZIP codes and 3,125 counties, alongside city parcel datasets. At checkout you enter the exact county, city, region, or state you want, and the file is filtered to that area. Current signals include 43,126 residential permits (42,196 Minneapolis MN + 930 Eau Claire County WI), 529 recent homebuyer sales in Eau Claire & Chippewa Counties WI, and Storm-Chaser tracking of 4,214 hail and wind events across 256 WI, MN & IA counties. Weekly feeds also carry stacked triggers including aging roofs, GPS & aerial roof imaging that detects bad, damaged, worn, or aging roofs pinned to exact GPS property coordinates, aging HVAC and water heaters, code violations, and long-tenure owners.",
   delivery:
@@ -33,13 +33,13 @@ const ANSWERS = {
   storm:
     "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds, filtered to the area you choose at checkout.",
   cancel:
-    "5-Region Weekly ($9.99/mo), All 50 States Weekly ($19.99/mo), and Enterprise Weekly ($39.99/mo) are monthly subscriptions you can cancel anytime.",
+    "All 50 States Weekly ($19.99/mo) and Enterprise Weekly ($39.99/mo) are monthly subscriptions you can cancel anytime.",
   homeowner:
     "Exclusive 1-to-1 homeowner quote requests are waitlist and early access. Contractors can join the county waitlist from the contact form on this page. Homeowners who want a free quote use the separate True North Local Quote Match page.",
   contact:
     "You can reach our team at sales@truenorthdata.pro. Drop your info below and we'll reply by email.",
   fallback:
-    "I'm not sure about that one yet. I can help with the $9.99/mo, $19.99/mo, and $39.99/mo monthly data plans, Monday delivery, area filtering, coverage, Storm-Chaser, or the quote-request waitlist — or leave your details below and our team will reply by email.",
+    "I'm not sure about that one yet. I can help with the $19.99/mo and $39.99/mo monthly data plans, Monday delivery, area filtering, coverage, Storm-Chaser, or the quote-request waitlist — or leave your details below and our team will reply by email.",
 };
 
 function answer(raw: string): { text: string; contact?: boolean } {

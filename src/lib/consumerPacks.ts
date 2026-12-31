@@ -13,24 +13,6 @@ export type ConsumerPack = {
 
 export const TRIGGER_PACKS: ConsumerPack[] = [
   {
-    id: "5-region-weekly",
-    name: "5-Region Weekly",
-    price: "$9.99",
-    cadence: "/ mo",
-    badge: "5 regions · monthly",
-    featured: false,
-    summary:
-      "Monthly subscription to weekly contractor trigger CSVs across 5 regions anywhere in the US. Includes 50 full previews and AI MCP Connector access.",
-    bullets: [
-      "50 full previews",
-      "5 regions, refreshed every Monday · Aerial Roof Imaging & Overhead Satellite Measurement",
-      "Stacked NOAA severe storms, winter weather, FEMA risk scores, and Census housing-age data · Ad-supported",
-      "Cancel anytime",
-    ],
-    buyLabel: "Subscribe — $9.99/mo",
-    checkout: "https://buy.stripe.com/dRm6oI3pEgdB1fKa5b0000J",
-  },
-  {
     id: "all-50-states-weekly",
     name: "All 50 States Weekly",
     price: "$19.99",

@@ -9,7 +9,7 @@ export const HOME_FAQ = [
   },
   {
     question: "How does aerial roof measurement work?",
-    answer: "In Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates, view the overhead satellite image, and trace the roof edges to measure roof square footage. Aerial Roof Imaging & Overhead Satellite Measurement is included in all three monthly plans.",
+    answer: "In Contractor Intelligence's Estimates tab, look up a property by address or GPS coordinates, view the overhead satellite image, and trace the roof edges to measure roof square footage. Aerial Roof Imaging & Overhead Satellite Measurement is included in both monthly plans.",
   },
   {
     question: "Which construction trades does the Estimate Calculator support?",
@@ -17,7 +17,7 @@ export const HOME_FAQ = [
   },
   {
     question: "How much does Contractor Intelligence cost?",
-    answer: "There are three monthly subscriptions: 5-Region Weekly at $9.99/mo with 50 full previews, All 50 States Weekly at $19.99/mo with 100 full previews, and Enterprise Weekly at $39.99/mo with unlimited full previews and a 100% ad-free experience. Subscriptions can be canceled anytime.",
+    answer: "There are two monthly subscriptions: All 50 States Weekly at $19.99/mo with 100 full previews, and Enterprise Weekly at $39.99/mo with unlimited full previews and a 100% ad-free experience. Subscriptions can be canceled anytime.",
   },
   {
     question: "When are the data feeds delivered?",

@@ -86,7 +86,7 @@ export function McpConnector() {
             Request a paid API key
           </a>
           <a className="mp-btn mp-btn-ghost" href="#plans">
-            Subscribe — from $9.99/mo
+            Subscribe — from $19.99/mo
           </a>
         </div>
         <p className="tn-mcp-key-note">MCP API keys are issued only to paid subscribers. No key is shown or generated on this site.</p>

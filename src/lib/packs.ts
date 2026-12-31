@@ -354,18 +354,6 @@ export const ALL_THANK_YOU_PACKS: Record<string, { name: string; price: string; 
     delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} to confirm delivery details. Your weekly nationwide CSV, covering all 50 US states, is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
     kind: "trigger",
   },
-  "5-region-weekly-legacy": {
-    name: "5-Region Weekly",
-    price: "$9.99/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the 5 regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
-    kind: "trigger",
-  },
-  "5-region-weekly": {
-    name: "5-Region Weekly",
-    price: "$9.99/mo",
-    delivery: `Reply to your Stripe receipt or email ${CONTACT_EMAIL} with the 5 regions you want. Your weekly CSV is emailed within 1 business day, then every Monday. This is a monthly subscription.`,
-    kind: "trigger",
-  },
   "all-50-states-weekly": {
     name: "All 50 States Weekly",
     price: "$19.99/mo",
