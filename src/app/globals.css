@@ -5025,10 +5025,11 @@ body, html { background: #000000; }
   margin: 0 0 26px;
 }
 .mp-hero .mp-hero-compass {
-  width: 54px;
-  height: 80px;
+  display: block;
+  width: 62.44px;
+  height: 120px;
   flex: none;
-  filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.45));
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 6px rgba(224, 242, 254, 0.4));
 }
 .mp-hero .mp-hero-brand-text { display: grid; gap: 6px; }
 .mp-hero .mp-hero-wordmark {
@@ -5109,8 +5110,8 @@ body, html { background: #000000; }
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 @media (max-width: 720px) {
-  .mp-hero .mp-hero-brand { gap: 12px; margin-bottom: 18px; }
-  .mp-hero .mp-hero-compass { width: 38px; height: 58px; }
+  .mp-hero .mp-hero-brand { gap: 14px; margin-bottom: 18px; }
+  .mp-hero .mp-hero-compass { width: 45.79px; height: 88px; }
   .mp-hero .mp-hero-wordmark { font-size: 2.05rem; letter-spacing: 0.13em; }
   .mp-hero .mp-hero-wordmark-sub { font-size: 0.7rem; letter-spacing: 0.3em; }
   .mp-hero h1.mp-hero-title {

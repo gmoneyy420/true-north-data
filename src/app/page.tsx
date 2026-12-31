@@ -1,3 +1,4 @@
+import { TrueNorthEmblem } from "@/components/TrueNorthEmblem";
 import { EstimateCalculator } from "@/components/EstimateCalculator";
 import { TriggerSignalsMap } from "@/components/TriggerSignalsMap";
 import { CatalogJsonLd } from "@/components/CatalogJsonLd";
@@ -15,10 +16,7 @@ export default async function HomePage() {
         <div className="mp-hero-map" aria-hidden="true" />
         <div className="mp-hero-inner">
           <div className="mp-hero-brand">
-            <svg className="mp-hero-compass" viewBox="0 0 64 96" aria-hidden="true" focusable="false">
-              <path d="M32 2 L38 40 L62 48 L38 56 L32 94 L26 56 L2 48 L26 40 Z" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="miter" />
-              <path d="M32 16 L35.5 44.5 L50 48 L35.5 51.5 L32 80 L28.5 51.5 L14 48 L28.5 44.5 Z" fill="#ffffff" />
-            </svg>
+            <TrueNorthEmblem className="mp-hero-compass" />
             <div className="mp-hero-brand-text">
               <p className="mp-hero-wordmark">True North</p>
               <p className="mp-hero-wordmark-sub">Contractor Intelligence</p>

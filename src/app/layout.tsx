@@ -42,11 +42,11 @@ const title = "Nationwide Contractor Trigger Lists | True North Data Services";
 const description =
   "Verified owner names and triggered property addresses — recent storm-hit homes, new movers, residential building permits, and GPS & aerial roof imaging that flags bad, damaged, worn, or aging roofs at exact GPS property coordinates, across all 50 states and DC — built for direct mail, door-knocking, and Custom Audience ads on Meta and Google. No consumer phone numbers. Monthly subscriptions from $9.99/mo.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-image.png?v=20261227g",
+  url: "https://truenorthdata.pro/og-image.png?v=20261230-logo",
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "True North Data Services — Contractor Trigger Lists, Stacked & Ready to Work (50 States + DC)",
+  alt: "True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 states and DC",
 };
 
 export const metadata: Metadata = {
@@ -66,10 +66,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/images/true-north-icon.png", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.ico?v=20261230-logo", sizes: "48x48" },
+      { url: "/images/true-north-icon.png?v=20261230-logo", type: "image/png", sizes: "256x256" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=20261230-logo", sizes: "180x180" }],
   },
   openGraph: {
     title,

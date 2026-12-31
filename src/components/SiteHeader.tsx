@@ -33,7 +33,7 @@ export function SiteHeader() {
         <a className="brand" href="/" onClick={() => setOpen(false)}>
           <img
             className="brand-logo"
-            src="/images/true-north-logo-horizontal.png"
+            src="/images/true-north-logo-horizontal.png?v=20261230-logo"
             alt="True North Data Services"
             width={849}
             height={216}
