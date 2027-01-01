@@ -79,17 +79,11 @@ export function ThankYouContent() {
             contacted. Delivery happens as requests arrive in your chosen area.
           </p>
         ) : null}
-        {selected?.kind === "commercial-snapshot" || pack === "snapshot" ? (
-          <p>
-            The snapshot includes a 7-day data-quality guarantee. See the{" "}
-            <a href="/refunds">Refund & Cancellation Policy</a> for details.
-          </p>
-        ) : (
-          <p>
-            Subscriptions can be canceled anytime. See the <a href="/refunds">Refund & Cancellation Policy</a>{" "}
-            for details.
-          </p>
-        )}
+        <p>
+          <strong>No Refunds — All Sales Are Final.</strong> Pro Edition subscribers can cancel anytime
+          before the next billing cycle to stop future renewals. See the{" "}
+          <a href="/refunds/">Refund &amp; Cancellation Policy</a> for details.
+        </p>
         <p>
           <a className="btn btn-gold" href="/#lead-packs">
             Return to the catalog

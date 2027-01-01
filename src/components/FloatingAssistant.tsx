@@ -42,7 +42,7 @@ const ANSWERS = {
   storm:
     "Storm-Chaser matches NOAA hail and wind events to homeowners across Wisconsin, Minnesota, and Iowa: 4,214 storm events across 256 counties. Those hail and wind-hit homeowners are included in the weekly feeds, filtered to the area you choose at checkout.",
   cancel:
-    "Pro Edition ($9.99/mo) is a monthly subscription you can cancel anytime.",
+    "No refunds — all sales are final. All completed purchases and subscription charges, including Pro Edition ($9.99/mo) and one-time Skip-Trace Credit Packs, are final and non-refundable. No full, partial, or prorated refunds are issued, including for unused time or unused credits. You can cancel Pro Edition anytime before the next billing cycle to stop future renewals.",
   homeowner:
     "Exclusive 1-to-1 homeowner quote requests are waitlist and early access. Contractors can join the county waitlist from the contact form on this page. Homeowners who want a free quote use the separate True North Local Quote Match page.",
   contact:

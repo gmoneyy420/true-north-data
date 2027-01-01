@@ -34,6 +34,20 @@ export default function TermsPage() {
             lookups show the customer/owner name and address only; no phone number or email is included.
           </li>
         </ul>
+        <h2>No Refunds — All Sales Are Final</h2>
+        <p>
+          <strong>All sales are final. No refunds.</strong> All completed purchases and subscription
+          charges, including the $9.99/mo Pro Edition subscription and one-time Skip-Trace Credit Packs
+          ($9.99 for 50 matched leads and $14.99 for 100 matched leads), are final and non-refundable.
+          True North Contractor Intelligence does not issue full, partial, or prorated refunds, including
+          for unused subscription time or unused credits.
+        </p>
+        <p>
+          Pro Edition subscribers may cancel anytime before the next billing cycle to stop future
+          renewals. Unmatched skip-trace lookups do not deduct a credit, and credits never expire.
+          No refunds are given on any completed charge. See our{" "}
+          <a href="/refunds/">Refund &amp; Cancellation Policy</a>.
+        </p>
         <h2>Internal Business Use License</h2>
         <p>
           Data accessed through Pro Edition, Skip-Trace Credit Packs, and free daily lookups is licensed
