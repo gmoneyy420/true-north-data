@@ -4,7 +4,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer glass">
       <div className="footer-brand">
-        <img className="footer-mark" src="/images/true-north-logo-white.png?v=20261230-logo2" alt="True North Contractor Intelligence" width={763} height={647} />
+        <img className="footer-mark" src="/images/true-north-logo-white.png?v=20261231-bw" alt="True North Contractor Intelligence" width={763} height={647} />
         <div>
           <p className="sr-only">True North Contractor Intelligence</p>
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

@@ -41,11 +41,11 @@ const mono = JetBrains_Mono({
 const title = "Contractor Intelligence";
 const description = "Use the 100% free exterior construction bidding and estimator tool, measure roofs with aerial imagery, and get 3 free lookups per day (customer name & address only — no phone number or email; sign-in required). Coverage across All 50 US States.";
 const previewImage = {
-  url: "https://truenorthdata.pro/og-image.png?v=20261231-ci",
+  url: "https://truenorthdata.pro/og-preview-v3.jpg",
   width: 1200,
   height: 630,
-  type: "image/png",
-  alt: "True North Contractor Intelligence — The all-in-one data and lead platform for contractors across all 50 US states",
+  type: "image/jpeg",
+  alt: "True North Contractor Intelligence — All-in-One Data & Lead-Generating Platform — $9.99/mo Pro Edition — All 50 States",
 };
 
 export const metadata: Metadata = {
@@ -65,10 +65,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=20261230-logo", sizes: "48x48" },
-      { url: "/images/true-north-icon.png?v=20261230-logo", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.ico?v=20261231-bw", sizes: "48x48" },
+      { url: "/images/true-north-icon.png?v=20261231-bw", type: "image/png", sizes: "256x256" },
     ],
-    apple: [{ url: "/apple-touch-icon.png?v=20261230-logo", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=20261231-bw", sizes: "180x180" }],
   },
   openGraph: {
     title,

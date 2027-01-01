@@ -87,7 +87,7 @@ export function MediaPricing() {
       <div className="mp-pricing-map" aria-hidden="true" />
       <header className="mp-pricing-head">
         <a className="mp-pricing-brand" href="#top" aria-label="True North Contractor Intelligence">
-          <img src="/images/true-north-logo-horizontal.png?v=20261231-ci" alt="True North Contractor Intelligence" width={849} height={216} />
+          <img src="/images/true-north-logo-horizontal.png?v=20261231-bw" alt="True North Contractor Intelligence" width={849} height={216} />
         </a>
         <div className="mp-pricing-title">
           <h2 id="mp-pricing-title">Nationwide Weekly Data Subscription</h2>
