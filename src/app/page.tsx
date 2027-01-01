@@ -27,10 +27,10 @@ export default async function HomePage() {
             </div>
           </div>
           <h1 className="mp-hero-title">
-            <span className="mp-hero-line">The All-In-One</span>
-            <span className="mp-hero-line">Data + Lead</span>
-            <span className="mp-hero-line">Platform For</span>
-            <span className="mp-hero-line mp-hero-gold">Contractors</span>
+            <span className="mp-hero-line">All-In-One</span>
+            <span className="mp-hero-line">Data &amp;</span>
+            <span className="mp-hero-line mp-hero-gold">Lead-Generating</span>
+            <span className="mp-hero-line mp-hero-gold">Platform</span>
           </h1>
           <p className="mp-hero-tagline">Built for contractors, estimators, remodelers, storm pros &amp; real estate investors—anyone pricing a construction bid or sourcing property leads.</p>
           <p className="mp-hero-sub">

@@ -6447,3 +6447,9 @@ main > .mp-hero > .mp-hero-inner {
 @media print {
   #opt-out, .footer-opt-out, .privacy-opt-out { display: none !important; }
 }
+
+@media (max-width: 720px) {
+  .mp-hero h1.mp-hero-title {
+    font-size: min(clamp(2.9rem, 14.2vw, 4.2rem), calc((100vw - 44px) / 6.85));
+  }
+}
