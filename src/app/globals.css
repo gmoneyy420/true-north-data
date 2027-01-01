@@ -4176,7 +4176,12 @@ body, html { background: #000000; }
 }
 .hq-footer a { color: #1f4d3a; }
 .hq-honey { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
-.hq-thanks-pending { min-height: 100vh; }
+.hq-thanks-pending {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.hq-thanks-pending > main { flex: 1; }
 
 @media (max-width: 680px) {
   .hq-grid { grid-template-columns: 1fr; }

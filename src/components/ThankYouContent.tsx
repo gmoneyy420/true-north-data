@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { LegalArticle } from "@/components/LegalArticle";
 import { SiteShell } from "@/components/SiteShell";
+import { SponsoredBanner } from "@/components/SponsoredBanner";
 import { CONTACT_EMAIL, thankYouPack } from "@/lib/packs";
 
 export function ThankYouContent() {
@@ -16,7 +17,12 @@ export function ThankYouContent() {
   }, []);
 
   if (!ready) {
-    return <div className="hq-page hq-thanks-pending" aria-hidden="true" />;
+    return (
+      <div className="hq-page hq-thanks-pending">
+        <main aria-hidden="true" />
+        <SponsoredBanner />
+      </div>
+    );
   }
 
   if (pack === "homeowner-quote") {
@@ -43,6 +49,7 @@ export function ThankYouContent() {
             </p>
           </section>
         </main>
+        <SponsoredBanner />
         <footer className="hq-footer">
           <p>True North Local Quote Match · Wisconsin, Minnesota &amp; Iowa</p>
           <a className="footer-opt-out" href="/#opt-out">Opt Out / Remove My Info</a>
